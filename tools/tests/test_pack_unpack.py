@@ -297,7 +297,14 @@ class PackUnpackTests(unittest.TestCase):
         self.assertEqual(cw_doc["packageVersion"], "v1.2.0")
         self.assertEqual(cw_doc["exportedAt"], expected_utc)
 
-        # Unpacking numbered title preserves full title and avoids doubled prefix in filename
+        # Unpacking numbered titles preserves full titles and avoids doubled prefixes in filenames
+        quiz_rt_dir = Path(tmp.name) / "quiz-numbered-rt"
+        quiz_unpacked = unpack_package(quiz_pkg, quiz_rt_dir, pack_id="stepindev-basics", lang="ru")
+        self.assertEqual(len(quiz_unpacked), 1)
+        self.assertEqual(quiz_unpacked[0].name, "01-введение.json")
+        quiz_unpacked_doc = json.loads(quiz_unpacked[0].read_text(encoding="utf-8"))
+        self.assertEqual(quiz_unpacked_doc["title"], "1. Введение")
+
         rt_dir = Path(tmp.name) / "cw-numbered-rt"
         unpacked = unpack_package(cw_pkg, rt_dir, pack_id="rb-g6", lang="ru")
         self.assertEqual(len(unpacked), 1)

@@ -27,7 +27,7 @@ jobs:
 
       - name: Build packages and checksums
         run: |
-          EXPORTED_AT="$(git show -s --format=%cI HEAD | python3 -c 'import datetime, sys; dt = datetime.datetime.fromisoformat(sys.stdin.read().strip()); print(dt.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))')"
+          EXPORTED_AT="$(git show -s --format=%cI HEAD)"
           ARGS=(--out dist --exported-at "${EXPORTED_AT}")
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             ARGS+=(--release-version "${GITHUB_REF_NAME}")

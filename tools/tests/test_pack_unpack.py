@@ -20,60 +20,126 @@ def _write_json(path: Path, obj: dict) -> None:
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def _write_quiz_pack(
+    pack_dir: Path,
+    *,
+    pack_id: str = "stepindev-basics",
+    title: str = "Основы Python",
+    item_title: str = "Введение",
+    image: bytes | None = None,
+) -> None:
+    _write_json(
+        pack_dir / "pack.json",
+        {
+            "id": pack_id,
+            "lang": "ru",
+            "kind": "quiz",
+            "folder": "Основы Python",
+            "title": title,
+            "description": "Тестовый пакет",
+            "source": "Unit test",
+        },
+    )
+    questions: list[dict] = [
+        {
+            "prompt": "Схема?",
+            "type": "SingleChoice",
+            "choices": [
+                {"text": "A", "isCorrect": True},
+                {"text": "B"},
+            ],
+        }
+    ]
+    if image is not None:
+        (pack_dir / "images").mkdir(parents=True, exist_ok=True)
+        (pack_dir / "images" / "fig1.png").write_bytes(image)
+        questions[0]["image"] = "images/fig1.png"
+        questions.extend(
+            [
+                {
+                    "prompt": "Дефолтное правило должно удалиться.",
+                    "type": "OpenText",
+                    "acceptedAnswer": "ответ",
+                    "openTextRule": {"mode": "Text", "caseSensitive": False, "ignoreWhitespace": True},
+                },
+                {
+                    "prompt": "Число?",
+                    "type": "OpenText",
+                    "acceptedAnswer": "42",
+                    "points": 3,
+                    "openTextRule": {"mode": "Numeric", "caseSensitive": True, "numericTolerance": 0.5},
+                },
+            ]
+        )
+    _write_json(
+        pack_dir / "01-intro.json",
+        {
+            "id": "01-intro",
+            "title": item_title,
+            "questions": questions,
+        },
+    )
+
+
+def _write_crossword_pack(
+    pack_dir: Path,
+    *,
+    pack_id: str,
+    folder: str,
+    title: str,
+    item_id: str,
+    item_title: str,
+    publish: bool = True,
+) -> None:
+    manifest: dict = {
+        "id": pack_id,
+        "lang": "ru",
+        "kind": "crossword",
+        "folder": folder,
+        "title": title,
+        "description": "Описание",
+        "source": "Тест",
+    }
+    if not publish:
+        manifest["publish"] = False
+    _write_json(pack_dir / "pack.json", manifest)
+    _write_json(
+        pack_dir / "01-test.json",
+        {
+            "id": item_id,
+            "title": item_title,
+            "rows": 5,
+            "columns": 5,
+            "placements": [
+                {
+                    "number": 2,
+                    "row": 0,
+                    "column": 0,
+                    "direction": "down",
+                    "answer": "КОД",
+                    "clue": "Запись данных",
+                },
+                {
+                    "number": 1,
+                    "row": 2,
+                    "column": 0,
+                    "direction": "across",
+                    "answer": "ДАТА",
+                    "clue": "День и год",
+                },
+            ],
+        },
+    )
+
+
 class PackUnpackTests(unittest.TestCase):
     def test_quiz_pack_deterministic_and_roundtrips(self) -> None:
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name) / "repo"
-        pack_dir = root / "ru" / "quizzes" / "stepindev" / "basics"
         png = make_png(10, 10)
         png_sha = hashlib.sha256(png).hexdigest()
-
-        _write_json(
-            pack_dir / "pack.json",
-            {
-                "id": "stepindev-basics",
-                "lang": "ru",
-                "kind": "quiz",
-                "folder": "Основы Python",
-                "title": "Основы Python",
-                "description": "Тестовый пакет",
-                "source": "Unit test",
-            },
-        )
-        (pack_dir / "images").mkdir(parents=True)
-        (pack_dir / "images" / "fig1.png").write_bytes(png)
-        _write_json(
-            pack_dir / "01-intro.json",
-            {
-                "id": "01-intro",
-                "title": "Введение",
-                "questions": [
-                    {
-                        "prompt": "Схема?",
-                        "type": "SingleChoice",
-                        "image": "images/fig1.png",
-                        "choices": [
-                            {"text": "A", "isCorrect": True},
-                            {"text": "B"},
-                        ],
-                    },
-                    {
-                        "prompt": "Дефолтное правило должно удалиться.",
-                        "type": "OpenText",
-                        "acceptedAnswer": "ответ",
-                        "openTextRule": {"mode": "Text", "caseSensitive": False, "ignoreWhitespace": True},
-                    },
-                    {
-                        "prompt": "Число?",
-                        "type": "OpenText",
-                        "acceptedAnswer": "42",
-                        "points": 3,
-                        "openTextRule": {"mode": "Numeric", "caseSensitive": True, "numericTolerance": 0.5},
-                    },
-                ],
-            },
-        )
+        _write_quiz_pack(root / "ru" / "quizzes" / "stepindev" / "basics", image=png)
 
         out1 = Path(tmp.name) / "out1"
         out2 = Path(tmp.name) / "out2"
@@ -122,46 +188,14 @@ class PackUnpackTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name) / "repo"
         for grade in (6, 7):
-            pdir = root / "ru" / "crosswords" / "rb" / f"grade-{grade}"
-            _write_json(
-                pdir / "pack.json",
-                {
-                    "id": f"rb-g{grade}",
-                    "lang": "ru",
-                    "kind": "crossword",
-                    "folder": f"Информатика {grade} класс",
-                    "title": f"Класс {grade}",
-                    "description": "Описание",
-                    "source": "Тест",
-                    "publish": False,
-                },
-            )
-            _write_json(
-                pdir / "01-test.json",
-                {
-                    "id": f"g{grade}-01",
-                    "title": f"Тема {grade}",
-                    "rows": 5,
-                    "columns": 5,
-                    "placements": [
-                        {
-                            "number": 2,
-                            "row": 0,
-                            "column": 0,
-                            "direction": "down",
-                            "answer": "КОД",
-                            "clue": "Запись данных",
-                        },
-                        {
-                            "number": 1,
-                            "row": 2,
-                            "column": 0,
-                            "direction": "across",
-                            "answer": "ДАТА",
-                            "clue": "День и год",
-                        },
-                    ],
-                },
+            _write_crossword_pack(
+                root / "ru" / "crosswords" / "rb" / f"grade-{grade}",
+                pack_id=f"rb-g{grade}",
+                folder=f"Информатика {grade} класс",
+                title=f"Класс {grade}",
+                item_id=f"g{grade}-01",
+                item_title=f"Тема {grade}",
+                publish=False,
             )
 
         _write_json(
@@ -217,75 +251,26 @@ class PackUnpackTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name) / "repo"
 
-        quiz_dir = root / "ru" / "quizzes" / "stepindev" / "basics"
-        _write_json(
-            quiz_dir / "pack.json",
-            {
-                "id": "stepindev-basics",
-                "lang": "ru",
-                "kind": "quiz",
-                "folder": "Основы Python",
-                "title": "Основы Python — тесты",
-                "description": "Тестовый пакет",
-                "source": "Unit test",
-            },
+        _write_quiz_pack(
+            root / "ru" / "quizzes" / "stepindev" / "basics",
+            title="Основы Python — тесты",
+            item_title="1. Введение",
         )
-        _write_json(
-            quiz_dir / "01-intro.json",
-            {
-                "id": "01-intro",
-                "title": "1. Введение",
-                "questions": [
-                    {
-                        "prompt": "1 + 1?",
-                        "type": "SingleChoice",
-                        "choices": [
-                            {"text": "2", "isCorrect": True},
-                            {"text": "3"},
-                        ],
-                    }
-                ],
-            },
+        _write_crossword_pack(
+            root / "ru" / "crosswords" / "rb" / "grade-6",
+            pack_id="rb-g6",
+            folder="Информатика 6 класс",
+            title="Информатика 6 класс — кроссворды",
+            item_id="g6-01",
+            item_title="1. Информация и информатика",
         )
 
-        cw_dir = root / "ru" / "crosswords" / "rb" / "grade-6"
-        _write_json(
-            cw_dir / "pack.json",
-            {
-                "id": "rb-g6",
-                "lang": "ru",
-                "kind": "crossword",
-                "folder": "Информатика 6 класс",
-                "title": "Информатика 6 класс — кроссворды",
-                "description": "Описание",
-                "source": "Тест",
-            },
-        )
-        _write_json(
-            cw_dir / "01-info.json",
-            {
-                "id": "g6-01",
-                "title": "1. Информация и информатика",
-                "rows": 3,
-                "columns": 3,
-                "placements": [
-                    {
-                        "number": 1,
-                        "row": 0,
-                        "column": 0,
-                        "direction": "across",
-                        "answer": "КОД",
-                        "clue": "Запись данных",
-                    }
-                ],
-            },
-        )
-
-        exported_at = "2026-12-29T16:49:00Z"
+        exported_at = "2026-12-29T19:49:00+03:00"
+        expected_utc = "2026-12-29T16:49:00Z"
         out1 = Path(tmp.name) / "rel1"
         out2 = Path(tmp.name) / "rel2"
         written1 = pack_repo(root, out1, exported_at=exported_at, release_version="v1.2.0")
-        written2 = pack_repo(root, out2, exported_at=exported_at, release_version="v1.2.0")
+        written2 = pack_repo(root, out2, exported_at=expected_utc, release_version="v1.2.0")
 
         self.assertEqual(
             sorted(p.name for p in written1),
@@ -303,14 +288,14 @@ class PackUnpackTests(unittest.TestCase):
         self.assertEqual(quiz_doc["packageId"], "stepindev-basics")
         self.assertEqual(quiz_doc["packageTitle"], "Основы Python — тесты")
         self.assertEqual(quiz_doc["packageVersion"], "v1.2.0")
-        self.assertEqual(quiz_doc["exportedAt"], exported_at)
+        self.assertEqual(quiz_doc["exportedAt"], expected_utc)
 
         cw_pkg = out1 / "rb-g6-ru-v1.2.0.sidcross"
         cw_doc = json.loads(cw_pkg.read_text(encoding="utf-8"))
         self.assertEqual(cw_doc["packageId"], "rb-g6")
         self.assertEqual(cw_doc["packageTitle"], "Информатика 6 класс — кроссворды")
         self.assertEqual(cw_doc["packageVersion"], "v1.2.0")
-        self.assertEqual(cw_doc["exportedAt"], exported_at)
+        self.assertEqual(cw_doc["exportedAt"], expected_utc)
 
         # Unpacking numbered title preserves full title and avoids doubled prefix in filename
         rt_dir = Path(tmp.name) / "cw-numbered-rt"
@@ -332,7 +317,7 @@ class PackUnpackTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     pack_repo(root, out, release_version=bad_version)
 
-        for bad_date in ("", "not-a-date"):
+        for bad_date in ("", "not-a-date", "2026-12-29", "2026-12-29T12:00:00"):
             with self.subTest(bad_date=bad_date):
                 with self.assertRaises(ValueError):
                     pack_repo(root, out, exported_at=bad_date)

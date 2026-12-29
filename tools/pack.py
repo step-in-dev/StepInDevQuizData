@@ -10,7 +10,7 @@ import argparse
 import datetime
 from pathlib import Path
 import sys
-from typing import Any
+from typing import Any, Callable, NamedTuple
 import zipfile
 
 from .contracts import (
@@ -104,12 +104,16 @@ def _validate_exported_at(value: str) -> str:
     if not trimmed:
         raise ValueError("Параметр --exported-at не может быть пустым.")
     try:
-        datetime.datetime.fromisoformat(trimmed)
+        parsed = datetime.datetime.fromisoformat(trimmed)
     except ValueError as exc:
         raise ValueError(
             f"Некорректная дата --exported-at '{value}': ожидается ISO-8601."
         ) from exc
-    return trimmed
+    if parsed.tzinfo is None:
+        raise ValueError(
+            f"Дата --exported-at '{value}' должна содержать часовой пояс (например, Z или +00:00)."
+        )
+    return parsed.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _normalize_release_version(value: str | None) -> str | None:
@@ -130,12 +134,13 @@ def _with_package_metadata(
     package_title: str | None,
     package_version: str | None,
 ) -> dict[str, Any]:
-    if package_id and package_id.strip():
-        document["packageId"] = package_id.strip()
-    if package_title and package_title.strip():
-        document["packageTitle"] = package_title.strip()
-    if package_version and package_version.strip():
-        document["packageVersion"] = package_version.strip()
+    for key, value in (
+        ("packageId", package_id),
+        ("packageTitle", package_title),
+        ("packageVersion", package_version),
+    ):
+        if value and value.strip():
+            document[key] = value.strip()
     return document
 
 
@@ -267,32 +272,18 @@ def build_crossword_package_bytes(
     return data
 
 
-def _build_artifact(
-    kind: str,
-    packs: list[PackRef],
-    exported_at: str,
-    *,
-    package_id: str | None = None,
-    package_title: str | None = None,
-    package_version: str | None = None,
-) -> bytes:
-    if kind == "quiz":
-        return build_quiz_package_bytes(
-            packs,
-            exported_at,
-            package_id=package_id,
-            package_title=package_title,
-            package_version=package_version,
-        )
-    if kind == "crossword":
-        return build_crossword_package_bytes(
-            packs,
-            exported_at,
-            package_id=package_id,
-            package_title=package_title,
-            package_version=package_version,
-        )
-    raise ValueError(f"Неизвестный тип пакета: {kind}")
+class _PackTarget(NamedTuple):
+    package_id: str
+    title: str
+    lang: str
+    kind: str
+    packs: list[PackRef]
+
+
+_ARTIFACT_BUILDERS: dict[str, Callable[..., bytes]] = {
+    "quiz": build_quiz_package_bytes,
+    "crossword": build_crossword_package_bytes,
+}
 
 
 def pack_repo(
@@ -312,12 +303,12 @@ def pack_repo(
         raise ValueError(f"Validation failed with {len(errors)} error(s):\n{detail}")
 
     packs_by_rel = {pack.rel_path: pack for pack in packs}
-    targets: list[tuple[str, str, str, str, list[PackRef]]] = []
+    targets: list[_PackTarget] = []
 
     for pack in packs:
         if pack.publish or only == pack.pack_id:
             if only is None or only == pack.pack_id:
-                targets.append((pack.pack_id, pack.title, pack.lang, pack.kind, [pack]))
+                targets.append(_PackTarget(pack.pack_id, pack.title, pack.lang, pack.kind, [pack]))
 
     for bundle in bundles:
         bundle_id = bundle["id"]
@@ -325,7 +316,7 @@ def pack_repo(
             continue
         bundle_title = str(bundle.get("title", "")).strip()
         bundle_packs = [packs_by_rel[rel] for rel in bundle["packs"]]
-        targets.append((bundle_id, bundle_title, bundle["lang"], bundle["kind"], bundle_packs))
+        targets.append(_PackTarget(bundle_id, bundle_title, bundle["lang"], bundle["kind"], bundle_packs))
 
     if only is not None and not targets:
         raise ValueError(f"Пакет или бандл '{only}' не найден.")
@@ -333,15 +324,17 @@ def pack_repo(
     out_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     version_suffix = f"-{normalized_version}" if normalized_version else ""
-    for target_id, target_title, lang, kind, target_packs in targets:
-        ext = KIND_EXTENSIONS[kind]
-        out_path = out_dir / f"{target_id}-{lang}{version_suffix}{ext}"
-        payload = _build_artifact(
-            kind,
-            target_packs,
+    for target in targets:
+        builder = _ARTIFACT_BUILDERS.get(target.kind)
+        if builder is None:
+            raise ValueError(f"Неизвестный тип пакета: {target.kind}")
+        ext = KIND_EXTENSIONS[target.kind]
+        out_path = out_dir / f"{target.package_id}-{target.lang}{version_suffix}{ext}"
+        payload = builder(
+            target.packs,
             normalized_exported_at,
-            package_id=target_id,
-            package_title=target_title,
+            package_id=target.package_id,
+            package_title=target.title,
             package_version=normalized_version,
         )
         out_path.write_bytes(payload)

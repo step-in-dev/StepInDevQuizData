@@ -107,9 +107,9 @@ class ValidateCrosswordsTests(unittest.TestCase):
         _, _, errors = validate_repo(self._create_repo(cw))
         self.assertTrue(any("границе" in e or "не с границы" in e for e in errors), errors)
 
-    def test_rejects_duplicate_answer_after_yo_normalization(self) -> None:
+    def test_distinguishes_yo_and_e_in_answers(self) -> None:
         cw = {
-            "title": "Дубликат Ё/Е",
+            "title": "Различение Ё и Е",
             "rows": 5,
             "columns": 5,
             "placements": [
@@ -118,7 +118,62 @@ class ValidateCrosswordsTests(unittest.TestCase):
             ],
         }
         _, _, errors = validate_repo(self._create_repo(cw))
-        self.assertTrue(any("уже указано" in e for e in errors), errors)
+        self.assertEqual(errors, [])
+
+    def test_accepts_belarusian_and_spanish_multilingual_answers(self) -> None:
+        cw = {
+            "title": "Шматмоўны",
+            "rows": 12,
+            "columns": 12,
+            "placements": [
+                {"number": 1, "row": 0, "column": 0, "direction": "Across", "answer": "КАМП’ЮТАР", "clue": "Прылада"},
+                {"number": 2, "row": 2, "column": 0, "direction": "Across", "answer": "АБ’ЁМ", "clue": "Велічыня"},
+                {"number": 3, "row": 4, "column": 0, "direction": "Across", "answer": "ІНФАРМАЦЫЯ", "clue": "Звесткі"},
+                {"number": 4, "row": 6, "column": 0, "direction": "Across", "answer": "МОЎНЫ", "clue": "Які адносіцца да мовы"},
+                {"number": 5, "row": 8, "column": 0, "direction": "Across", "answer": "CÓDIGO", "clue": "Instrucciones"},
+                {"number": 6, "row": 10, "column": 0, "direction": "Across", "answer": "DISEÑO", "clue": "Plan visual"},
+            ],
+        }
+        _, _, errors = validate_repo(self._create_repo(cw))
+        self.assertEqual(errors, [])
+
+    def test_rejects_crossing_on_hyphen_or_apostrophe(self) -> None:
+        cw_hyphen = {
+            "title": "Дефис",
+            "rows": 9,
+            "columns": 8,
+            "placements": [
+                {"number": 1, "row": 3, "column": 0, "direction": "Across", "answer": "ЧАТ-БОТ", "clue": "Ассистент"},
+                {"number": 2, "row": 0, "column": 3, "direction": "Down", "answer": "ВЕБ-САЙТ", "clue": "Ресурс"},
+            ],
+        }
+        _, _, errors_hyphen = validate_repo(self._create_repo(cw_hyphen))
+        self.assertTrue(any("дефисе или апострофе" in e for e in errors_hyphen), errors_hyphen)
+
+        cw_apos = {
+            "title": "Апостроф",
+            "rows": 10,
+            "columns": 10,
+            "placements": [
+                {"number": 1, "row": 2, "column": 0, "direction": "Across", "answer": "КАМП'ЮТАР", "clue": "Прылада"},
+                {"number": 2, "row": 0, "column": 4, "direction": "Down", "answer": "АБ'ЁМ", "clue": "Велічыня"},
+            ],
+        }
+        _, _, errors_apos = validate_repo(self._create_repo(cw_apos))
+        self.assertTrue(any("дефисе или апострофе" in e for e in errors_apos), errors_apos)
+
+    def test_rejects_separator_only_answer(self) -> None:
+        cw = {
+            "title": "Разделители",
+            "rows": 5,
+            "columns": 5,
+            "placements": [
+                {"number": 1, "row": 0, "column": 0, "direction": "Across", "answer": "--", "clue": "Тире"},
+                {"number": 2, "row": 2, "column": 0, "direction": "Across", "answer": "''", "clue": "Апостроф"},
+            ],
+        }
+        _, _, errors = validate_repo(self._create_repo(cw))
+        self.assertEqual(sum("хотя бы одну букву или цифру" in e for e in errors), 2, errors)
 
     def test_rejects_duplicate_number_at_different_starts(self) -> None:
         cw = {
@@ -139,7 +194,7 @@ class ValidateCrosswordsTests(unittest.TestCase):
         cw["placements"][1]["answer"] = "Б_Т"
         _, _, errors = validate_repo(self._create_repo(cw))
         self.assertTrue(any("длиннее 200" in e for e in errors), errors)
-        self.assertTrue(any("недопустимые символы" in e for e in errors), errors)
+        self.assertTrue(any("только буквы, цифры, дефис и апостроф" in e for e in errors), errors)
 
     def test_rejects_unpublished_pack_not_in_any_bundle(self) -> None:
         _, _, errors = validate_repo(self._create_repo(_valid_crossword(), publish=False))

@@ -41,7 +41,9 @@ from .contracts import (
     discover_packs,
     inspect_image,
     is_allowed_answer_char,
+    is_editable_answer_char,
     is_finite_number,
+    is_fixed_separator,
     is_strict_int,
     load_bundles,
     load_json_object,
@@ -444,7 +446,14 @@ def _validate_crossword_placements(
             errors.append(f"{pctx}: слово «{answer}» содержит пробелы.")
             continue
         if not all(is_allowed_answer_char(ch) for ch in answer):
-            errors.append(f"{pctx}: слово «{answer}» содержит недопустимые символы.")
+            errors.append(
+                f"{pctx}: слово «{answer}» может содержать только буквы, цифры, дефис и апостроф."
+            )
+            continue
+        if not any(is_editable_answer_char(ch) for ch in answer):
+            errors.append(
+                f"{pctx}: слово «{answer}» должно содержать хотя бы одну букву или цифру."
+            )
             continue
         if len(answer) < MIN_CROSSWORD_WORD_LENGTH or len(answer) > MAX_CROSSWORD_WORD_LENGTH:
             errors.append(
@@ -480,13 +489,21 @@ def _validate_crossword_placements(
         for offset, ch in enumerate(answer):
             pos = _cell_at(row, column, direction, offset)
             existing = cells.get(pos)
-            if existing is not None and existing != ch:
-                errors.append(
-                    f"{pctx}: на пересечении не совпадают буквы для «{answer}» "
-                    f"(строка {pos[0] + 1}, столбец {pos[1] + 1}: '{existing}' != '{ch}')."
-                )
-                collision = True
-                break
+            if existing is not None:
+                if existing != ch:
+                    errors.append(
+                        f"{pctx}: на пересечении не совпадают буквы для «{answer}» "
+                        f"(строка {pos[0] + 1}, столбец {pos[1] + 1}: '{existing}' != '{ch}')."
+                    )
+                    collision = True
+                    break
+                if is_fixed_separator(existing):
+                    errors.append(
+                        f"{pctx}: слова не могут пересекаться на дефисе или апострофе "
+                        f"(строка {pos[0] + 1}, столбец {pos[1] + 1})."
+                    )
+                    collision = True
+                    break
         if collision:
             continue
 

@@ -278,21 +278,41 @@ def normalize_open_text_rule(rule: dict[str, Any] | None) -> dict[str, Any] | No
     return normalized
 
 
+_SPANISH_VOWEL_FOLDS = str.maketrans({
+    "Á": "A",
+    "É": "E",
+    "Í": "I",
+    "Ó": "O",
+    "Ú": "U",
+    "Ü": "U",
+})
+
+
+def is_fixed_separator(ch: str) -> bool:
+    return ch in ("-", "'")
+
+
+def is_editable_answer_char(ch: str) -> bool:
+    return ch.isalpha() or (ch.isascii() and ch.isdigit())
+
+
+def is_allowed_answer_char(ch: str) -> bool:
+    """Mirror CrosswordText.IsAllowedAnswerChar."""
+    return is_editable_answer_char(ch) or is_fixed_separator(ch)
+
+
 def normalize_crossword_answer(raw: str) -> str:
     """Mirror CrosswordText.NormalizeAnswer."""
     return (
         raw.strip()
         .upper()
-        .replace("Ё", "Е")
-        .replace("ё", "Е")
         .replace("–", "-")
         .replace("—", "-")
+        .replace("’", "'")
+        .replace("ʼ", "'")
+        .replace("‘", "'")
+        .translate(_SPANISH_VOWEL_FOLDS)
     )
-
-
-def is_allowed_answer_char(ch: str) -> bool:
-    """Mirror CrosswordText.IsAllowedAnswerChar."""
-    return ch.isalpha() or (ch.isascii() and ch.isdigit()) or ch == "-"
 
 
 def normalize_crossword_clue(raw: str) -> str:

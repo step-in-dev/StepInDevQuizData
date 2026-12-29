@@ -10,6 +10,17 @@
         "ru/crosswords/informatics-rb/grade-7",
         "ru/crosswords/informatics-rb/grade-8"
       ]
+    },
+    {
+      "id": "informatics-rb-crosswords",
+      "lang": "be",
+      "kind": "crossword",
+      "title": "Інфарматыка 6–8 класы — усе красворды",
+      "packs": [
+        "be/crosswords/informatics-rb/grade-6",
+        "be/crosswords/informatics-rb/grade-7",
+        "be/crosswords/informatics-rb/grade-8"
+      ]
     }
   ]
 }

@@ -57,3 +57,10 @@ python3 -m tools.unpack path/to/export.sidquiz --dest ru/quizzes/stepindev/my-pa
 ```
 
 Подробные правила создания тестов и кроссвордов для авторов и LLM-ассистентов приведены в [AGENTS.md](AGENTS.md).
+
+## Лицензия
+
+- **Учебный контент** (`ru/`, `be/`, `bundles.json` и собранные пакеты `.sidquiz` / `.sidcross`) — [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](LICENSE).
+- **Инструменты и тесты** (`tools/`) — [MIT License](tools/LICENSE).
+
+*(Лицензия распространяется на оригинальные материалы репозитория; тексты и иллюстрации из сторонних учебников под её действие не подпадают.)*

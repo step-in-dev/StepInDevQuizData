@@ -1,0 +1,15 @@
+{
+  "bundles": [
+    {
+      "id": "informatics-rb-crosswords",
+      "lang": "ru",
+      "kind": "crossword",
+      "title": "Информатика 6–8 классы — все кроссворды",
+      "packs": [
+        "ru/crosswords/informatics-rb/grade-6",
+        "ru/crosswords/informatics-rb/grade-7",
+        "ru/crosswords/informatics-rb/grade-8"
+      ]
+    }
+  ]
+}

@@ -278,7 +278,12 @@ def normalize_open_text_rule(rule: dict[str, Any] | None) -> dict[str, Any] | No
     return normalized
 
 
-_SPANISH_VOWEL_FOLDS = str.maketrans({
+_ANSWER_CHAR_MAP = str.maketrans({
+    "–": "-",
+    "—": "-",
+    "’": "'",
+    "ʼ": "'",
+    "‘": "'",
     "Á": "A",
     "É": "E",
     "Í": "I",
@@ -303,16 +308,7 @@ def is_allowed_answer_char(ch: str) -> bool:
 
 def normalize_crossword_answer(raw: str) -> str:
     """Mirror CrosswordText.NormalizeAnswer."""
-    return (
-        unicodedata.normalize("NFC", raw.strip())
-        .upper()
-        .replace("–", "-")
-        .replace("—", "-")
-        .replace("’", "'")
-        .replace("ʼ", "'")
-        .replace("‘", "'")
-        .translate(_SPANISH_VOWEL_FOLDS)
-    )
+    return unicodedata.normalize("NFC", raw.strip()).upper().translate(_ANSWER_CHAR_MAP)
 
 
 def normalize_crossword_clue(raw: str) -> str:

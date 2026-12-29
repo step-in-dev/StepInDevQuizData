@@ -65,6 +65,7 @@ CROSSWORD_DIRECTIONS_CANONICAL: dict[str, str] = {"across": "Across", "down": "D
 
 # Manifest validation
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+RELEASE_VERSION_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 PACK_MANIFEST_NAME = "pack.json"
 BUNDLES_FILE_NAME = "bundles.json"
 
@@ -97,6 +98,10 @@ class PackRef:
     @property
     def folder(self) -> str:
         return str(self.manifest.get("folder", "")).strip()
+
+    @property
+    def title(self) -> str:
+        return str(self.manifest.get("title", "")).strip()
 
     @property
     def publish(self) -> bool:

@@ -27,7 +27,12 @@ jobs:
 
       - name: Build packages and checksums
         run: |
-          python3 -m tools.pack --out dist
+          EXPORTED_AT="$(git show -s --format=%cI HEAD | python3 -c 'import datetime, sys; dt = datetime.datetime.fromisoformat(sys.stdin.read().strip()); print(dt.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))')"
+          ARGS=(--out dist --exported-at "${EXPORTED_AT}")
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            ARGS+=(--release-version "${GITHUB_REF_NAME}")
+          fi
+          python3 -m tools.pack "${ARGS[@]}"
           cd dist && sha256sum *.sid* > SHA256SUMS.txt
           cat SHA256SUMS.txt
 

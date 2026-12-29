@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
 import sys
 from typing import Any
 import zipfile
@@ -95,6 +96,11 @@ def _write_manifest_if_missing(
     manifest_path.write_text(json_dumps_canonical(manifest), encoding="utf-8")
 
 
+def _slug_source_title(title: str) -> str:
+    stripped = re.sub(r"^\d+\.\s*", "", title).strip()
+    return stripped or title
+
+
 def _infer_folder(entries: list[dict[str, Any]], fallback: str) -> str:
     folders = sorted({(e.get("folderName") or "").strip() for e in entries if (e.get("folderName") or "").strip()})
     if len(folders) > 1:
@@ -124,7 +130,7 @@ def unpack_quiz_package(
         written: list[Path] = []
         for idx, quiz in enumerate(quizzes, start=1):
             title = (quiz.get("title") or f"quiz-{idx}").strip()
-            slug = f"{idx:02d}-{slugify_title(title)}"
+            slug = f"{idx:02d}-{slugify_title(_slug_source_title(title))}"
             item = {
                 "id": slug,
                 "title": title,
@@ -157,7 +163,7 @@ def unpack_crossword_package(
     written: list[Path] = []
     for idx, cw in enumerate(crosswords, start=1):
         title = (cw.get("title") or f"crossword-{idx}").strip()
-        slug = f"{idx:02d}-{slugify_title(title)}"
+        slug = f"{idx:02d}-{slugify_title(_slug_source_title(title))}"
         placements = [
             {
                 "number": p["number"],

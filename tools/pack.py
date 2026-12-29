@@ -1,12 +1,13 @@
 """Build deterministic .sidquiz and .sidcross packages from StepInDevQuizData.
 
 Usage:
-    python3 -m tools.pack [--repo .] [--out dist] [--exported-at 2026-01-01T00:00:00Z] [--only ID]
+    python3 -m tools.pack [--repo .] [--out dist] [--exported-at 2026-01-01T00:00:00Z] [--only ID] [--release-version v1.2.0]
 """
 
 from __future__ import annotations
 
 import argparse
+import datetime
 from pathlib import Path
 import sys
 from typing import Any
@@ -24,6 +25,7 @@ from .contracts import (
     QUIZ_PACKAGE_ENTRY,
     QUIZ_PACKAGE_FORMAT,
     QUIZ_PACKAGE_VERSION,
+    RELEASE_VERSION_RE,
     PackRef,
     compute_sha256_hex,
     inspect_image,
@@ -97,7 +99,54 @@ def _collect_unique_folders(packs: list[PackRef]) -> list[str]:
     return folders
 
 
-def build_quiz_package_bytes(packs: list[PackRef], exported_at: str) -> bytes:
+def _validate_exported_at(value: str) -> str:
+    trimmed = value.strip()
+    if not trimmed:
+        raise ValueError("Параметр --exported-at не может быть пустым.")
+    try:
+        datetime.datetime.fromisoformat(trimmed)
+    except ValueError as exc:
+        raise ValueError(
+            f"Некорректная дата --exported-at '{value}': ожидается ISO-8601."
+        ) from exc
+    return trimmed
+
+
+def _normalize_release_version(value: str | None) -> str | None:
+    if value is None:
+        return None
+    trimmed = value.strip()
+    if not trimmed or not RELEASE_VERSION_RE.match(trimmed):
+        raise ValueError(
+            f"Некорректная версия релиза '{value}': допустимы только латиница, цифры, '.', '_', '-'."
+        )
+    return trimmed
+
+
+def _with_package_metadata(
+    document: dict[str, Any],
+    *,
+    package_id: str | None,
+    package_title: str | None,
+    package_version: str | None,
+) -> dict[str, Any]:
+    if package_id and package_id.strip():
+        document["packageId"] = package_id.strip()
+    if package_title and package_title.strip():
+        document["packageTitle"] = package_title.strip()
+    if package_version and package_version.strip():
+        document["packageVersion"] = package_version.strip()
+    return document
+
+
+def build_quiz_package_bytes(
+    packs: list[PackRef],
+    exported_at: str,
+    *,
+    package_id: str | None = None,
+    package_title: str | None = None,
+    package_version: str | None = None,
+) -> bytes:
     """Build deterministic .sidquiz ZIP bytes from one or more quiz packs."""
     import io
 
@@ -114,13 +163,18 @@ def build_quiz_package_bytes(packs: list[PackRef], exported_at: str) -> bytes:
             f"{MAX_PACKAGE_IMAGE_BYTES} байт."
         )
 
-    document = {
-        "format": QUIZ_PACKAGE_FORMAT,
-        "version": QUIZ_PACKAGE_VERSION,
-        "exportedAt": exported_at,
-        "folders": _collect_unique_folders(packs),
-        "quizzes": quizzes,
-    }
+    document = _with_package_metadata(
+        {
+            "format": QUIZ_PACKAGE_FORMAT,
+            "version": QUIZ_PACKAGE_VERSION,
+            "exportedAt": exported_at,
+            "folders": _collect_unique_folders(packs),
+            "quizzes": quizzes,
+        },
+        package_id=package_id,
+        package_title=package_title,
+        package_version=package_version,
+    )
     package_json_bytes = json_dumps_canonical(document).encode("utf-8")
 
     buffer = io.BytesIO()
@@ -178,20 +232,32 @@ def _build_crossword_entry(pack: PackRef, item_path: Path) -> dict[str, Any]:
     return entry
 
 
-def build_crossword_package_bytes(packs: list[PackRef], exported_at: str) -> bytes:
+def build_crossword_package_bytes(
+    packs: list[PackRef],
+    exported_at: str,
+    *,
+    package_id: str | None = None,
+    package_title: str | None = None,
+    package_version: str | None = None,
+) -> bytes:
     """Build deterministic .sidcross JSON bytes from one or more crossword packs."""
     crosswords: list[dict[str, Any]] = []
     for pack in packs:
         for item_path in pack.item_files():
             crosswords.append(_build_crossword_entry(pack, item_path))
 
-    document = {
-        "format": CROSSWORD_PACKAGE_FORMAT,
-        "version": CROSSWORD_PACKAGE_VERSION,
-        "exportedAt": exported_at,
-        "folders": _collect_unique_folders(packs),
-        "crosswords": crosswords,
-    }
+    document = _with_package_metadata(
+        {
+            "format": CROSSWORD_PACKAGE_FORMAT,
+            "version": CROSSWORD_PACKAGE_VERSION,
+            "exportedAt": exported_at,
+            "folders": _collect_unique_folders(packs),
+            "crosswords": crosswords,
+        },
+        package_id=package_id,
+        package_title=package_title,
+        package_version=package_version,
+    )
     data = json_dumps_canonical(document).encode("utf-8")
     if len(data) > MAX_CROSSWORD_PACKAGE_BYTES:
         raise ValueError(
@@ -201,11 +267,31 @@ def build_crossword_package_bytes(packs: list[PackRef], exported_at: str) -> byt
     return data
 
 
-def _build_artifact(kind: str, packs: list[PackRef], exported_at: str) -> bytes:
+def _build_artifact(
+    kind: str,
+    packs: list[PackRef],
+    exported_at: str,
+    *,
+    package_id: str | None = None,
+    package_title: str | None = None,
+    package_version: str | None = None,
+) -> bytes:
     if kind == "quiz":
-        return build_quiz_package_bytes(packs, exported_at)
+        return build_quiz_package_bytes(
+            packs,
+            exported_at,
+            package_id=package_id,
+            package_title=package_title,
+            package_version=package_version,
+        )
     if kind == "crossword":
-        return build_crossword_package_bytes(packs, exported_at)
+        return build_crossword_package_bytes(
+            packs,
+            exported_at,
+            package_id=package_id,
+            package_title=package_title,
+            package_version=package_version,
+        )
     raise ValueError(f"Неизвестный тип пакета: {kind}")
 
 
@@ -214,37 +300,50 @@ def pack_repo(
     out_dir: Path,
     exported_at: str = DEFAULT_EXPORTED_AT,
     only: str | None = None,
+    release_version: str | None = None,
 ) -> list[Path]:
     """Validate and build all publishable packs and bundles into out_dir."""
+    normalized_exported_at = _validate_exported_at(exported_at)
+    normalized_version = _normalize_release_version(release_version)
+
     packs, bundles, errors = validate_repo(repo_root)
     if errors:
         detail = "\n".join(f"  - {e}" for e in errors)
         raise ValueError(f"Validation failed with {len(errors)} error(s):\n{detail}")
 
     packs_by_rel = {pack.rel_path: pack for pack in packs}
-    targets: list[tuple[str, str, str, list[PackRef]]] = []
+    targets: list[tuple[str, str, str, str, list[PackRef]]] = []
 
     for pack in packs:
         if pack.publish or only == pack.pack_id:
             if only is None or only == pack.pack_id:
-                targets.append((pack.pack_id, pack.lang, pack.kind, [pack]))
+                targets.append((pack.pack_id, pack.title, pack.lang, pack.kind, [pack]))
 
     for bundle in bundles:
         bundle_id = bundle["id"]
         if only is not None and only != bundle_id:
             continue
+        bundle_title = str(bundle.get("title", "")).strip()
         bundle_packs = [packs_by_rel[rel] for rel in bundle["packs"]]
-        targets.append((bundle_id, bundle["lang"], bundle["kind"], bundle_packs))
+        targets.append((bundle_id, bundle_title, bundle["lang"], bundle["kind"], bundle_packs))
 
     if only is not None and not targets:
         raise ValueError(f"Пакет или бандл '{only}' не найден.")
 
     out_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
-    for target_id, lang, kind, target_packs in targets:
+    version_suffix = f"-{normalized_version}" if normalized_version else ""
+    for target_id, target_title, lang, kind, target_packs in targets:
         ext = KIND_EXTENSIONS[kind]
-        out_path = out_dir / f"{target_id}-{lang}{ext}"
-        payload = _build_artifact(kind, target_packs, exported_at)
+        out_path = out_dir / f"{target_id}-{lang}{version_suffix}{ext}"
+        payload = _build_artifact(
+            kind,
+            target_packs,
+            normalized_exported_at,
+            package_id=target_id,
+            package_title=target_title,
+            package_version=normalized_version,
+        )
         out_path.write_bytes(payload)
         written.append(out_path)
     return written
@@ -264,6 +363,11 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Build only the specified pack or bundle id (allows publish=false packs).",
     )
+    parser.add_argument(
+        "--release-version",
+        default=None,
+        help="Optional release tag/version embedded in metadata and output filename (e.g. v1.2.0).",
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -272,6 +376,7 @@ def main(argv: list[str] | None = None) -> int:
             args.out.resolve(),
             exported_at=args.exported_at,
             only=args.only,
+            release_version=args.release_version,
         )
     except ValueError as exc:
         print(str(exc), file=sys.stderr)

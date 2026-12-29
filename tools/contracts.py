@@ -304,7 +304,7 @@ def is_allowed_answer_char(ch: str) -> bool:
 def normalize_crossword_answer(raw: str) -> str:
     """Mirror CrosswordText.NormalizeAnswer."""
     return (
-        raw.strip()
+        unicodedata.normalize("NFC", raw.strip())
         .upper()
         .replace("–", "-")
         .replace("—", "-")

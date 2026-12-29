@@ -130,8 +130,8 @@ class ValidateCrosswordsTests(unittest.TestCase):
                 {"number": 2, "row": 2, "column": 0, "direction": "Across", "answer": "АБ’ЁМ", "clue": "Велічыня"},
                 {"number": 3, "row": 4, "column": 0, "direction": "Across", "answer": "ІНФАРМАЦЫЯ", "clue": "Звесткі"},
                 {"number": 4, "row": 6, "column": 0, "direction": "Across", "answer": "МОЎНЫ", "clue": "Які адносіцца да мовы"},
-                {"number": 5, "row": 8, "column": 0, "direction": "Across", "answer": "CÓDIGO", "clue": "Instrucciones"},
-                {"number": 6, "row": 10, "column": 0, "direction": "Across", "answer": "DISEÑO", "clue": "Plan visual"},
+                {"number": 5, "row": 8, "column": 0, "direction": "Across", "answer": "co\u0301digo", "clue": "Instrucciones"},
+                {"number": 6, "row": 10, "column": 0, "direction": "Across", "answer": "disen\u0303o", "clue": "Plan visual"},
             ],
         }
         _, _, errors = validate_repo(self._create_repo(cw))

@@ -1,0 +1,115 @@
+{
+  "id": "08-final",
+  "title": "8. Итоговый тест",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, уроки 1–10",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа. Какова суммарная длина всех нарисованных отрезков (в шагах, без учёта перемещений с поднятым пером)? В ответе запишите только число.\n\n```python\nfrom turtle import *\n\ndef dash(n):\n    forward(n)\n    penup()\n    forward(10)\n    pendown()\n\nfor i in range(3):\n    dash(25)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "75",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строки `from turtle import *` и `fillcolor('blue')` уже выполнены. Расставьте строки программы в правильном порядке, чтобы описать функцию `ball(r)`, рисующую закрашенную окружность радиуса `r`, и вызвать её для радиуса `30`.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`def ball(r):`" },
+        { "text": "    `begin_fill()`" },
+        { "text": "    `circle(r)`" },
+        { "text": "    `end_fill()`" },
+        { "text": "`ball(30)`" }
+      ]
+    },
+    {
+      "prompt": "Ученик хотел провести красный отрезок из точки `(0, 100)` в `(100, 100)` без линии от начала координат `(0, 0)`, но получился лишний вертикальный отрезок. В чём ошибка?\n\n```python\nfrom turtle import *\ncolor('red')\ngoto(0, 100)\ngoto(100, 100)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Перед `goto(0, 100)` не вызвана команда `penup()`, а после него — `pendown()`", "isCorrect": true },
+        { "text": "Команда `goto` работает только после предварительного вызова `forward(100)`", "isCorrect": false },
+        { "text": "Вместо `color('red')` нужно было написать `fillcolor('red')` перед `goto`", "isCorrect": false },
+        { "text": "Перед `goto(100, 100)` нужно было повернуть черепашку командой `right(90)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Изначально черепашка стоит в `(0, 0)` и смотрит вправо. В программе уже нарисованы три стороны квадрата. Какую одну команду нужно добавить следующей, чтобы замкнуть квадрат?\n\n```python\nfrom turtle import *\ngoto(80, 0)\ngoto(80, 80)\ngoto(0, 80)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`goto(0, 0)`", "isCorrect": true },
+        { "text": "`goto(-80, -80)`", "isCorrect": false },
+        { "text": "`forward(80)`", "isCorrect": false },
+        { "text": "`left(90)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно нарисовать `5` одинаковых зелёных квадратов со стороной `40` в разных точках рисунка. Какой способ лучше всего использует возможности Python?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Описать функцию `square(size)` с циклом `for i in range(4):`, перемещаться через `goto` с поднятым пером и вызывать `square(40)`", "isCorrect": true },
+        { "text": "Пять раз скопировать все восемь команд рисования квадрата и между ними менять только толщину линии `width`", "isCorrect": false },
+        { "text": "Описать функцию `square(size)` и ни разу её не вызывать, чтобы Python сам повторил её пять раз", "isCorrect": false },
+        { "text": "Заменить команды поворота `left(90)` на `fillcolor('green')` внутри одного цикла `for i in range(5):`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Антон утверждает, что получится квадрат с зелёным контуром и жёлтой заливкой. Вера возражает, что и контур, и заливка станут жёлтыми. Кто прав?\n\n```python\nfrom turtle import *\ncolor('green')\nfillcolor('yellow')\nbegin_fill()\nfor i in range(4):\n    forward(60)\n    left(90)\nend_fill()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Прав Антон: `fillcolor` меняет только цвет заливки, а цвет контура остаётся зелёным", "isCorrect": true },
+        { "text": "Права Вера: любая команда цвета меняет сразу и цвет линии, и цвет заливки", "isCorrect": false },
+        { "text": "Оба ошибаются: цикл `for` нельзя размещать между `begin_fill()` и `end_fill()`", "isCorrect": false },
+        { "text": "Оба правы: заливка станет жёлтой, а контур вернётся к стандартному чёрному цвету", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте команды и конструкции Python с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`goto(50, -30)`", "match": "перемещает черепашку по кратчайшему пути в указанную точку" },
+        { "text": "`width(4)`", "match": "изменяет толщину всех последующих линий" },
+        { "text": "`#`", "match": "начинает комментарий, который Python пропускает" },
+        { "text": "`left(45)`", "match": "поворачивает черепашку налево от текущего направления" },
+        { "text": "`for`", "match": "запускает повторение группы команд заданное число раз" }
+      ]
+    },
+    {
+      "prompt": "Изначально черепашка стоит в `(0, 0)` и смотрит вправо. Выберите все программы, которые нарисуют квадрат со стороной `50`.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\nfor i in range(4):\n    forward(50)\n    left(90)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nfor i in range(4):\n    forward(50)\n    right(90)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nfor i in range(4):\n    forward(50)\n    left(45)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\nfor i in range(3):\n    forward(50)\n    left(90)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Какое число нужно записать на месте пропуска, чтобы черепашка прошла вперёд ровно `140` шагов? В ответе запишите только число.\n\n```python\nfrom turtle import *\n\ndef move(step):\n    forward(step)\n\nfor i in range(_____):\n    move(20)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "7",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Сравните две программы. Чем рисунок второй программы отличается от первой?\n\nПрограмма 1:\n```python\nfrom turtle import *\nforward(60)\ncolor('red')\nforward(60)\n```\n\nПрограмма 2:\n```python\nfrom turtle import *\ncolor('red')\nforward(60)\nforward(60)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Во второй программе весь отрезок длиной `120` будет красным, а в первой — только вторая его половина", "isCorrect": true },
+        { "text": "Во второй программе отрезок окажется в два раза длиннее, чем в первой программе", "isCorrect": false },
+        { "text": "Обе программы нарисуют полностью красный отрезок длиной `120` шагов", "isCorrect": false },
+        { "text": "Во второй программе красной будет только первая половина, а вторая станет стандартного цвета", "isCorrect": false }
+      ]
+    }
+  ]
+}

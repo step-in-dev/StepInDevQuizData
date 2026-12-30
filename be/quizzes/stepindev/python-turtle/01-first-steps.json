@@ -1,0 +1,104 @@
+{
+  "id": "01-first-steps",
+  "title": "1. Першыя крокі і рэдагаванне кода",
+  "source": "StepInDev: Уводзіны ў праграмаванне на Python з чарапашкай, урок 1",
+  "questions": [
+    {
+      "prompt": "Выканана праграма. На колькі ўсяго крокаў наперад перамесціцца чарапашка? У адказе запішыце толькі лік.\n\n```python\nfrom turtle import *\nforward(40)\nforward(65)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "105",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "У рэдактары каманда разарвана на два радкі: у першым запісана `forw`, у другім — `ard(100)`, а тэкставы курсор стаіць у пачатку першага радка. Расстаўце дзеянні ў правільным парадку, каб з дапамогай клавіш `Delete` і `Enter` атрымаць цэлую каманду `forward(100)` і пусты радок пад ёй.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "Перамясціць тэкставы курсор у канец першага радка" },
+        { "text": "Націснуць клавішу `Delete` для склейвання радкоў" },
+        { "text": "Перамясціць тэкставы курсор у канец радка `forward(100)`" },
+        { "text": "Націснуць клавішу `Enter` для дадання новага радка" }
+      ]
+    },
+    {
+      "prompt": "Вучань напісаў праграму, але Python яе не зразумеў. У чым памылка?\n\n```python\nfrom turtle import *\nForward(100)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Каманда `forward` запісана з вялікай літары замест маленькай", "isCorrect": true },
+        { "text": "У пачатку другога радка не хапае водступу з прабелаў", "isCorrect": false },
+        { "text": "У канцы радка `from turtle import *` прапушчана кропка з коскай", "isCorrect": false },
+        { "text": "Лік у дужках каманды `forward` нельга рабіць большым за `50`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "У рэдактары дзве каманды апынуліся ў адным радку: `from turtle import *forward(100)`. Вучань ужо паставіў тэкставы курсор адразу пасля сімвала `*` перад літарай `f`. Якое дзеянне перанясе каманду `forward(100)` на новы радок?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Націснуць клавішу `Enter`", "isCorrect": true },
+        { "text": "Націснуць клавішу `Backspace`", "isCorrect": false },
+        { "text": "Націснуць клавішу `Delete`", "isCorrect": false },
+        { "text": "Націснуць спалучэнне клавіш `Ctrl+Z`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Падчас рэдагавання праграмы вучань выпадкова выдаліў патрэбны радок кода. Якое дзеянне адразу адменіць гэтае выдаленне?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Націснуць спалучэнне клавіш `Ctrl+Z`", "isCorrect": true },
+        { "text": "Націснуць клавішу `Backspace`", "isCorrect": false },
+        { "text": "Націснуць клавішу `Delete`", "isCorrect": false },
+        { "text": "Націснуць клавішу `Enter`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "У радку `forwarx|d(100)` вертыкальная рыса `|` паказвае становішча тэкставага курсора. Трэба выдаліць лішнюю літару `x`. Аня сцвярджае, што для гэтага трэба націснуць `Backspace`, а Барыс — што трэба націснуць `Delete`. Хто мае рацыю?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Аня: `Backspace` выдаляе сімвал злева ад курсора", "isCorrect": true },
+        { "text": "Рацыю мае Барыс: `Delete` выдаляе сімвал злева ад курсора", "isCorrect": false },
+        { "text": "Абое маюць рацыю: абедзве клавішы выдаляюць найбліжэйшую літару `x`", "isCorrect": false },
+        { "text": "Абое памыляюцца: выдаліць літару можна толькі клавішай `Enter`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце элементы радка `from turtle import *` з іх прызначэннем.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`from`", "match": "паказвае, адкуль падключаюцца каманды" },
+        { "text": "`turtle`", "match": "выканаўца, чый набор каманд загружаецца" },
+        { "text": "`import`", "match": "робіць выбраныя каманды даступнымі ў праграме" },
+        { "text": "`*`", "match": "абазначае ўсе каманды модуля цалкам" }
+      ]
+    },
+    {
+      "prompt": "Выберыце ўсе праграмы без памылак, пасля выканання якіх чарапашка перамесціцца наперад роўна на `100` крокаў.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\nforward(100)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nforward(60)\nforward(40)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nforward(60)\nforward(30)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\nforwrd(100)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Параўнайце дзве праграмы. Чым вынік выканання другой праграмы адрозніваецца ад першай?\n\nПраграма 1:\n```python\nfrom turtle import *\nforward(100)\n```\n\nПраграма 2:\n```python\nfrom turtle import *\n forward(100)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Другая праграма не выканаецца з-за лішняга водступу ў пачатку радка", "isCorrect": true },
+        { "text": "У другой праграме чарапашка спачатку ссунецца на адзін крок направа", "isCorrect": false },
+        { "text": "Абедзве праграмы спрацуюць аднолькава, бо Python прапускае прабелы", "isCorrect": false },
+        { "text": "У другой праграме намалюецца адрэзак удвая даўжэйшы", "isCorrect": false }
+      ]
+    }
+  ]
+}

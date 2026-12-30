@@ -1,0 +1,115 @@
+{
+  "id": "02-turns-and-pen",
+  "title": "2. Повороты, углы и перо",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, уроки 2–4",
+  "questions": [
+    {
+      "prompt": "Изначально черепашка смотрит вправо. В какую сторону она будет смотреть после выполнения программы?\n\n```python\nfrom turtle import *\nleft(90)\nleft(90)\nright(90)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Вверх", "isCorrect": true },
+        { "text": "Вниз", "isCorrect": false },
+        { "text": "Влево", "isCorrect": false },
+        { "text": "Вправо", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Считайте, что строка `from turtle import *` уже записана, а перо черепашки опущено. Расставьте команды в правильном порядке, чтобы пропустить `50` шагов без следа, а затем нарисовать отрезок длиной `80` шагов.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`penup()`" },
+        { "text": "`forward(50)`" },
+        { "text": "`pendown()`" },
+        { "text": "`forward(80)`" }
+      ]
+    },
+    {
+      "prompt": "Ученик хотел пропустить `40` шагов без следа, а затем нарисовать отрезок длиной `60` шагов, но черепашка провела сплошную линию на весь путь. В чём ошибка?\n\n```python\nfrom turtle import *\npenup\nforward(40)\npendown()\nforward(60)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "После команды `penup` не записаны круглые скобки `()`", "isCorrect": true },
+        { "text": "В скобках у `penup` обязательно нужно указать число `40`", "isCorrect": false },
+        { "text": "Перед `penup` нужно сначала выполнить команду `pendown()`", "isCorrect": false },
+        { "text": "Команду `penup` нужно поставить после `forward(40)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Изначально черепашка смотрит вправо. В программе уже нарисованы нижняя и правая стороны квадрата. Какую команду нужно добавить следующей, чтобы перед рисованием верхней стороны повернуть черепашку влево?\n\n```python\nfrom turtle import *\nforward(100)\nleft(90)\nforward(100)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`left(90)`", "isCorrect": true },
+        { "text": "`right(90)`", "isCorrect": false },
+        { "text": "`left(45)`", "isCorrect": false },
+        { "text": "`forward(90)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Ученик пишет длинную программу для черепашки из многих команд. Когда лучше всего нажимать кнопку «Выполнить»?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "После добавления каждых одной–двух команд, чтобы быстрее замечать и исправлять ошибки", "isCorrect": true },
+        { "text": "Только после того, как вся программа полностью написана до последней строки", "isCorrect": false },
+        { "text": "Один раз сразу после строки `from turtle import *`, а затем только в конце работы", "isCorrect": false },
+        { "text": "Только в том случае, если редактор уже сообщил об ошибке в тексте программы", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Денис утверждает, что черепашка нарисует прямой отрезок длиной `100` шагов, потому что строка с `#` игнорируется. Егор считает, что черепашка повернёт на `90` градусов, а `#` просто выделяет строку. Кто прав?\n\n```python\nfrom turtle import *\nforward(50)\n# left(90)\nforward(50)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Прав Денис: Python игнорирует всё, что записано после `#` до конца строки", "isCorrect": true },
+        { "text": "Прав Егор: символ `#` служит для заметки, но не отменяет команду в строке", "isCorrect": false },
+        { "text": "Оба ошибаются: программа вообще не запустится из-за символа `#`", "isCorrect": false },
+        { "text": "Оба правы: поворот выполнится, но отрезок всё равно останется прямым", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте команды и понятие с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`forward(100)`", "match": "перемещение вперёд на заданное число шагов" },
+        { "text": "`left(45)`", "match": "поворот налево от текущего направления" },
+        { "text": "`right(90)`", "match": "поворот направо на прямой угол" },
+        { "text": "параметр", "match": "число в скобках, уточняющее действие команды" }
+      ]
+    },
+    {
+      "prompt": "Изначально черепашка смотрит вправо. Выберите все программы, после выполнения которых черепашка будет смотреть вниз.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\nright(90)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nright(45)\nright(45)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nleft(90)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\nleft(45)\nright(45)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Какова суммарная длина всех нарисованных отрезков (в шагах)? В ответе запишите только число.\n\n```python\nfrom turtle import *\nforward(60)\npenup()\nforward(40)\npendown()\nforward(35)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "95",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Изначально черепашка смотрит вправо. Чем отрезок из второй программы отличается от отрезка из первой?\n\nПрограмма 1:\n```python\nfrom turtle import *\nleft(45)\nforward(100)\n```\n\nПрограмма 2:\n```python\nfrom turtle import *\nright(45)\nforward(100)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Отрезок такой же длины направлен под углом `45` градусов вниз вправо, а не вверх вправо", "isCorrect": true },
+        { "text": "Отрезок направлен в ту же сторону, но его длина уменьшится вдвое", "isCorrect": false },
+        { "text": "Отрезок направлен вертикально вниз вместо горизонтального", "isCorrect": false },
+        { "text": "Обе программы нарисуют одинаковый отрезок, так как угол равен `45` градусам", "isCorrect": false }
+      ]
+    }
+  ]
+}

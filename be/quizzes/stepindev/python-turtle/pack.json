@@ -1,0 +1,10 @@
+{
+  "id": "stepindev-python-turtle",
+  "lang": "be",
+  "kind": "quiz",
+  "folder": "Python з чарапашкай",
+  "title": "Уводзіны ў праграмаванне на Python з чарапашкай",
+  "description": "8 тэстаў па курсе StepInDev «Уводзіны ў праграмаванне на Python з чарапашкай» (урокі 1–10 і выніковы тэст).",
+  "source": "StepInDev: Уводзіны ў праграмаванне на Python з чарапашкай",
+  "publish": true
+}

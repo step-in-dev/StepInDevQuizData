@@ -1,0 +1,110 @@
+{
+  "id": "06-functions",
+  "title": "6. Функции и параметры",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, уроки 8–9",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа. На сколько всего шагов вперёд переместится черепашка? В ответе запишите только число.\n\n```python\nfrom turtle import *\n\ndef step(n):\n    forward(n)\n    forward(n)\n\nstep(30)\nstep(20)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "100",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from turtle import *` уже записана. Расставьте строки программы в правильном порядке, чтобы описать функцию `line` с параметром `n`, рисующую красный отрезок длины `n`, и вызвать её со значением `80`.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`def line(n):`" },
+        { "text": "    `color('red')`" },
+        { "text": "    `forward(n)`" },
+        { "text": "`line(80)`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу с функцией, но Python сообщил об ошибке. В чём причина?\n\n```python\nfrom turtle import *\n\ndraw()\n\ndef draw():\n    forward(100)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Функция `draw()` вызвана раньше, чем она описана в программе", "isCorrect": true },
+        { "text": "У функции `draw` обязательно должен быть хотя бы один параметр", "isCorrect": false },
+        { "text": "Команду `forward(100)` внутри функции нельзя записывать с отступом", "isCorrect": false },
+        { "text": "Имя `draw` является ключевым словом Python и его нельзя использовать", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В программе описана функция с двумя параметрами:\n\n```python\nfrom turtle import *\n\ndef corner(length, angle):\n    forward(length)\n    left(angle)\n    forward(length)\n```\n\nКакая строка правильно вызовет эту функцию для отрезков длиной `60` и поворота на `90` градусов?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`corner(60, 90)`", "isCorrect": true },
+        { "text": "`corner(90, 60)`", "isCorrect": false },
+        { "text": "`def corner(60, 90):`", "isCorrect": false },
+        { "text": "`corner(length, angle)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно нарисовать три похожие ступеньки разных размеров: `30`, `50` и `80` шагов. Как лучше всего решить эту задачу с помощью функций?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Создать одну функцию `stair(size)` с параметром и вызвать её для `30`, `50` и `80`", "isCorrect": true },
+        { "text": "Создать три отдельные функции без параметров и вообще не вызывать их в программе", "isCorrect": false },
+        { "text": "Создать функцию `stair()` без параметров и передавать числа в скобках при вызове", "isCorrect": false },
+        { "text": "Создать функцию с именем `3stairs()` и перечислить в её имени все три размера", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Кирилл утверждает, что черепашка нарисует отрезок длиной `50` и повернёт налево. Лена считает, что черепашка ничего не нарисует. Кто прав?\n\n```python\nfrom turtle import *\n\ndef side():\n    forward(50)\n    left(90)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Права Лена: при описании функции команды из её тела не выполняются без вызова", "isCorrect": true },
+        { "text": "Прав Кирилл: Python сразу выполняет команды из тела `def` сверху вниз", "isCorrect": false },
+        { "text": "Оба ошибаются: программа завершится ошибкой, если функцию не вызвать", "isCorrect": false },
+        { "text": "Оба правы: выполнится только `forward(50)`, а команда поворота не сработает", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте элементы заголовка функции `def move_step(size):` с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`def`", "match": "ключевое слово, с которого начинается описание функции" },
+        { "text": "`move_step`", "match": "имя создаваемой функции" },
+        { "text": "`size`", "match": "параметр, получающий значение при вызове" },
+        { "text": "`:`", "match": "символ, завершающий заголовок перед телом функции" }
+      ]
+    },
+    {
+      "prompt": "Выберите все допустимые имена для функции или параметра в Python.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`draw_star`", "isCorrect": true },
+        { "text": "`step2`", "isCorrect": true },
+        { "text": "`2step`", "isCorrect": false },
+        { "text": "`import`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Какой клавишей на клавиатуре удобно добавлять отступ для строк тела функции? В ответе запишите только название клавиши на английском.",
+      "type": "OpenText",
+      "acceptedAnswer": "Tab",
+      "points": 1
+    },
+    {
+      "prompt": "Сравните две программы. Чем общее пройденное расстояние во второй программе отличается от первой?\n\nПрограмма 1:\n```python\nfrom turtle import *\n\ndef draw():\n    forward(40)\n    forward(40)\n\ndraw()\ndraw()\n```\n\nПрограмма 2:\n```python\nfrom turtle import *\n\ndef draw():\n    forward(40)\nforward(40)\n\ndraw()\ndraw()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Во второй программе черепашка пройдёт `120` шагов вместо `160`, так как вторая команда `forward(40)` вышла из тела функции", "isCorrect": true },
+        { "text": "В обеих программах черепашка пройдёт одинаковое расстояние `160` шагов, потому что команды не изменились", "isCorrect": false },
+        { "text": "Во второй программе черепашка пройдёт `80` шагов вместо `160`, потому что строка без отступа не выполнится", "isCorrect": false },
+        { "text": "Вторая программа завершится ошибкой, так как тело функции не может состоять из одной команды", "isCorrect": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "stepindev-python-turtle",
+  "lang": "ru",
+  "kind": "quiz",
+  "folder": "Python с черепашкой",
+  "title": "Введение в программирование на Python с черепашкой",
+  "description": "8 тестов по курсу StepInDev «Введение в программирование на Python с черепашкой» (уроки 1–10 и итоговый тест).",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой",
+  "publish": true
+}

@@ -1,0 +1,104 @@
+{
+  "id": "05-fill-and-circle",
+  "title": "5. Заливка цветом и окружность",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, урок 7",
+  "questions": [
+    {
+      "prompt": "Первая окружность нарисована командой `circle(25)`. Нужно нарисовать вторую окружность, радиус которой в `3` раза больше. Какое число нужно записать в скобках команды `circle`? В ответе запишите только число.",
+      "type": "OpenText",
+      "acceptedAnswer": "75",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строки `from turtle import *` и `fillcolor('red')` уже выполнены, а черепашка стоит в точке `(0, 0)` и смотрит вправо. Расставьте команды в правильном порядке, чтобы нарисовать и закрасить треугольник с вершинами `(0, 0)`, `(100, 0)` и `(0, 100)`.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`begin_fill()`" },
+        { "text": "`forward(100)`" },
+        { "text": "`goto(0, 100)`" },
+        { "text": "`end_fill()`" }
+      ]
+    },
+    {
+      "prompt": "Ученик хотел получить окружность с синим контуром и жёлтой заливкой, но и контур, и заливка стали синими. В чём ошибка?\n\n```python\nfrom turtle import *\nfillcolor('yellow')\ncolor('blue')\nbegin_fill()\ncircle(50)\nend_fill()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Команда `color('blue')` задаёт и цвет линии, и цвет заливки, поэтому она заменила жёлтую заливку на синюю", "isCorrect": true },
+        { "text": "Команды `fillcolor` и `color` нельзя использовать в одной программе вместе с `circle(50)`", "isCorrect": false },
+        { "text": "Перед `circle(50)` нужно вызвать `end_fill()`, а после `circle(50)` — команду `begin_fill()`", "isCorrect": false },
+        { "text": "Цвет `yellow` не поддерживается для заливки окружностей и автоматически меняется на синий", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Ученик хочет нарисовать окружность радиуса `60` с красным контуром шириной `5` (без заливки) и уже записал:\n\n```python\nfrom turtle import *\ncolor('red')\n```\n\nКакую команду нужно добавить следующей, чтобы задать нужную толщину линии перед `circle(60)`?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`width(5)`", "isCorrect": true },
+        { "text": "`circle(60, 5)`", "isCorrect": false },
+        { "text": "`fillcolor(5)`", "isCorrect": false },
+        { "text": "`begin_fill(5)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно нарисовать крупную окружность радиуса `80` с толстым синим контуром (ширина `6`), но без заливки внутри. Какой набор команд для этого нужен?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`color('blue')`, `width(6)` и `circle(80)`", "isCorrect": true },
+        { "text": "`fillcolor('blue')`, `width(6)` и `circle(80)`", "isCorrect": false },
+        { "text": "`color('blue')`, `begin_fill()`, `circle(80)` и `end_fill()`", "isCorrect": false },
+        { "text": "`width(6)` и `circle('blue', 80)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Ирина считает, что обе окружности совпадут в одном месте, ведь положение черепашки не менялось. Максим утверждает, что вторая окружность появится в другом месте. Кто прав?\n\n```python\nfrom turtle import *\ncircle(40)\nleft(90)\ncircle(40)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Прав Максим: место рисования окружности зависит и от положения, и от направления черепашки", "isCorrect": true },
+        { "text": "Права Ирина: `circle(40)` всегда строит окружность вокруг одной и той же точки", "isCorrect": false },
+        { "text": "Оба ошибаются: после команды `left(90)` вторая окружность окажется больше по радиусу", "isCorrect": false },
+        { "text": "Оба правы: окружности совпадут в центре, но изменят толщину и цвет контура", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте команды с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`fillcolor('green')`", "match": "выбирает цвет только для внутреннего заполнения фигуры" },
+        { "text": "`begin_fill()`", "match": "отмечает начало контура закрашиваемой фигуры" },
+        { "text": "`end_fill()`", "match": "завершает контур и закрашивает фигуру" },
+        { "text": "`circle(40)`", "match": "рисует окружность указанного радиуса" }
+      ]
+    },
+    {
+      "prompt": "Выберите все программы, после выполнения которых получится окружность с синей заливкой внутри.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\ncolor('blue')\nbegin_fill()\ncircle(40)\nend_fill()\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nfillcolor('blue')\nbegin_fill()\ncircle(40)\nend_fill()\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nfillcolor('blue')\ncircle(40)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\ncolor('blue')\ncircle(40)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сравните две программы. Чем рисунок второй программы отличается от первой?\n\nПрограмма 1:\n```python\nfrom turtle import *\ncolor('red')\ncircle(50)\n```\n\nПрограмма 2:\n```python\nfrom turtle import *\nfillcolor('red')\nbegin_fill()\ncircle(50)\nend_fill()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Во второй программе окружность будет с чёрным контуром и красной заливкой, а в первой — только с красным контуром", "isCorrect": true },
+        { "text": "Во второй программе окружность будет с красным контуром и красной заливкой, а в первой — с чёрным контуром", "isCorrect": false },
+        { "text": "Обе программы нарисуют одинаковую окружность с красным контуром и красной заливкой", "isCorrect": false },
+        { "text": "Во второй программе окружность станет больше по размеру, но останется без заливки", "isCorrect": false }
+      ]
+    }
+  ]
+}

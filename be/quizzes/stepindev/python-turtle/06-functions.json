@@ -1,0 +1,110 @@
+{
+  "id": "06-functions",
+  "title": "6. Функцыі і параметры",
+  "source": "StepInDev: Уводзіны ў праграмаванне на Python з чарапашкай, урокі 8–9",
+  "questions": [
+    {
+      "prompt": "Выканана праграма. На колькі ўсяго крокаў наперад перамесціцца чарапашка? У адказе запішыце толькі лік.\n\n```python\nfrom turtle import *\n\ndef step(n):\n    forward(n)\n    forward(n)\n\nstep(30)\nstep(20)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "100",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Лічыце, што радок `from turtle import *` ужо запісаны. Расстаўце радкі праграмы ў правільным парадку, каб апісаць функцыю `line` з параметрам `n`, якая малюе чырвоны адрэзак даўжыні `n`, і выклікаць яе са значэннем `80`.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`def line(n):`" },
+        { "text": "    `color('red')`" },
+        { "text": "    `forward(n)`" },
+        { "text": "`line(80)`" }
+      ]
+    },
+    {
+      "prompt": "Вучань напісаў праграму з функцыяй, але Python паведаміў пра памылку. У чым прычына?\n\n```python\nfrom turtle import *\n\ndraw()\n\ndef draw():\n    forward(100)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Функцыя `draw()` выклікана раней, чым яна апісана ў праграме", "isCorrect": true },
+        { "text": "У функцыі `draw` абавязкова павінен быць хоць бы адзін параметр", "isCorrect": false },
+        { "text": "Каманду `forward(100)` унутры функцыі нельга запісваць з водступам", "isCorrect": false },
+        { "text": "Імя `draw` з’яўляецца ключавым словам Python і яго нельга выкарыстоўваць", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "У праграме апісана функцыя з двума параметрамі:\n\n```python\nfrom turtle import *\n\ndef corner(length, angle):\n    forward(length)\n    left(angle)\n    forward(length)\n```\n\nЯкі радок правільна выкліча гэтую функцыю для адрэзкаў даўжынёй `60` і павароту на `90` градусаў?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`corner(60, 90)`", "isCorrect": true },
+        { "text": "`corner(90, 60)`", "isCorrect": false },
+        { "text": "`def corner(60, 90):`", "isCorrect": false },
+        { "text": "`corner(length, angle)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Трэба намаляваць тры падобныя прыступкі розных памераў: `30`, `50` і `80` крокаў. Як найлепш рашыць гэтую задачу з дапамогай функцый?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Стварыць адну функцыю `stair(size)` з параметрам і выклікаць яе для `30`, `50` і `80`", "isCorrect": true },
+        { "text": "Стварыць тры асобныя функцыі без параметраў і наогул не выклікаць іх у праграме", "isCorrect": false },
+        { "text": "Стварыць функцыю `stair()` без параметраў і перадаваць лікі ў дужках пры выкліку", "isCorrect": false },
+        { "text": "Стварыць функцыю з імем `3stairs()` і пералічыць у яе імені ўсе тры памеры", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Выканана праграма. Кірыл сцвярджае, што чарапашка намалюе адрэзак даўжынёй `50` і паверне налева. Алена лічыць, што чарапашка нічога не намалюе. Хто мае рацыю?\n\n```python\nfrom turtle import *\n\ndef side():\n    forward(50)\n    left(90)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Алена: пры апісанні функцыі каманды з яе цела не выконваюцца без выкліку", "isCorrect": true },
+        { "text": "Рацыю мае Кірыл: Python адразу выконвае каманды з цела `def` зверху ўніз", "isCorrect": false },
+        { "text": "Абое памыляюцца: праграма завершыцца памылкай, калі функцыю не выклікаць", "isCorrect": false },
+        { "text": "Абое маюць рацыю: выканаецца толькі `forward(50)`, а каманда павароту не спрацуе", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце элементы загалоўка функцыі `def move_step(size):` з іх прызначэннем.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`def`", "match": "ключавое слова, з якога пачынаецца апісанне функцыі" },
+        { "text": "`move_step`", "match": "імя новай функцыі" },
+        { "text": "`size`", "match": "параметр, які атрымлівае значэнне пры выкліку" },
+        { "text": "`:`", "match": "сімвал, які завяршае загаловак перад целам функцыі" }
+      ]
+    },
+    {
+      "prompt": "Выберыце ўсе дапушчальныя імёны для функцыі або параметра ў Python.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`draw_star`", "isCorrect": true },
+        { "text": "`step2`", "isCorrect": true },
+        { "text": "`2step`", "isCorrect": false },
+        { "text": "`import`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Якой клавішай на клавіятуры зручна дадаваць водступ для радкоў цела функцыі? У адказе запішыце толькі назву клавішы на англійскай мове.",
+      "type": "OpenText",
+      "acceptedAnswer": "Tab",
+      "points": 1
+    },
+    {
+      "prompt": "Параўнайце дзве праграмы. Чым агульная пройдзеная адлегласць у другой праграме адрозніваецца ад першай?\n\nПраграма 1:\n```python\nfrom turtle import *\n\ndef draw():\n    forward(40)\n    forward(40)\n\ndraw()\ndraw()\n```\n\nПраграма 2:\n```python\nfrom turtle import *\n\ndef draw():\n    forward(40)\nforward(40)\n\ndraw()\ndraw()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "У другой праграме чарапашка пройдзе `120` крокаў замест `160`, бо другая каманда `forward(40)` выйшла з цела функцыі", "isCorrect": true },
+        { "text": "У абедзвюх праграмах чарапашка пройдзе аднолькавую адлегласць `160` крокаў, бо каманды не змяніліся", "isCorrect": false },
+        { "text": "У другой праграме чарапашка пройдзе `80` крокаў замест `160`, бо радок без водступу не выканаецца", "isCorrect": false },
+        { "text": "Другая праграма завершыцца памылкай, бо цела функцыі не можа складацца з адной каманды", "isCorrect": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "03-color-and-width",
+  "title": "3. Цвет и ширина линии",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, урок 5",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа. Какого цвета окажется второй нарисованный отрезок?\n\n```python\nfrom turtle import *\nforward(50)\ncolor('green')\nforward(50)\ncolor('red')\nforward(50)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Зелёного", "isCorrect": true },
+        { "text": "Чёрного", "isCorrect": false },
+        { "text": "Красного", "isCorrect": false },
+        { "text": "Синего", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Считайте, что строка `from turtle import *` уже записана. Расставьте команды в правильном порядке, чтобы на одной прямой получились три последовательных отрезка: длиной `40` стандартного цвета, длиной `80` синего цвета и длиной `30` красного цвета.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`forward(40)`" },
+        { "text": "`color('blue')`" },
+        { "text": "`forward(80)`" },
+        { "text": "`color('red')`" },
+        { "text": "`forward(30)`" }
+      ]
+    },
+    {
+      "prompt": "Ученик хотел нарисовать жёлтый отрезок, но Python сообщил об ошибке. В чём причина?\n\n```python\nfrom turtle import *\ncolor(yellow)\nforward(100)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Название цвета `yellow` не заключено в кавычки", "isCorrect": true },
+        { "text": "Команду `color` нужно вызывать после `forward(100)`", "isCorrect": false },
+        { "text": "Вместо слова `yellow` в команде `color` нужно указать число", "isCorrect": false },
+        { "text": "Жёлтый цвет нельзя задавать до первого движения черепашки", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В программе уже нарисован широкий отрезок. Какую команду нужно добавить следующей, чтобы следующий отрезок стал тоньше и имел ширину `2`?\n\n```python\nfrom turtle import *\nwidth(8)\nforward(100)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`width(2)`", "isCorrect": true },
+        { "text": "`width(-6)`", "isCorrect": false },
+        { "text": "`width('2')`", "isCorrect": false },
+        { "text": "`color(2)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Маша утверждает, что оба отрезка будут красными шириной `5`. Павел возражает, что после поворота настройки сбросятся и второй отрезок станет стандартным. Кто прав?\n\n```python\nfrom turtle import *\ncolor('red')\nwidth(5)\nforward(60)\nleft(90)\nforward(60)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Права Маша: заданные цвет и ширина действуют на все последующие линии", "isCorrect": true },
+        { "text": "Прав Павел: команда поворота сбрасывает цвет и ширину линии", "isCorrect": false },
+        { "text": "Оба ошибаются: `width(5)` отменяет ранее выбранный цвет `color('red')`", "isCorrect": false },
+        { "text": "Оба правы: цвет сохранится для обоих отрезков, а ширина — только для первого", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте команды с тем, как они влияют на последующие линии.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`color('gray')`", "match": "переключает цвет линий на серый" },
+        { "text": "`color('black')`", "match": "переключает цвет линий на чёрный" },
+        { "text": "`width(1)`", "match": "задаёт самую тонкую линию" },
+        { "text": "`width(10)`", "match": "задаёт заметно более толстую линию" }
+      ]
+    },
+    {
+      "prompt": "Выберите все программы, которые нарисуют зелёный отрезок шириной `5`.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\ncolor('green')\nwidth(5)\nforward(100)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nwidth(5)\ncolor('green')\nforward(100)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nforward(100)\ncolor('green')\nwidth(5)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\ncolor('green')\nforward(100)\nwidth(5)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Какова суммарная длина всех отрезков шириной `6` (в шагах)? В ответе запишите только число.\n\n```python\nfrom turtle import *\nwidth(3)\nforward(40)\nwidth(6)\nforward(50)\nforward(30)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "80",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    }
+  ]
+}

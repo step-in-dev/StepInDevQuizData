@@ -1,0 +1,104 @@
+{
+  "id": "05-fill-and-circle",
+  "title": "5. Заліўка колерам і акружнасць",
+  "source": "StepInDev: Уводзіны ў праграмаванне на Python з чарапашкай, урок 7",
+  "questions": [
+    {
+      "prompt": "Першая акружнасць намалявана камандай `circle(25)`. Трэба намаляваць другую акружнасць, радыус якой у `3` разы большы. Які лік трэба запісаць у дужках каманды `circle`? У адказе запішыце толькі лік.",
+      "type": "OpenText",
+      "acceptedAnswer": "75",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Лічыце, што радкі `from turtle import *` і `fillcolor('red')` ужо выкананы, а чарапашка стаіць у пункце `(0, 0)` і глядзіць направа. Расстаўце каманды ў правільным парадку, каб намаляваць і зафарбаваць трохвугольнік з вяршынямі `(0, 0)`, `(100, 0)` і `(0, 100)`.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`begin_fill()`" },
+        { "text": "`forward(100)`" },
+        { "text": "`goto(0, 100)`" },
+        { "text": "`end_fill()`" }
+      ]
+    },
+    {
+      "prompt": "Вучань хацеў атрымаць акружнасць з сінім контурам і жоўтай заліўкай, але і контур, і заліўка сталі сінімі. У чым памылка?\n\n```python\nfrom turtle import *\nfillcolor('yellow')\ncolor('blue')\nbegin_fill()\ncircle(50)\nend_fill()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Каманда `color('blue')` задае і колер лініі, і колер заліўкі, таму яна замяніла жоўтую заліўку на сінюю", "isCorrect": true },
+        { "text": "Каманды `fillcolor` і `color` нельга выкарыстоўваць у адной праграме разам з `circle(50)`", "isCorrect": false },
+        { "text": "Перад `circle(50)` трэба выклікаць `end_fill()`, а пасля `circle(50)` — каманду `begin_fill()`", "isCorrect": false },
+        { "text": "Колер `yellow` не падтрымліваецца для заліўкі акружнасцей і аўтаматычна мяняецца на сіні", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Вучань хоча намаляваць акружнасць радыуса `60` з чырвоным контурам шырынёй `5` (без заліўкі) і ўжо запісаў:\n\n```python\nfrom turtle import *\ncolor('red')\n```\n\nЯкую каманду трэба дадаць наступнай, каб задаць патрэбную таўшчыню лініі перад `circle(60)`?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`width(5)`", "isCorrect": true },
+        { "text": "`circle(60, 5)`", "isCorrect": false },
+        { "text": "`fillcolor(5)`", "isCorrect": false },
+        { "text": "`begin_fill(5)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Трэба намаляваць буйную акружнасць радыуса `80` з тоўстым сінім контурам (шырыня `6`), але без заліўкі ўнутры. Які набор каманд для гэтага патрэбны?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`color('blue')`, `width(6)` і `circle(80)`", "isCorrect": true },
+        { "text": "`fillcolor('blue')`, `width(6)` і `circle(80)`", "isCorrect": false },
+        { "text": "`color('blue')`, `begin_fill()`, `circle(80)` і `end_fill()`", "isCorrect": false },
+        { "text": "`width(6)` і `circle('blue', 80)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Выканана праграма. Ірына лічыць, што абедзве акружнасці супадуць у адным месцы, бо становішча чарапашкі не мянялася. Максім сцвярджае, што другая акружнасць з’явіцца ў іншым месцы. Хто мае рацыю?\n\n```python\nfrom turtle import *\ncircle(40)\nleft(90)\ncircle(40)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Максім: месца малявання акружнасці залежыць і ад становішча, і ад напрамку чарапашкі", "isCorrect": true },
+        { "text": "Рацыю мае Ірына: `circle(40)` заўсёды будуе акружнасць вакол аднаго і таго ж пункта", "isCorrect": false },
+        { "text": "Абое памыляюцца: пасля каманды `left(90)` другая акружнасць апынецца большай па радыусе", "isCorrect": false },
+        { "text": "Абое маюць рацыю: акружнасці супадуць у цэнтры, але зменяць таўшчыню і колер контуру", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце каманды з іх прызначэннем.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`fillcolor('green')`", "match": "выбірае колер толькі для ўнутранага запаўнення фігуры" },
+        { "text": "`begin_fill()`", "match": "пазначае пачатак контуру фігуры, якую трэба зафарбаваць" },
+        { "text": "`end_fill()`", "match": "завяршае контур і зафарбоўвае фігуру" },
+        { "text": "`circle(40)`", "match": "малюе акружнасць указанага радыуса" }
+      ]
+    },
+    {
+      "prompt": "Выберыце ўсе праграмы, пасля выканання якіх атрымаецца акружнасць з сіняй заліўкай унутры.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\ncolor('blue')\nbegin_fill()\ncircle(40)\nend_fill()\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nfillcolor('blue')\nbegin_fill()\ncircle(40)\nend_fill()\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nfillcolor('blue')\ncircle(40)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\ncolor('blue')\ncircle(40)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Параўнайце дзве праграмы. Чым малюнак другой праграмы адрозніваецца ад першай?\n\nПраграма 1:\n```python\nfrom turtle import *\ncolor('red')\ncircle(50)\n```\n\nПраграма 2:\n```python\nfrom turtle import *\nfillcolor('red')\nbegin_fill()\ncircle(50)\nend_fill()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "У другой праграме акружнасць будзе з чорным контурам і чырвонай заліўкай, а ў першай — толькі з чырвоным контурам", "isCorrect": true },
+        { "text": "У другой праграме акружнасць будзе з чырвоным контурам і чырвонай заліўкай, а ў першай — з чорным контурам", "isCorrect": false },
+        { "text": "Абедзве праграмы намалююць аднолькавую акружнасць з чырвоным контурам і чырвонай заліўкай", "isCorrect": false },
+        { "text": "У другой праграме акружнасць стане большай па памеры, але застанецца без заліўкі", "isCorrect": false }
+      ]
+    }
+  ]
+}

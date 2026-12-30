@@ -1,0 +1,115 @@
+{
+  "id": "02-turns-and-pen",
+  "title": "2. Павароты, вуглы і пяро",
+  "source": "StepInDev: Уводзіны ў праграмаванне на Python з чарапашкай, урокі 2–4",
+  "questions": [
+    {
+      "prompt": "Спачатку чарапашка глядзіць направа. У які бок яна будзе глядзець пасля выканання праграмы?\n\n```python\nfrom turtle import *\nleft(90)\nleft(90)\nright(90)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Уверх", "isCorrect": true },
+        { "text": "Уніз", "isCorrect": false },
+        { "text": "Налева", "isCorrect": false },
+        { "text": "Направа", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Лічыце, што радок `from turtle import *` ужо запісаны, а пяро чарапашкі апушчана. Расстаўце каманды ў правільным парадку, каб прапусціць `50` крокаў без следу, а потым намаляваць адрэзак даўжынёй `80` крокаў.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`penup()`" },
+        { "text": "`forward(50)`" },
+        { "text": "`pendown()`" },
+        { "text": "`forward(80)`" }
+      ]
+    },
+    {
+      "prompt": "Вучань хацеў прапусціць `40` крокаў без следу, а потым намаляваць адрэзак даўжынёй `60` крокаў, але чарапашка правяла суцэльную лінію на ўвесь шлях. У чым памылка?\n\n```python\nfrom turtle import *\npenup\nforward(40)\npendown()\nforward(60)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Пасля каманды `penup` не запісаны круглыя дужкі `()`", "isCorrect": true },
+        { "text": "У дужках у `penup` абавязкова трэба ўказаць лік `40`", "isCorrect": false },
+        { "text": "Перад `penup` трэба спачатку выканаць каманду `pendown()`", "isCorrect": false },
+        { "text": "Каманду `penup` трэба паставіць пасля `forward(40)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Спачатку чарапашка глядзіць направа. У праграме ўжо намаляваны ніжні і правы бакі квадрата. Якую каманду трэба дадаць наступнай, каб перад маляваннем верхняга боку павярнуць чарапашку налева?\n\n```python\nfrom turtle import *\nforward(100)\nleft(90)\nforward(100)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`left(90)`", "isCorrect": true },
+        { "text": "`right(90)`", "isCorrect": false },
+        { "text": "`left(45)`", "isCorrect": false },
+        { "text": "`forward(90)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Вучань піша доўгую праграму для чарапашкі з многіх каманд. Калі найлепш націскаць кнопку «Выканаць»?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Пасля дадання кожных адной–дзвюх каманд, каб хутчэй заўважаць і выпраўляць памылкі", "isCorrect": true },
+        { "text": "Толькі пасля таго, як уся праграма цалкам напісана да апошняга радка", "isCorrect": false },
+        { "text": "Адзін раз адразу пасля радка `from turtle import *`, а потым толькі ў канцы працы", "isCorrect": false },
+        { "text": "Толькі ў тым выпадку, калі рэдактар ужо паведаміў пра памылку ў тэксце праграмы", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Выканана праграма. Дзяніс сцвярджае, што чарапашка намалюе прамы адрэзак даўжынёй `100` крокаў, бо радок з `#` ігнаруецца. Ягор лічыць, што чарапашка паверне на `90` градусаў, а `#` проста вылучае радок. Хто мае рацыю?\n\n```python\nfrom turtle import *\nforward(50)\n# left(90)\nforward(50)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Дзяніс: Python ігнаруе ўсё, што запісана пасля `#` да канца радка", "isCorrect": true },
+        { "text": "Рацыю мае Ягор: сімвал `#` служыць для нататкі, але не адмяняе каманду ў радку", "isCorrect": false },
+        { "text": "Абое памыляюцца: праграма наогул не запусціцца з-за сімвала `#`", "isCorrect": false },
+        { "text": "Абое маюць рацыю: паварот выканаецца, але адрэзак усё роўна застанецца прамым", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце каманды і паняцце з іх прызначэннем.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`forward(100)`", "match": "перамяшчэнне наперад на зададзеную колькасць крокаў" },
+        { "text": "`left(45)`", "match": "паварот налева ад бягучага напрамку" },
+        { "text": "`right(90)`", "match": "паварот направа на прамы вугал" },
+        { "text": "параметр", "match": "лік у дужках, які ўдакладняе дзеянне каманды" }
+      ]
+    },
+    {
+      "prompt": "Спачатку чарапашка глядзіць направа. Выберыце ўсе праграмы, пасля выканання якіх чарапашка будзе глядзець уніз.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\nright(90)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nright(45)\nright(45)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nleft(90)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\nleft(45)\nright(45)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Выканана праграма. Якая сумарная даўжыня ўсіх намаляваных адрэзкаў (у кроках)? У адказе запішыце толькі лік.\n\n```python\nfrom turtle import *\nforward(60)\npenup()\nforward(40)\npendown()\nforward(35)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "95",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Спачатку чарапашка глядзіць направа. Чым адрэзак з другой праграмы адрозніваецца ад адрэзка з першай?\n\nПраграма 1:\n```python\nfrom turtle import *\nleft(45)\nforward(100)\n```\n\nПраграма 2:\n```python\nfrom turtle import *\nright(45)\nforward(100)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Адрэзак такой жа даўжыні накіраваны пад вуглом `45` градусаў уніз направа, а не ўверх направа", "isCorrect": true },
+        { "text": "Адрэзак накіраваны ў той жа бок, але яго даўжыня зменшыцца ўдвая", "isCorrect": false },
+        { "text": "Адрэзак накіраваны вертыкальна ўніз замест гарызантальнага", "isCorrect": false },
+        { "text": "Абедзве праграмы намалююць аднолькавы адрэзак, бо вугал роўны `45` градусам", "isCorrect": false }
+      ]
+    }
+  ]
+}

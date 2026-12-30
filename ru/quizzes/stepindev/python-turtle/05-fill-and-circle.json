@@ -47,18 +47,18 @@
       ]
     },
     {
-      "prompt": "Нужно нарисовать крупную окружность радиуса `80` с толстым синим контуром (ширина `6`), но без заливки внутри. Какой набор команд для этого нужен?",
+      "prompt": "Нужно нарисовать окружность радиуса `80` с синим контуром и жёлтой заливкой внутри. Какой порядок команд для этого подходит?",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "`color('blue')`, `width(6)` и `circle(80)`", "isCorrect": true },
-        { "text": "`fillcolor('blue')`, `width(6)` и `circle(80)`", "isCorrect": false },
-        { "text": "`color('blue')`, `begin_fill()`, `circle(80)` и `end_fill()`", "isCorrect": false },
-        { "text": "`width(6)` и `circle('blue', 80)`", "isCorrect": false }
+        { "text": "`color('blue')`, `fillcolor('yellow')`, `begin_fill()`, `circle(80)` и `end_fill()`", "isCorrect": true },
+        { "text": "`fillcolor('yellow')`, `color('blue')`, `begin_fill()`, `circle(80)` и `end_fill()`", "isCorrect": false },
+        { "text": "`color('blue')`, `fillcolor('yellow')`, `circle(80)` и `end_fill()`", "isCorrect": false },
+        { "text": "`color('blue')`, `begin_fill()`, `fillcolor('yellow')` и `circle(80)`", "isCorrect": false }
       ]
     },
     {
-      "prompt": "Была выполнена программа. Ирина считает, что обе окружности совпадут в одном месте, ведь положение черепашки не менялось. Максим утверждает, что вторая окружность появится в другом месте. Кто прав?\n\n```python\nfrom turtle import *\ncircle(40)\nleft(90)\ncircle(40)\n```",
+      "prompt": "Была выполнена программа. Ирина считает, что обе окружности совпадут в одном месте, ведь черепашка осталась в той же точке. Максим утверждает, что вторая окружность появится в другом месте. Кто прав?\n\n```python\nfrom turtle import *\ncircle(40)\nleft(90)\ncircle(40)\n```",
       "type": "SingleChoice",
       "points": 1,
       "choices": [

@@ -13,7 +13,7 @@
       }
     },
     {
-      "prompt": "Лічыце, што радкі `from turtle import *` і `fillcolor('red')` ужо выкананы, а чарапашка стаіць у пункце `(0, 0)` і глядзіць направа. Расстаўце каманды ў правільным парадку, каб спачатку намаляваць акружнасць радыуса `50` з чорным контурам і чырвонай заліўкай, а потым правесці зялёны адрэзак даўжынёй `100`.",
+      "prompt": "Будзем лічыць, што радкі `from turtle import *` і `fillcolor('red')` ужо выкананы, а чарапашка стаіць у пункце `(0, 0)` і глядзіць направа. Расстаўце каманды ў правільным парадку, каб спачатку намаляваць акружнасць радыуса `50` з чорным контурам і чырвонай заліўкай, а потым правесці зялёны адрэзак даўжынёй `100`.",
       "type": "Order",
       "points": 1,
       "choices": [
@@ -47,18 +47,18 @@
       ]
     },
     {
-      "prompt": "Трэба намаляваць буйную акружнасць радыуса `80` з тоўстым сінім контурам (шырыня `6`), але без заліўкі ўнутры. Які набор каманд для гэтага патрэбны?",
+      "prompt": "Трэба намаляваць акружнасць радыуса `80` з сінім контурам і жоўтай заліўкай унутры. Які парадак каманд для гэтага падыходзіць?",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "`color('blue')`, `width(6)` і `circle(80)`", "isCorrect": true },
-        { "text": "`fillcolor('blue')`, `width(6)` і `circle(80)`", "isCorrect": false },
-        { "text": "`color('blue')`, `begin_fill()`, `circle(80)` і `end_fill()`", "isCorrect": false },
-        { "text": "`width(6)` і `circle('blue', 80)`", "isCorrect": false }
+        { "text": "`color('blue')`, `fillcolor('yellow')`, `begin_fill()`, `circle(80)` і `end_fill()`", "isCorrect": true },
+        { "text": "`fillcolor('yellow')`, `color('blue')`, `begin_fill()`, `circle(80)` і `end_fill()`", "isCorrect": false },
+        { "text": "`color('blue')`, `fillcolor('yellow')`, `circle(80)` і `end_fill()`", "isCorrect": false },
+        { "text": "`color('blue')`, `begin_fill()`, `fillcolor('yellow')` і `circle(80)`", "isCorrect": false }
       ]
     },
     {
-      "prompt": "Выканана праграма. Ірына лічыць, што абедзве акружнасці супадуць у адным месцы, бо становішча чарапашкі не мянялася. Максім сцвярджае, што другая акружнасць з’явіцца ў іншым месцы. Хто мае рацыю?\n\n```python\nfrom turtle import *\ncircle(40)\nleft(90)\ncircle(40)\n```",
+      "prompt": "Выканана праграма. Ірына лічыць, што абедзве акружнасці супадуць у адным месцы, бо чарапашка засталася ў тым жа пункце. Максім сцвярджае, што другая акружнасць з’явіцца ў іншым месцы. Хто мае рацыю?\n\n```python\nfrom turtle import *\ncircle(40)\nleft(90)\ncircle(40)\n```",
       "type": "SingleChoice",
       "points": 1,
       "choices": [

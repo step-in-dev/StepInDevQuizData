@@ -29,32 +29,32 @@
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "Перед `goto(0, 100)` не вызвана команда `penup()`, а после него — `pendown()`", "isCorrect": true },
+        { "text": "Перед `goto(0, 100)` не вызвана команда `penup()`, а после `goto(0, 100)` — `pendown()`", "isCorrect": true },
         { "text": "Команда `goto` работает только после предварительного вызова `forward(100)`", "isCorrect": false },
         { "text": "Вместо `color('red')` нужно было написать `fillcolor('red')` перед `goto`", "isCorrect": false },
         { "text": "Перед `goto(100, 100)` нужно было повернуть черепашку командой `right(90)`", "isCorrect": false }
       ]
     },
     {
-      "prompt": "Изначально черепашка стоит в `(0, 0)` и смотрит вправо. В программе уже нарисованы три стороны квадрата. Какую одну команду нужно добавить следующей, чтобы замкнуть квадрат?\n\n```python\nfrom turtle import *\ngoto(80, 0)\ngoto(80, 80)\ngoto(0, 80)\n```",
+      "prompt": "Изначально черепашка стоит в `(0, 0)` и смотрит вправо. В программе уже нарисованы три стороны прямоугольника, начиная из точки `(20, 30)`. Какую одну команду нужно добавить следующей, чтобы замкнуть прямоугольник?\n\n```python\nfrom turtle import *\npenup()\ngoto(20, 30)\npendown()\ngoto(100, 30)\ngoto(100, 90)\ngoto(20, 90)\n```",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "`goto(0, 0)`", "isCorrect": true },
-        { "text": "`goto(-80, -80)`", "isCorrect": false },
-        { "text": "`forward(80)`", "isCorrect": false },
-        { "text": "`left(90)`", "isCorrect": false }
+        { "text": "`goto(20, 30)`", "isCorrect": true },
+        { "text": "`goto(0, 0)`", "isCorrect": false },
+        { "text": "`goto(0, -60)`", "isCorrect": false },
+        { "text": "`forward(60)`", "isCorrect": false }
       ]
     },
     {
-      "prompt": "Нужно нарисовать 5 одинаковых зелёных квадратов со стороной `40` в разных точках рисунка. Какой способ лучше всего использует возможности Python?",
+      "prompt": "Нужно нарисовать 5 квадратов разных размеров в разных точках рисунка. Какой способ лучше всего использует возможности Python?",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "Описать функцию `square(size)` с циклом `for i in range(4):`, перемещаться через `goto` с поднятым пером и вызывать `square(40)`", "isCorrect": true },
-        { "text": "Пять раз скопировать все восемь команд рисования квадрата подряд без функций и циклов", "isCorrect": false },
+        { "text": "Описать функцию `square(size)` с циклом `for`, переходить в новые точки через `goto` с поднятым пером и вызывать её", "isCorrect": true },
+        { "text": "Пять раз скопировать все восемь команд рисования квадрата подряд без функций и циклов, меняя лишь числа", "isCorrect": false },
         { "text": "Описать функцию `square(size)` и вызвать её 5 раз в цикле `for i in range(5):`, не меняя положение черепашки", "isCorrect": false },
-        { "text": "Описать функцию `square(size)` и перемещаться к новой точке командой `goto`, не поднимая перо", "isCorrect": false }
+        { "text": "Описать функцию `square(size)` и переходить к каждой новой точке командой `goto`, не поднимая перо", "isCorrect": false }
       ]
     },
     {

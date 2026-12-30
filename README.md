@@ -15,8 +15,8 @@
 
 | Файл релиза | Язык | Тип | Папки и состав |
 | --- | --- | --- | --- |
-| `stepindev-python-turtle-ru-<version>.sidquiz` | `RU` | Тесты | 8 тестов: «Python с черепашкой» (уроки 1–10 и итоговый тест) |
-| `stepindev-python-turtle-be-<version>.sidquiz` | `BE` | Тэсты | 8 тэстаў: «Python з чарапашкай» (урокі 1–10 і выніковы тэст) |
+| `stepindev-python-turtle-ru-<version>.sidquiz` | `RU` | Тесты | 8 тестов: «StepInDev. Python с черепашкой» (уроки 1–10 и итоговый тест) |
+| `stepindev-python-turtle-be-<version>.sidquiz` | `BE` | Тэсты | 8 тэстаў: «StepInDev. Python з чарапашкай» (урокі 1–10 і выніковы тэст) |
 | `informatics-rb-crosswords-ru-<version>.sidcross` | `RU` | Кроссворды | 24 кроссворда: «Информатика 6 класс» (8), «Информатика 7 класс» (8), «Информатика 8 класс» (8) |
 | `informatics-rb-crosswords-be-<version>.sidcross` | `BE` | Красворды | 24 красворды: «Інфарматыка 6 клас» (8), «Інфарматыка 7 клас» (8), «Інфарматыка 8 клас» (8) |
 

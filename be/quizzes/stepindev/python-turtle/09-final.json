@@ -1,6 +1,6 @@
 {
-  "id": "08-final",
-  "title": "8. Выніковы тэст",
+  "id": "09-final",
+  "title": "9. Выніковы тэст",
   "source": "StepInDev: Уводзіны ў праграмаванне на Python з чарапашкай, урокі 1–10",
   "questions": [
     {
@@ -26,7 +26,7 @@
     },
     {
       "prompt": "Вучань хацеў правесці толькі чырвоны адрэзак з `(0, 100)` у `(100, 100)`, але атрымаўся яшчэ і лішні вертыкальны адрэзак ад `(0, 0)` (гл. малюнак). У чым памылка?\n\n```python\nfrom turtle import *\ncolor('red')\ngoto(0, 100)\ngoto(100, 100)\n```",
-      "image": "images/08-final-pen-bug.png",
+      "image": "images/09-final-pen-bug.png",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
@@ -38,7 +38,7 @@
     },
     {
       "prompt": "Спачатку чарапашка стаяла ў `(0, 0)` і глядзела направа. Праграма ўжо намалявала тры бакі прамавугольніка (гл. малюнак). Якую адну каманду трэба дадаць наступнай, каб правесці пункцірны бок і замкнуць прамавугольнік?\n\n```python\nfrom turtle import *\npenup()\ngoto(20, 30)\npendown()\ngoto(100, 30)\ngoto(100, 90)\ngoto(20, 90)\n```",
-      "image": "images/08-final-rect.png",
+      "image": "images/09-final-rect.png",
       "type": "SingleChoice",
       "points": 1,
       "choices": [

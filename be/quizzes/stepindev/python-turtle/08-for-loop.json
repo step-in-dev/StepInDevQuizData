@@ -1,6 +1,6 @@
 {
-  "id": "07-for-loop",
-  "title": "7. Цыкл for",
+  "id": "08-for-loop",
+  "title": "8. Цыкл for",
   "source": "StepInDev: Уводзіны ў праграмаванне на Python з чарапашкай, урок 10",
   "questions": [
     {
@@ -14,7 +14,7 @@
     },
     {
       "prompt": "Будзем лічыць, што радок `from turtle import *` ужо запісаны, а чарапашка стаіць у пункце `(0, 0)` і глядзіць направа. Расстаўце радкі праграмы ў правільным парадку, каб атрымаць чырвоны малюнак: тры адрэзкі па `50` крокаў з акружнасцю радыуса `10` у канцы кожнага з іх.",
-      "image": "images/07-loop-circles.png",
+      "image": "images/08-loop-circles.png",
       "type": "Order",
       "points": 1,
       "choices": [
@@ -37,7 +37,7 @@
     },
     {
       "prompt": "Каб намаляваць шасцівугольнік з малюнка (бок `50`, паварот налева на `60` градусаў пасля кожнага боку), вучань напісаў загаловак цыкла:\n\n```python\nfrom turtle import *\n\nfor i in range(6):\n```\n\nЯкія радкі трэба размясціць у целе гэтага цыкла?",
-      "image": "images/07-hexagon.png",
+      "image": "images/08-hexagon.png",
       "type": "SingleChoice",
       "points": 1,
       "choices": [

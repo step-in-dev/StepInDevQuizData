@@ -1,6 +1,6 @@
 {
-  "id": "07-for-loop",
-  "title": "7. Цикл for",
+  "id": "08-for-loop",
+  "title": "8. Цикл for",
   "source": "StepInDev: Введение в программирование на Python с черепашкой, урок 10",
   "questions": [
     {
@@ -14,7 +14,7 @@
     },
     {
       "prompt": "Считайте, что строка `from turtle import *` уже записана, а черепашка стоит в точке `(0, 0)` и смотрит вправо. Расставьте строки программы в правильном порядке, чтобы получить красный рисунок: три отрезка по `50` шагов с окружностью радиуса `10` в конце каждого из них.",
-      "image": "images/07-loop-circles.png",
+      "image": "images/08-loop-circles.png",
       "type": "Order",
       "points": 1,
       "choices": [
@@ -37,7 +37,7 @@
     },
     {
       "prompt": "Чтобы нарисовать шестиугольник с рисунка (сторона `50`, поворот налево на `60` градусов после каждой стороны), ученик написал заголовок цикла:\n\n```python\nfrom turtle import *\n\nfor i in range(6):\n```\n\nКакие строки нужно разместить в теле этого цикла?",
-      "image": "images/07-hexagon.png",
+      "image": "images/08-hexagon.png",
       "type": "SingleChoice",
       "points": 1,
       "choices": [

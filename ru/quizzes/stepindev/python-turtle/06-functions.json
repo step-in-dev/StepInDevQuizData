@@ -1,26 +1,27 @@
 {
   "id": "06-functions",
-  "title": "6. Функции и параметры",
-  "source": "StepInDev: Введение в программирование на Python с черепашкой, уроки 8–9",
+  "title": "6. Функции",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, урок 8",
   "questions": [
     {
-      "prompt": "Была выполнена программа. На сколько всего шагов вперёд переместится черепашка? В ответе запишите только число.\n\n```python\nfrom turtle import *\n\ndef step(n):\n    forward(n)\n    forward(n)\n\nstep(30)\nstep(20)\n```",
+      "prompt": "На рисунке показана одна ступенька, которую рисует функция `stair()`. На сколько всего шагов вперёд переместится черепашка после выполнения программы? В ответе запишите только число.\n\n```python\nfrom turtle import *\n\ndef stair():\n    left(90)\n    forward(40)\n    right(90)\n    forward(40)\n\nstair()\nstair()\nstair()\n```",
+      "image": "images/06-one-stair.png",
       "type": "OpenText",
-      "acceptedAnswer": "100",
+      "acceptedAnswer": "240",
       "points": 1,
       "openTextRule": {
         "mode": "Numeric"
       }
     },
     {
-      "prompt": "Считайте, что строка `from turtle import *` уже записана. Расставьте строки программы в правильном порядке, чтобы описать функцию `line` с параметром `n`, рисующую красный отрезок длины `n`, и вызвать её со значением `80`.",
+      "prompt": "Считайте, что строка `from turtle import *` уже записана. Расставьте строки программы в правильном порядке, чтобы описать функцию `red_line`, рисующую красный отрезок длиной `80`, и вызвать её.",
       "type": "Order",
       "points": 1,
       "choices": [
-        { "text": "`def line(n):`" },
+        { "text": "`def red_line():`" },
         { "text": "    `color('red')`" },
-        { "text": "    `forward(n)`" },
-        { "text": "`line(80)`" }
+        { "text": "    `forward(80)`" },
+        { "text": "`red_line()`" }
       ]
     },
     {
@@ -29,32 +30,9 @@
       "points": 1,
       "choices": [
         { "text": "Функция `draw()` вызвана раньше, чем она описана в программе", "isCorrect": true },
-        { "text": "У функции `draw` обязательно должен быть хотя бы один параметр", "isCorrect": false },
+        { "text": "После слова `def` нельзя оставлять пустую строку перед телом функции", "isCorrect": false },
         { "text": "Команду `forward(100)` внутри функции нельзя записывать с отступом", "isCorrect": false },
         { "text": "Имя `draw` является ключевым словом Python и его нельзя использовать", "isCorrect": false }
-      ]
-    },
-    {
-      "prompt": "В программе описана функция с двумя параметрами:\n\n```python\nfrom turtle import *\n\ndef corner(length, angle):\n    forward(length)\n    left(angle)\n    forward(length)\n```\n\nКакая строка правильно вызовет эту функцию для отрезков длиной `60` и поворота на `90` градусов?",
-      "type": "SingleChoice",
-      "points": 1,
-      "choices": [
-        { "text": "`corner(60, 90)`", "isCorrect": true },
-        { "text": "`corner(90, 60)`", "isCorrect": false },
-        { "text": "`def corner(60, 90):`", "isCorrect": false },
-        { "text": "`corner(length, angle)`", "isCorrect": false }
-      ]
-    },
-    {
-      "prompt": "Нужно нарисовать лестницу из трёх похожих ступенек разных размеров: `30`, `50` и `80` шагов (см. рисунок). Как лучше всего решить эту задачу с помощью функций?",
-      "image": "images/06-stairs-sizes.png",
-      "type": "SingleChoice",
-      "points": 1,
-      "choices": [
-        { "text": "Создать одну функцию `stair(size)` с параметром и вызвать её для `30`, `50` и `80`", "isCorrect": true },
-        { "text": "Создать три отдельные функции без параметров и вызывать каждую из них по очереди", "isCorrect": false },
-        { "text": "Создать функцию `stair()` без параметров и передавать числа в скобках при вызове", "isCorrect": false },
-        { "text": "Создать функцию с именем `3stairs()` и перечислить в её имени все три размера", "isCorrect": false }
       ]
     },
     {
@@ -69,18 +47,18 @@
       ]
     },
     {
-      "prompt": "Сопоставьте элементы заголовка функции `def move_step(size):` с их назначением.",
+      "prompt": "Сопоставьте элементы описания функции `def draw_step():` и её вызова с их назначением.",
       "type": "Matching",
       "points": 1,
       "choices": [
-        { "text": "`def`", "match": "ключевое слово, с которого начинается описание функции" },
-        { "text": "`move_step`", "match": "имя создаваемой функции" },
-        { "text": "`size`", "match": "параметр, получающий значение при вызове" },
-        { "text": "`:`", "match": "символ, завершающий заголовок перед телом функции" }
+        { "text": "`def`", "match": "ключевое слово, с которого начинается создание функции" },
+        { "text": "`draw_step`", "match": "имя новой функции" },
+        { "text": "`:`", "match": "символ, завершающий заголовок перед телом функции" },
+        { "text": "`draw_step()`", "match": "вызов функции для выполнения её команд" }
       ]
     },
     {
-      "prompt": "Выберите все допустимые имена для функции или параметра в Python.",
+      "prompt": "Выберите все допустимые имена для функции в Python.",
       "type": "MultipleChoice",
       "points": 1,
       "choices": [

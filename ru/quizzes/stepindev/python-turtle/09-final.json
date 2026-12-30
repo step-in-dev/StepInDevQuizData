@@ -1,6 +1,6 @@
 {
-  "id": "08-final",
-  "title": "8. Итоговый тест",
+  "id": "09-final",
+  "title": "9. Итоговый тест",
   "source": "StepInDev: Введение в программирование на Python с черепашкой, уроки 1–10",
   "questions": [
     {
@@ -26,7 +26,7 @@
     },
     {
       "prompt": "Ученик хотел провести только красный отрезок из `(0, 100)` в `(100, 100)`, но получился ещё и лишний вертикальный отрезок от `(0, 0)` (см. рисунок). В чём ошибка?\n\n```python\nfrom turtle import *\ncolor('red')\ngoto(0, 100)\ngoto(100, 100)\n```",
-      "image": "images/08-final-pen-bug.png",
+      "image": "images/09-final-pen-bug.png",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
@@ -38,7 +38,7 @@
     },
     {
       "prompt": "Изначально черепашка стояла в `(0, 0)` и смотрела вправо. Программа уже нарисовала три стороны прямоугольника (см. рисунок). Какую одну команду нужно добавить следующей, чтобы провести пунктирную сторону и замкнуть прямоугольник?\n\n```python\nfrom turtle import *\npenup()\ngoto(20, 30)\npendown()\ngoto(100, 30)\ngoto(100, 90)\ngoto(20, 90)\n```",
-      "image": "images/08-final-rect.png",
+      "image": "images/09-final-rect.png",
       "type": "SingleChoice",
       "points": 1,
       "choices": [

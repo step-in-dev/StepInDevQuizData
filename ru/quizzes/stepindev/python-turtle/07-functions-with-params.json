@@ -1,0 +1,83 @@
+{
+  "id": "07-functions-with-params",
+  "title": "7. Функции с параметрами",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, урок 9",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа. На сколько всего шагов вперёд переместится черепашка? В ответе запишите только число.\n\n```python\nfrom turtle import *\n\ndef step(n):\n    forward(n)\n    forward(n)\n\nstep(30)\nstep(20)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "100",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from turtle import *` уже записана. Расставьте строки программы в правильном порядке, чтобы описать функцию `line` с параметром `n`, рисующую красный отрезок длины `n`, и вызвать её со значением `80`.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`def line(n):`" },
+        { "text": "    `color('red')`" },
+        { "text": "    `forward(n)`" },
+        { "text": "`line(80)`" }
+      ]
+    },
+    {
+      "prompt": "В программе описана функция с двумя параметрами:\n\n```python\nfrom turtle import *\n\ndef corner(length, angle):\n    forward(length)\n    left(angle)\n    forward(length)\n```\n\nКакая строка правильно вызовет эту функцию для отрезков длиной `60` и поворота на `90` градусов?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`corner(60, 90)`", "isCorrect": true },
+        { "text": "`corner(90, 60)`", "isCorrect": false },
+        { "text": "`def corner(60, 90):`", "isCorrect": false },
+        { "text": "`corner(length, angle)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно нарисовать лестницу из трёх похожих ступенек разных размеров: `30`, `50` и `80` шагов (см. рисунок). Как лучше всего решить эту задачу с помощью функций?",
+      "image": "images/07-stairs-sizes.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Создать одну функцию `stair(size)` с параметром и вызвать её для `30`, `50` и `80`", "isCorrect": true },
+        { "text": "Создать три отдельные функции без параметров и вызывать каждую из них по очереди", "isCorrect": false },
+        { "text": "Создать функцию `stair()` без параметров и передавать числа в скобках при вызове", "isCorrect": false },
+        { "text": "Создать функцию с именем `3stairs()` и перечислить в её имени все три размера", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Ученик хотел, чтобы вызов `segment(100)` нарисовал отрезок длиной `100` шагов, но черепашка нарисовала отрезок длиной только `40`. В чём ошибка?\n\n```python\nfrom turtle import *\n\ndef segment(n):\n    forward(40)\n\nsegment(100)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Внутри функции записано число `40` вместо параметра `n`: должно быть `forward(n)`", "isCorrect": true },
+        { "text": "При вызове функции нужно было написать `segment(n)` вместо `segment(100)`", "isCorrect": false },
+        { "text": "Имя параметра `n` нельзя указывать в скобках заголовка функции", "isCorrect": false },
+        { "text": "Команду `segment(100)` нужно было записать дважды, чтобы дойти до `100`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте элементы программы с функцией `def move(step, angle):` и её вызовом с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`step`", "match": "первый параметр функции" },
+        { "text": "`angle`", "match": "второй параметр функции" },
+        { "text": "`,`", "match": "разделяет имена параметров в скобках" },
+        { "text": "`move(50, 90)`", "match": "вызов функции с конкретными значениями" }
+      ]
+    },
+    {
+      "prompt": "Выберите все допустимые заголовки функций с параметрами в Python.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`def stair(size):`", "isCorrect": true },
+        { "text": "`def move(x, y):`", "isCorrect": true },
+        { "text": "`def step(2n):`", "isCorrect": false },
+        { "text": "`def draw(from):`", "isCorrect": false }
+      ]
+    }
+  ]
+}

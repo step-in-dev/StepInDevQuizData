@@ -1,0 +1,89 @@
+{
+  "id": "06-functions-v2",
+  "title": "6. Функцыі — варыянт 2",
+  "source": "StepInDev: Уводзіны ў праграмаванне на Python з чарапашкай, урок 8",
+  "questions": [
+    {
+      "prompt": "На малюнку паказана адна прыступка, якую малюе функцыя `step()`. На колькі ўсяго крокаў наперад перамесціцца чарапашка пасля выканання праграмы? У адказе запішыце толькі лік.\n\n```python\nfrom turtle import *\n\ndef step():\n    forward(35)\n    right(90)\n    forward(35)\n    left(90)\n\nstep()\nstep()\nstep()\n```",
+      "image": "images/06-one-stair-v2.png",
+      "type": "OpenText",
+      "acceptedAnswer": "210",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Будзем лічыць, што радок `from turtle import *` ужо запісаны. Расстаўце радкі праграмы ў правільным парадку, каб апісаць функцыю `blue_line`, якая малюе сіні адрэзак даўжынёй `60`, і выклікаць яе.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`def blue_line():`" },
+        { "text": "    `color('blue')`" },
+        { "text": "    `forward(60)`" },
+        { "text": "`blue_line()`" }
+      ]
+    },
+    {
+      "prompt": "Вучань напісаў праграму з функцыяй `turn_go`, але Python паведаміў пра памылку. У чым прычына?\n\n```python\nfrom turtle import *\n\nturn_go()\n\ndef turn_go():\n    left(90)\n    forward(80)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Функцыя `turn_go()` выклікана ў праграме да свайго апісання", "isCorrect": true },
+        { "text": "У імені функцыі нельга выкарыстоўваць сімвал падкрэслівання `_`", "isCorrect": false },
+        { "text": "У целе функцыі нельга размяшчаць дзве каманды запар", "isCorrect": false },
+        { "text": "Пасля дужак `()` у выкліку `turn_go()` не хапае двукроп’я `:`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Выканана праграма. Міша сцвярджае, што чарапашка намалюе сіні адрэзак даўжынёй `70`. Паліна лічыць, што на экране нічога не з’явіцца. Хто мае рацыю?\n\n```python\nfrom turtle import *\n\ndef dash():\n    color('blue')\n    forward(70)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Паліна: каманды ўнутры `def` не выконваюцца, пакуль функцыю не выклічуць па імені", "isCorrect": true },
+        { "text": "Рацыю мае Міша: апісанне функцыі адразу запускае ўсе каманды з яе цела", "isCorrect": false },
+        { "text": "Абое памыляюцца: Python выдасць памылку, калі функцыя апісана і ні разу не выклікана", "isCorrect": false },
+        { "text": "Абое маюць рацыю: колер пераключыцца на сіні, але `forward(70)` не выканаецца", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце элементы праграмы з функцыяй `def paint():` з іх прызначэннем.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`def`", "match": "адкрывае апісанне новай функцыі" },
+        { "text": "`paint`", "match": "прыдуманае праграмістам імя функцыі" },
+        { "text": "`paint()`", "match": "запускае каманды з цела функцыі" },
+        { "text": "водступ", "match": "паказвае, якія радкі ўваходзяць у цела функцыі" }
+      ]
+    },
+    {
+      "prompt": "Якія з гэтых імёнаў можна выкарыстоўваць пры стварэнні новай функцыі ў Python?",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`make_box`", "isCorrect": true },
+        { "text": "`line3`", "isCorrect": true },
+        { "text": "`3line`", "isCorrect": false },
+        { "text": "`def`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Пры напісанні цела функцыі ў рэдактары трэба дадаць водступ у пачатку радка. Якую клавішу зручна для гэтага націснуць? У адказе запішыце толькі назву клавішы на англійскай мове.",
+      "type": "OpenText",
+      "acceptedAnswer": "Tab",
+      "points": 1
+    },
+    {
+      "prompt": "Параўнайце дзве праграмы. Чым агульная пройдзеная адлегласць у першай праграме адрозніваецца ад другой?\n\nПраграма 1:\n```python\nfrom turtle import *\n\ndef jump():\n    forward(30)\nforward(30)\n\njump()\njump()\n```\n\nПраграма 2:\n```python\nfrom turtle import *\n\ndef jump():\n    forward(30)\n    forward(30)\n\njump()\njump()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "У першай праграме чарапашка пройдзе `90` крокаў замест `120`, бо другая каманда `forward(30)` знаходзіцца па-за целам функцыі", "isCorrect": true },
+        { "text": "У абедзвюх праграмах чарапашка пройдзе па `120` крокаў, бо набор каманд аднолькавы", "isCorrect": false },
+        { "text": "У першай праграме чарапашка пройдзе `60` крокаў замест `120`, бо радок без водступу прапускаецца", "isCorrect": false },
+        { "text": "Першая праграма не запусціцца, бо ў целе функцыі павінна быць мінімум дзве каманды", "isCorrect": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "08-for-loop-v2",
+  "title": "8. Цыкл for — варыянт 2",
+  "source": "StepInDev: Уводзіны ў праграмаванне на Python з чарапашкай, урок 10",
+  "questions": [
+    {
+      "prompt": "Выканана праграма. На колькі ўсяго крокаў наперад перамесціцца чарапашка? У адказе запішыце толькі лік.\n\n```python\nfrom turtle import *\n\nfor i in range(5):\n    forward(35)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "175",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Будзем лічыць, што радок `from turtle import *` ужо запісаны, а чарапашка стаіць у пункце `(0, 0)` і глядзіць направа. Расстаўце радкі праграмы ў правільным парадку, каб атрымаць сіні малюнак: акружнасць радыуса `12` у пачатку кожнага з чатырох адрэзкаў па `40` крокаў.",
+      "image": "images/08-loop-circles-v2.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`color('blue')`" },
+        { "text": "`for i in range(4):`" },
+        { "text": "    `circle(12)`" },
+        { "text": "    `forward(40)`" }
+      ]
+    },
+    {
+      "prompt": "Вучань напісаў праграму з цыклам, але Python паведаміў пра памылку. У чым прычына?\n\n```python\nfrom turtle import *\n\nfor i in range(5)\n    forward(40)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "У канцы загалоўка цыкла `for i in range(5)` прапушчана двукроп’е `:`", "isCorrect": true },
+        { "text": "Каманду `forward(40)` унутры цыкла трэба запісваць без водступу", "isCorrect": false },
+        { "text": "Лік у дужках `range` не можа быць большым за `4`", "isCorrect": false },
+        { "text": "Пасля `forward(40)` абавязкова трэба дадаць каманду павароту", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Каб намаляваць роўнабаковы трохвугольнік з малюнка (бок `80`, паварот налева на `120` градусаў пасля кожнага боку), вучань напісаў загаловак цыкла:\n\n```python\nfrom turtle import *\n\nfor i in range(3):\n```\n\nЯкія радкі трэба размясціць у целе гэтага цыкла?",
+      "image": "images/08-triangle-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\n    forward(80)\n    left(120)\n```", "isCorrect": true },
+        { "text": "```python\n    forward(120)\n    left(80)\n```", "isCorrect": false },
+        { "text": "```python\n    forward(80)\n    left(60)\n```", "isCorrect": false },
+        { "text": "```python\n    forward(80)\n    left(90)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "У праграме без цыкла 7 разоў запар паўтараюцца дзве каманды: `forward(30)` і `right(45)`. Як правільна скараціць гэтую праграму з дапамогай цыкла `for`?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Запісаць `for i in range(7):`, а абедзве каманды размясціць ніжэй з водступам", "isCorrect": true },
+        { "text": "Запісаць `for i in range(2):`, а абедзве каманды размясціць ніжэй з водступам", "isCorrect": false },
+        { "text": "Запісаць `for i in range(7):`, а абедзве каманды пакінуць без водступу", "isCorrect": false },
+        { "text": "Запісаць `for i in range(14):`, а ўнутры пакінуць толькі `forward(30)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Ілья прапануе напісаць `for i in range(6)` без зменнай `i` — проста `for in range(6):`, раз `i` нідзе ўнутры цыкла не сустракаецца. Ксюша пярэчыць, што без `i` праграма не спрацуе. Хто мае рацыю?\n\n```python\nfrom turtle import *\n\nfor i in range(6):\n    forward(30)\n    left(60)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Ксюша: зменную-параметр цыкла `i` абавязкова запісваць у загалоўку `for`", "isCorrect": true },
+        { "text": "Рацыю мае Ілья: калі `i` не выкарыстоўваецца ў целе цыкла, яе можна не пісаць", "isCorrect": false },
+        { "text": "Абое памыляюцца: замест `i` трэба запісаць колькасць паўтарэнняў `6`", "isCorrect": false },
+        { "text": "Абое маюць рацыю: без `i` цыкл выканаецца, але паверне чарапашку толькі адзін раз", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце элементы цыкла `for i in range(8):` з іх прызначэннем.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`for`", "match": "пачынае канструкцыю паўтарэння каманд" },
+        { "text": "`i`", "match": "імя зменнай-параметра цыкла" },
+        { "text": "`range(8)`", "match": "указвае, што цела цыкла паўторыцца `8` разоў" },
+        { "text": "водступ", "match": "вылучае каманды, якія будуць паўтарацца ў цыкле" }
+      ]
+    },
+    {
+      "prompt": "Выберыце ўсе праграмы, пасля выканання якіх чарапашка пройдзе па прамой роўна `150` крокаў.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\n\nfor i in range(5):\n    forward(30)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\n\nfor i in range(3):\n    forward(20)\n    forward(30)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\n\nfor i in range(5):\n    forward(25)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\n\nfor i in range(3):\n    forward(40)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Параўнайце дзве праграмы. Чым малюнак першай праграмы адрозніваецца ад другой?\n\nПраграма 1:\n```python\nfrom turtle import *\n\nfor i in range(4):\n    forward(60)\nright(90)\n```\n\nПраграма 2:\n```python\nfrom turtle import *\n\nfor i in range(4):\n    forward(60)\n    right(90)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "У першай праграме замест квадрата атрымаецца прамы адрэзак даўжынёй `240`, а паварот выканаецца адзін раз у канцы", "isCorrect": true },
+        { "text": "У першай праграме атрымаецца такі ж квадрат, бо `right(90)` запісана адразу пасля цыкла", "isCorrect": false },
+        { "text": "У першай праграме атрымаецца квадрат з бокам `240` крокаў замест квадрата з бокам `60`", "isCorrect": false },
+        { "text": "У першай праграме чарапашка пройдзе толькі `60` крокаў, а цыкл не спрацуе", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Выканана праграма. Колькі ўсяго акружнасцей будзе намалявана? У адказе запішыце толькі лік.\n\n```python\nfrom turtle import *\n\ncircle(15)\nfor i in range(4):\n    forward(40)\n    circle(15)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "5",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    }
+  ]
+}

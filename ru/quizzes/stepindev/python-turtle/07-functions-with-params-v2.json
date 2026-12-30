@@ -1,0 +1,83 @@
+{
+  "id": "07-functions-with-params-v2",
+  "title": "7. Функции с параметрами — вариант 2",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, урок 9",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа. На сколько всего шагов вперёд переместится черепашка? В ответе запишите только число.\n\n```python\nfrom turtle import *\n\ndef hop(k):\n    forward(k)\n    forward(k)\n\nhop(25)\nhop(45)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "140",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from turtle import *` уже записана. Расставьте строки программы в правильном порядке, чтобы описать функцию `bar` с параметром `size`, рисующую зелёный отрезок длины `size`, и вызвать её со значением `60`.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`def bar(size):`" },
+        { "text": "    `color('green')`" },
+        { "text": "    `forward(size)`" },
+        { "text": "`bar(60)`" }
+      ]
+    },
+    {
+      "prompt": "В программе описана функция с двумя параметрами:\n\n```python\nfrom turtle import *\n\ndef ray(angle, length):\n    right(angle)\n    forward(length)\n```\n\nКакая строка правильно вызовет эту функцию для поворота на `45` градусов и отрезка длиной `90`?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`ray(45, 90)`", "isCorrect": true },
+        { "text": "`ray(90, 45)`", "isCorrect": false },
+        { "text": "`def ray(45, 90):`", "isCorrect": false },
+        { "text": "`ray(angle, length)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно нарисовать спускающуюся лестницу из трёх похожих ступенек разных размеров: `70`, `45` и `25` шагов (см. рисунок). Как лучше всего решить эту задачу с помощью функций?",
+      "image": "images/07-stairs-sizes-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Создать одну функцию `step(n)` с параметром и вызвать её для `70`, `45` и `25`", "isCorrect": true },
+        { "text": "Создать три отдельные функции без параметров и вызывать каждую из них по очереди", "isCorrect": false },
+        { "text": "Создать функцию `step()` без параметров и передавать числа в скобках при вызове", "isCorrect": false },
+        { "text": "Создать функцию с именем `3steps()` и указать в её имени все три размера", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Ученик хотел, чтобы вызов `ring(80)` нарисовал окружность радиуса `80`, но черепашка нарисовала окружность радиуса `30`. В чём ошибка?\n\n```python\nfrom turtle import *\n\ndef ring(r):\n    circle(30)\n\nring(80)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Внутри функции записано число `30` вместо параметра `r`: должно быть `circle(r)`", "isCorrect": true },
+        { "text": "При вызове функции нужно было написать `ring(r)` вместо `ring(80)`", "isCorrect": false },
+        { "text": "Имя параметра `r` слишком короткое и не воспринимается командой `circle`", "isCorrect": false },
+        { "text": "В скобках `def ring(r):` нужно было указать `def ring(80):`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте элементы программы с функцией `def go_to(x, y):` и её вызовом с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`x`", "match": "первый параметр функции" },
+        { "text": "`y`", "match": "второй параметр функции" },
+        { "text": "`,`", "match": "разделяет имена параметров при описании и числа при вызове" },
+        { "text": "`go_to(30, 70)`", "match": "вызов функции с подстановкой чисел `30` и `70`" }
+      ]
+    },
+    {
+      "prompt": "Какие из приведённых заголовков функций с параметрами записаны без ошибок?",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`def ring(radius):`", "isCorrect": true },
+        { "text": "`def shift(dx, dy):`", "isCorrect": true },
+        { "text": "`def jump(1step):`", "isCorrect": false },
+        { "text": "`def paint(import):`", "isCorrect": false }
+      ]
+    }
+  ]
+}

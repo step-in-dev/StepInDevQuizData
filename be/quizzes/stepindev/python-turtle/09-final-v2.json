@@ -1,0 +1,117 @@
+{
+  "id": "09-final-v2",
+  "title": "9. Выніковы тэст — варыянт 2",
+  "source": "StepInDev: Уводзіны ў праграмаванне на Python з чарапашкай, урокі 1–10",
+  "questions": [
+    {
+      "prompt": "Выканана праграма. Якая сумарная даўжыня ўсіх намаляваных адрэзкаў (у кроках, без уліку перамяшчэнняў з паднятым пяром)? У адказе запішыце толькі лік.\n\n```python\nfrom turtle import *\n\ndef bar(n):\n    forward(n)\n    penup()\n    forward(15)\n    pendown()\n\nfor i in range(4):\n    bar(20)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "80",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Будзем лічыць, што радкі `from turtle import *` і `fillcolor('red')` ужо выкананы. Расстаўце радкі праграмы ў правільным парадку, каб апісаць функцыю `dot_ring(r)`, якая малюе зафарбаваную акружнасць радыуса `r`, і выклікаць яе для радыуса `40`.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`def dot_ring(r):`" },
+        { "text": "    `begin_fill()`" },
+        { "text": "    `circle(r)`" },
+        { "text": "    `end_fill()`" },
+        { "text": "`dot_ring(40)`" }
+      ]
+    },
+    {
+      "prompt": "Вучань хацеў правесці толькі сіні вертыкальны адрэзак з `(80, 0)` у `(80, 100)`, але атрымаўся яшчэ і лішні гарызантальны адрэзак ад `(0, 0)` (гл. малюнак). У чым памылка?\n\n```python\nfrom turtle import *\ncolor('blue')\ngoto(80, 0)\ngoto(80, 100)\n```",
+      "image": "images/09-final-pen-bug-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Перад `goto(80, 0)` не выклікана каманда `penup()`, а пасля `goto(80, 0)` — `pendown()`", "isCorrect": true },
+        { "text": "Каманда `goto` працуе толькі пасля павароту чарапашкі камандай `left(90)`", "isCorrect": false },
+        { "text": "Замест `color('blue')` трэба было напісаць `fillcolor('blue')` перад `goto`", "isCorrect": false },
+        { "text": "Каардынаты `goto(80, 0)` і `goto(80, 100)` трэба было памяняць месцамі", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Спачатку чарапашка стаяла ў `(0, 0)` і глядзела направа. Праграма ўжо намалявала тры бакі прамавугольніка (гл. малюнак). Якую адну каманду трэба дадаць наступнай, каб правесці пункцірны бок і замкнуць прамавугольнік?\n\n```python\nfrom turtle import *\npenup()\ngoto(-100, 20)\npendown()\ngoto(-100, 80)\ngoto(-20, 80)\ngoto(-20, 20)\n```",
+      "image": "images/09-final-rect-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`goto(-100, 20)`", "isCorrect": true },
+        { "text": "`goto(0, 0)`", "isCorrect": false },
+        { "text": "`goto(-80, 0)`", "isCorrect": false },
+        { "text": "`forward(80)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Трэба намаляваць 6 аднолькавых па форме трохвугольнікаў розных памераў у розных месцах малюнка. Які спосаб найлепш выкарыстоўвае магчымасці Python?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Апісаць функцыю `triangle(size)` з цыклам `for`, пераходзіць у новыя пункты праз `goto` з паднятым пяром і выклікаць яе", "isCorrect": true },
+        { "text": "Шэсць разоў скапіраваць усе каманды малявання трохвугольніка запар без функцый і цыклаў, мяняючы толькі лікі", "isCorrect": false },
+        { "text": "Апісаць функцыю `triangle(size)` і выклікаць яе 6 разоў у цыкле `for i in range(6):`, не змяняючы становішча чарапашкі", "isCorrect": false },
+        { "text": "Апісаць функцыю `triangle(size)` і пераходзіць да кожнага новага пункта камандай `goto`, не падымаючы пяро", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Выканана праграма. Рома сцвярджае, што атрымаецца квадрат з сінім контурам і чырвонай заліўкай. Ліза пярэчыць, што і контур, і заліўка стануць чырвонымі. Хто мае рацыю?\n\n```python\nfrom turtle import *\ncolor('blue')\nfillcolor('red')\nbegin_fill()\nfor i in range(4):\n    forward(70)\n    right(90)\nend_fill()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Рома: `fillcolor` мяняе толькі колер заліўкі, а колер контуру застаецца сінім", "isCorrect": true },
+        { "text": "Рацыю мае Ліза: любая каманда колеру мяняе адразу і контур, і заліўку фігуры", "isCorrect": false },
+        { "text": "Абое памыляюцца: цыкл `for` нельга выкарыстоўваць унутры `begin_fill()` і `end_fill()`", "isCorrect": false },
+        { "text": "Абое маюць рацыю: заліўка стане чырвонай, а контур скінецца на чорны колер", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце каманды і канструкцыі Python з іх прызначэннем.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`penup()`", "match": "дазваляе перамяшчаць чарапашку без малявання лініі" },
+        { "text": "`circle(30)`", "match": "малюе акружнасць указанага радыуса" },
+        { "text": "`def`", "match": "пачынае апісанне новай функцыі" },
+        { "text": "`right(60)`", "match": "паварочвае чарапашку направа ад бягучага напрамку" },
+        { "text": "`fillcolor('red')`", "match": "выбірае колер для ўнутранага запаўнення фігуры" }
+      ]
+    },
+    {
+      "prompt": "Спачатку чарапашка стаіць у `(0, 0)` і глядзіць направа. Выберыце ўсе праграмы, якія намалююць квадрат з бокам `80`.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\nfor i in range(4):\n    forward(80)\n    left(90)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nfor i in range(4):\n    forward(80)\n    right(90)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nfor i in range(4):\n    forward(80)\n    right(45)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\nfor i in range(3):\n    forward(80)\n    right(90)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Які лік трэба запісаць на месцы пропуску, каб чарапашка прайшла наперад роўна `180` крокаў? У адказе запішыце толькі лік.\n\n```python\nfrom turtle import *\n\ndef walk(step):\n    forward(step)\n\nfor i in range(_____):\n    walk(30)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "6",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Параўнайце дзве праграмы. Чым малюнак першай праграмы адрозніваецца ад другой?\n\nПраграма 1:\n```python\nfrom turtle import *\ncolor('blue')\nforward(50)\nforward(50)\n```\n\nПраграма 2:\n```python\nfrom turtle import *\nforward(50)\ncolor('blue')\nforward(50)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "У першай праграме ўвесь адрэзак даўжынёй `100` будзе сінім, а ў другой — толькі другая яго палова", "isCorrect": true },
+        { "text": "У першай праграме адрэзак атрымаецца ў два разы карацейшым, чым у другой праграме", "isCorrect": false },
+        { "text": "Абедзве праграмы намалююць цалкам сіні адрэзак даўжынёй `100` крокаў", "isCorrect": false },
+        { "text": "У першай праграме сіняй будзе толькі першая палова, а другая стане чорнай", "isCorrect": false }
+      ]
+    }
+  ]
+}

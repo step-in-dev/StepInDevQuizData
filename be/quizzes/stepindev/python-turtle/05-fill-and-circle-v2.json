@@ -1,0 +1,108 @@
+{
+  "id": "05-fill-and-circle-v2",
+  "title": "5. Заліўка колерам і акружнасць — варыянт 2",
+  "source": "StepInDev: Уводзіны ў праграмаванне на Python з чарапашкай, урок 7",
+  "questions": [
+    {
+      "prompt": "Першая акружнасць намалявана камандай `circle(30)`. Трэба намаляваць другую акружнасць, радыус якой у 4 разы большы. Які лік трэба запісаць у дужках каманды `circle`? У адказе запішыце толькі лік.",
+      "type": "OpenText",
+      "acceptedAnswer": "120",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Будзем лічыць, што радкі `from turtle import *` і `fillcolor('yellow')` ужо выкананы, а чарапашка стаіць у пункце `(0, 0)` і глядзіць направа. Расстаўце каманды ў правільным парадку, каб атрымаць малюнак: круг радыуса `40` з чорным контурам і жоўтай заліўкай, а потым сіні адрэзак даўжынёй `90`.",
+      "image": "images/05-circle-and-line-v2.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`begin_fill()`" },
+        { "text": "`circle(40)`" },
+        { "text": "`end_fill()`" },
+        { "text": "`color('blue')`" },
+        { "text": "`forward(90)`" }
+      ]
+    },
+    {
+      "prompt": "Вучань хацеў атрымаць акружнасць з зялёным контурам і чырвонай заліўкай (злева), але і контур, і заліўка сталі зялёнымі (справа). У чым памылка?\n\n```python\nfrom turtle import *\nfillcolor('red')\ncolor('green')\nbegin_fill()\ncircle(50)\nend_fill()\n```",
+      "image": "images/05-fill-bug-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Каманда `color('green')` задае і колер лініі, і колер заліўкі, таму яна замяніла чырвоную заліўку на зялёную", "isCorrect": true },
+        { "text": "Каманды `fillcolor` і `color` нельга выклікаць у адной праграме перад `begin_fill()`", "isCorrect": false },
+        { "text": "Перад `circle(50)` трэба выклікаць `end_fill()`, а пасля `circle(50)` — `begin_fill()`", "isCorrect": false },
+        { "text": "Чырвоны колер нельга выкарыстоўваць для заліўкі, таму Python замяніў яго на зялёны", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Вучань хоча намаляваць акружнасць радыуса `45` з сінім контурам шырынёй `4` (без заліўкі) і ўжо запісаў:\n\n```python\nfrom turtle import *\ncolor('blue')\n```\n\nЯкую каманду трэба дадаць наступнай, каб задаць патрэбную таўшчыню лініі перад `circle(45)`?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`width(4)`", "isCorrect": true },
+        { "text": "`circle(45, 4)`", "isCorrect": false },
+        { "text": "`fillcolor(4)`", "isCorrect": false },
+        { "text": "`end_fill(4)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Трэба намаляваць акружнасць радыуса `60` з чырвоным контурам і зялёнай заліўкай унутры. Які парадак каманд для гэтага падыходзіць?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`color('red')`, `fillcolor('green')`, `begin_fill()`, `circle(60)` і `end_fill()`", "isCorrect": true },
+        { "text": "`fillcolor('green')`, `color('red')`, `begin_fill()`, `circle(60)` і `end_fill()`", "isCorrect": false },
+        { "text": "`color('red')`, `fillcolor('green')`, `circle(60)` і `end_fill()`", "isCorrect": false },
+        { "text": "`color('red')`, `begin_fill()`, `fillcolor('green')` і `circle(60)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Выканана праграма. Каця лічыць, што абедзве акружнасці супадуць, бо чарапашка не зрушылася з месца. Ягор сцвярджае, што другая акружнасць апынецца ў іншым месцы. Хто мае рацыю?\n\n```python\nfrom turtle import *\ncircle(30)\nright(90)\ncircle(30)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Ягор: месца малявання акружнасці залежыць не толькі ад становішча, але і ад напрамку чарапашкі", "isCorrect": true },
+        { "text": "Рацыю мае Каця: `circle(30)` заўсёды малюе акружнасць у адным і тым жа месцы ад бягучага пункта", "isCorrect": false },
+        { "text": "Абое памыляюцца: пасля `right(90)` другая акружнасць паменшыцца ў два разы", "isCorrect": false },
+        { "text": "Абое маюць рацыю: акружнасці супадуць, але другая зафарбуецца чорным колерам", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце каманды з іх прызначэннем.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`color('red')`", "match": "адначасова задае чырвоны колер лініі і заліўкі" },
+        { "text": "`fillcolor('yellow')`", "match": "задае жоўты колер толькі для заліўкі фігуры" },
+        { "text": "`begin_fill()`", "match": "уключае запамінанне контуру перад заліўкай" },
+        { "text": "`circle(60)`", "match": "малюе акружнасць радыусам `60` крокаў" }
+      ]
+    },
+    {
+      "prompt": "Выберыце ўсе праграмы, пасля выканання якіх атрымаецца акружнасць з зялёнай заліўкай унутры.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\ncolor('green')\nbegin_fill()\ncircle(35)\nend_fill()\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nfillcolor('green')\nbegin_fill()\ncircle(35)\nend_fill()\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nfillcolor('green')\ncircle(35)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\ncolor('green')\ncircle(35)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Параўнайце дзве праграмы. Якія малюнкі адпавядаюць Праграме 1 і Праграме 2?\n\nПраграма 1:\n```python\nfrom turtle import *\nfillcolor('blue')\nbegin_fill()\ncircle(40)\nend_fill()\n```\n\nПраграма 2:\n```python\nfrom turtle import *\ncolor('blue')\ncircle(40)\n```",
+      "image": "images/05-circle-styles-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Праграма 1 — малюнак 4, Праграма 2 — малюнак 3", "isCorrect": true },
+        { "text": "Праграма 1 — малюнак 1, Праграма 2 — малюнак 2", "isCorrect": false },
+        { "text": "Абедзве праграмы намалююць малюнак 1", "isCorrect": false },
+        { "text": "Праграма 1 — малюнак 3, Праграма 2 — малюнак 4", "isCorrect": false }
+      ]
+    }
+  ]
+}

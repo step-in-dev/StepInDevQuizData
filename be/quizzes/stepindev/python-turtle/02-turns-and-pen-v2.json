@@ -1,0 +1,118 @@
+{
+  "id": "02-turns-and-pen-v2",
+  "title": "2. Павароты, вуглы і пяро — варыянт 2",
+  "source": "StepInDev: Уводзіны ў праграмаванне на Python з чарапашкай, урокі 2–4",
+  "questions": [
+    {
+      "prompt": "Спачатку чарапашка глядзіць направа. У які бок яна будзе глядзець пасля выканання праграмы?\n\n```python\nfrom turtle import *\nright(90)\nright(90)\nleft(90)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Уніз", "isCorrect": true },
+        { "text": "Уверх", "isCorrect": false },
+        { "text": "Налева", "isCorrect": false },
+        { "text": "Направа", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Будзем лічыць, што радок `from turtle import *` ужо запісаны, а пяро чарапашкі апушчана. Расстаўце каманды ў правільным парадку, каб атрымаць малюнак: прапусціць `35` крокаў без следу і намаляваць адрэзак даўжынёй `75`.",
+      "image": "images/02-pen-gap-v2.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`penup()`" },
+        { "text": "`forward(35)`" },
+        { "text": "`pendown()`" },
+        { "text": "`forward(75)`" }
+      ]
+    },
+    {
+      "prompt": "Вучань падняў пяро, перамясціўся на `30` крокаў і хацеў апусціць пяро, каб намаляваць адрэзак даўжынёй `70`, але чарапашка так і не пакінула след. У чым памылка?\n\n```python\nfrom turtle import *\npenup()\nforward(30)\npendown\nforward(70)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Пасля каманды `pendown` не запісаны круглыя дужкі `()`", "isCorrect": true },
+        { "text": "У дужках у `pendown` абавязкова трэба ўказаць лік `70`", "isCorrect": false },
+        { "text": "Каманду `pendown` трэба было запісаць перад `penup()`", "isCorrect": false },
+        { "text": "Пасля `penup()` нельга выконваць каманду `forward(30)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Спачатку чарапашка глядзела направа. Праграма ўжо намалявала два бакі квадрата (гл. малюнак). Якую каманду трэба дадаць наступнай, каб павярнуць чарапашку ўздоўж пункцірнага ніжняга боку?\n\n```python\nfrom turtle import *\nforward(100)\nright(90)\nforward(100)\n```",
+      "image": "images/02-square-turn-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`right(90)`", "isCorrect": true },
+        { "text": "`left(90)`", "isCorrect": false },
+        { "text": "`right(45)`", "isCorrect": false },
+        { "text": "`forward(90)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Вучань складае складаны малюнак для чарапашкі з 15 каманд. Якая тактыка запуску праграмы дапаможа хутчэй знаходзіць памылкі?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Запускаць праграму пасля дадання кожных адной-дзвюх новых каманд, нават пакуль малюнак не завершаны", "isCorrect": true },
+        { "text": "Націскаць кнопку «Выканаць» адзін раз у самым канцы, калі набраны ўсе 15 радкоў", "isCorrect": false },
+        { "text": "Не запускаць праграму, пакуль у ёй ёсць хоць бы адна каманда `penup()`", "isCorrect": false },
+        { "text": "Запускаць праграму толькі пасля таго, як дададзены каментарыі да ўсіх радкоў", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Выканана праграма. Алег лічыць, што чарапашка пройдзе роўна `40` крокаў, бо радок з `#` не выконваецца. Арцём сцвярджае, што чарапашка пройдзе `100` крокаў. Хто мае рацыю?\n\n```python\nfrom turtle import *\nforward(40)\n# forward(60)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Алег: усё, што запісана пасля сімвала `#` да канца радка, Python ігнаруе", "isCorrect": true },
+        { "text": "Рацыю мае Арцём: сімвал `#` толькі нумаруе радок, не адмяняючы каманду `forward(60)`", "isCorrect": false },
+        { "text": "Абодва памыляюцца: праграма завершыцца памылкай з-за знака `#` перад камандай", "isCorrect": false },
+        { "text": "Абодва маюць рацыю: чарапашка пройдзе `100` крокаў, але намалюе толькі першыя `40`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце каманды і сімвал Python з іх прызначэннем.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`penup()`", "match": "падымае пяро для перамяшчэння без следу" },
+        { "text": "`pendown()`", "match": "апускае пяро, каб зноў маляваць лініі" },
+        { "text": "`right(45)`", "match": "паварочвае чарапашку направа на `45` градусаў" },
+        { "text": "`#`", "match": "пачынае каментарый для чалавека, які ігнаруе Python" }
+      ]
+    },
+    {
+      "prompt": "Спачатку чарапашка глядзіць направа. Выберыце ўсе праграмы, пасля выканання якіх чарапашка будзе глядзець уверх.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\nleft(90)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nleft(45)\nleft(45)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nright(90)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\nright(45)\nleft(45)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Выканана праграма. Якая сумарная даўжыня ўсіх намаляваных адрэзкаў (у кроках)? У адказе запішыце толькі лік.\n\n```python\nfrom turtle import *\nforward(45)\npenup()\nforward(30)\npendown()\nforward(80)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "125",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Спачатку чарапашка глядзіць направа (паказана пункцірам). Якія малюнкі адпавядаюць Праграме 1 і Праграме 2?\n\nПраграма 1:\n```python\nfrom turtle import *\nright(45)\nforward(100)\n```\n\nПраграма 2:\n```python\nfrom turtle import *\nleft(45)\nforward(100)\n```",
+      "image": "images/02-angle-45-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Праграма 1 — малюнак 2, Праграма 2 — малюнак 3", "isCorrect": true },
+        { "text": "Праграма 1 — малюнак 3, Праграма 2 — малюнак 2", "isCorrect": false },
+        { "text": "Праграма 1 — малюнак 2, Праграма 2 — малюнак 1", "isCorrect": false },
+        { "text": "Праграма 1 — малюнак 4, Праграма 2 — малюнак 3", "isCorrect": false }
+      ]
+    }
+  ]
+}

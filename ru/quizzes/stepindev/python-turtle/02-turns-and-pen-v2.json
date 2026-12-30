@@ -1,0 +1,118 @@
+{
+  "id": "02-turns-and-pen-v2",
+  "title": "2. Повороты, углы и перо — вариант 2",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, уроки 2–4",
+  "questions": [
+    {
+      "prompt": "Изначально черепашка смотрит вправо. В какую сторону она будет смотреть после выполнения программы?\n\n```python\nfrom turtle import *\nright(90)\nright(90)\nleft(90)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Вниз", "isCorrect": true },
+        { "text": "Вверх", "isCorrect": false },
+        { "text": "Влево", "isCorrect": false },
+        { "text": "Вправо", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Считайте, что строка `from turtle import *` уже записана, а перо черепашки опущено. Расставьте команды в правильном порядке, чтобы получить рисунок: пропустить `35` шагов без следа и нарисовать отрезок длиной `75`.",
+      "image": "images/02-pen-gap-v2.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`penup()`" },
+        { "text": "`forward(35)`" },
+        { "text": "`pendown()`" },
+        { "text": "`forward(75)`" }
+      ]
+    },
+    {
+      "prompt": "Ученик поднял перо, переместился на `30` шагов и хотел опустить перо, чтобы нарисовать отрезок длиной `70`, но черепашка так и не оставила след. В чём ошибка?\n\n```python\nfrom turtle import *\npenup()\nforward(30)\npendown\nforward(70)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "После команды `pendown` не записаны круглые скобки `()`", "isCorrect": true },
+        { "text": "В скобках у `pendown` обязательно нужно указать число `70`", "isCorrect": false },
+        { "text": "Команду `pendown` нужно было записать перед `penup()`", "isCorrect": false },
+        { "text": "После `penup()` нельзя выполнять команду `forward(30)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Изначально черепашка смотрела вправо. Программа уже нарисовала две стороны квадрата (см. рисунок). Какую команду нужно добавить следующей, чтобы повернуть черепашку вдоль пунктирной нижней стороны?\n\n```python\nfrom turtle import *\nforward(100)\nright(90)\nforward(100)\n```",
+      "image": "images/02-square-turn-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`right(90)`", "isCorrect": true },
+        { "text": "`left(90)`", "isCorrect": false },
+        { "text": "`right(45)`", "isCorrect": false },
+        { "text": "`forward(90)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Ученик составляет сложный рисунок для черепашки из 15 команд. Какая тактика запуска программы поможет быстрее находить ошибки?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Запускать программу после добавления каждых одной-двух новых команд, даже пока рисунок не завершён", "isCorrect": true },
+        { "text": "Нажимать кнопку «Выполнить» один раз в самом конце, когда набраны все 15 строк", "isCorrect": false },
+        { "text": "Не запускать программу, пока в ней есть хотя бы одна команда `penup()`", "isCorrect": false },
+        { "text": "Запускать программу только после того, как добавлены комментарии ко всем строкам", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Олег считает, что черепашка пройдёт ровно `40` шагов, потому что строка с `#` не выполняется. Артём утверждает, что черепашка пройдёт `100` шагов. Кто прав?\n\n```python\nfrom turtle import *\nforward(40)\n# forward(60)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Прав Олег: всё, что записано после символа `#` до конца строки, Python игнорирует", "isCorrect": true },
+        { "text": "Прав Артём: символ `#` лишь нумерует строку, не отменяя команду `forward(60)`", "isCorrect": false },
+        { "text": "Оба ошибаются: программа завершится ошибкой из-за знака `#` перед командой", "isCorrect": false },
+        { "text": "Оба правы: черепашка пройдёт `100` шагов, но нарисует только первые `40`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте команды и символ Python с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`penup()`", "match": "поднимает перо для перемещения без следа" },
+        { "text": "`pendown()`", "match": "опускает перо, чтобы снова рисовать линии" },
+        { "text": "`right(45)`", "match": "поворачивает черепашку направо на `45` градусов" },
+        { "text": "`#`", "match": "начинает комментарий для человека, игнорируемый Python" }
+      ]
+    },
+    {
+      "prompt": "Изначально черепашка смотрит вправо. Выберите все программы, после выполнения которых черепашка будет смотреть вверх.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\nleft(90)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nleft(45)\nleft(45)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nright(90)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\nright(45)\nleft(45)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Какова суммарная длина всех нарисованных отрезков (в шагах)? В ответе запишите только число.\n\n```python\nfrom turtle import *\nforward(45)\npenup()\nforward(30)\npendown()\nforward(80)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "125",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Изначально черепашка смотрит вправо (показано пунктиром). Какие рисунки соответствуют Программе 1 и Программе 2?\n\nПрограмма 1:\n```python\nfrom turtle import *\nright(45)\nforward(100)\n```\n\nПрограмма 2:\n```python\nfrom turtle import *\nleft(45)\nforward(100)\n```",
+      "image": "images/02-angle-45-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Программа 1 — рисунок 2, Программа 2 — рисунок 3", "isCorrect": true },
+        { "text": "Программа 1 — рисунок 3, Программа 2 — рисунок 2", "isCorrect": false },
+        { "text": "Программа 1 — рисунок 2, Программа 2 — рисунок 1", "isCorrect": false },
+        { "text": "Программа 1 — рисунок 4, Программа 2 — рисунок 3", "isCorrect": false }
+      ]
+    }
+  ]
+}

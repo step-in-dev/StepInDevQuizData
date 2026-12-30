@@ -1,0 +1,119 @@
+{
+  "id": "04-goto-v2",
+  "title": "4. Каардынаты і каманда goto — варыянт 2",
+  "source": "StepInDev: Уводзіны ў праграмаванне на Python з чарапашкай, урок 6",
+  "questions": [
+    {
+      "prompt": "Чарапашка пачынае ў пункце `(0, 0)`. У які з адзначаных на малюнку пунктаў яна трапіць пасля выканання праграмы?\n\n```python\nfrom turtle import *\ngoto(-50, 100)\n```",
+      "image": "images/04-goto-points-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Пункт 3", "isCorrect": true },
+        { "text": "Пункт 1", "isCorrect": false },
+        { "text": "Пункт 2", "isCorrect": false },
+        { "text": "Пункт 4", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Будзем лічыць, што радок `from turtle import *` ужо запісаны, а чарапашка стаіць у пункце `(0, 0)` з апушчаным пяром. Расстаўце каманды ў правільным парадку, каб без следу перайсці ў пункт `(100, 0)`, а потым правесці адрэзак з `(100, 0)` у `(100, 80)`.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`penup()`" },
+        { "text": "`goto(100, 0)`" },
+        { "text": "`pendown()`" },
+        { "text": "`goto(100, 80)`" }
+      ]
+    },
+    {
+      "prompt": "Вучань хацеў правесці адрэзак з `(0, 0)` да зялёнай цэлі (`60` крокаў злева і `40` крокаў зверху, пазначана пункцірам), але чарапашка пайшла па чырвонай лініі ўніз. У чым памылка?\n\n```python\nfrom turtle import *\ngoto(-60, -40)\n```",
+      "image": "images/04-goto-bug-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Другую каардынату трэба зрабіць дадатнай: `goto(-60, 40)`", "isCorrect": true },
+        { "text": "Першую каардынату трэба зрабіць дадатнай: `goto(60, -40)`", "isCorrect": false },
+        { "text": "Каардынаты трэба памяняць месцамі: `goto(-40, -60)`", "isCorrect": false },
+        { "text": "Каардынаты ў `goto` трэба ўзяць у двукоссі: `goto('-60', '40')`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "У праграме ўжо праведзены два бакі трохвугольніка ад `(0, 0)` (гл. малюнак). Якую каманду трэба дадаць наступнай, каб правесці пункцірны бок і замкнуць трохвугольнік?\n\n```python\nfrom turtle import *\ngoto(0, 100)\ngoto(80, 50)\n```",
+      "image": "images/04-goto-triangle-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`goto(0, 0)`", "isCorrect": true },
+        { "text": "`goto(-80, -50)`", "isCorrect": false },
+        { "text": "`goto(80, 100)`", "isCorrect": false },
+        { "text": "`goto(80, 0)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Чарапашка знаходзіцца ў пункце `(-30, 50)` і глядзіць уніз. Трэба правесці прамы адрэзак адразу ў пункт `(70, -20)`, не вылічваючы вугал павароту. Якой адной камандай гэта зрабіць?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`goto(70, -20)`", "isCorrect": true },
+        { "text": "`goto(100, -70)`", "isCorrect": false },
+        { "text": "`forward(70)`", "isCorrect": false },
+        { "text": "`right(90)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Выканана праграма. Насця лічыць, што чарапашка апынецца ў пункце `(0, 120)`, бо двойчы паднімецца на `60` крокаў. Цімур сцвярджае, што чарапашка застанецца ў пункце `(0, 60)`. Хто мае рацыю?\n\n```python\nfrom turtle import *\ngoto(0, 60)\ngoto(0, 60)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Цімур: каардынаты ў `goto` заўсёды адлічваюцца ад пачатку каардынат `(0, 0)`", "isCorrect": true },
+        { "text": "Рацыю мае Насця: кожны выклік `goto(0, 60)` дадае `60` крокаў уверх ад бягучага месца", "isCorrect": false },
+        { "text": "Абое памыляюцца: другі выклік `goto(0, 60)` верне чарапашку ў `(0, 0)`", "isCorrect": false },
+        { "text": "Абое маюць рацыю: чарапашка апынецца ў `(0, 120)`, але адрэзак скончыцца ў `(0, 60)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце каардынаты пункта з яго размяшчэннем адносна пачатку каардынат `(0, 0)`.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`(60, 0)`", "match": "`60` крокаў справа ад цэнтра" },
+        { "text": "`(-60, 0)`", "match": "`60` крокаў злева ад цэнтра" },
+        { "text": "`(0, 60)`", "match": "`60` крокаў зверху ад цэнтра" },
+        { "text": "`(0, -60)`", "match": "`60` крокаў знізу ад цэнтра" }
+      ]
+    },
+    {
+      "prompt": "Спачатку чарапашка стаіць у `(0, 0)` і глядзіць направа. Выберыце ўсе праграмы, пасля выканання якіх чарапашка апынецца ў пункце `(50, -30)`.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\ngoto(50, -30)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nforward(50)\nright(90)\nforward(30)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nforward(30)\nright(90)\nforward(50)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\ngoto(50, 30)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Спачатку чарапашка стаіць у `(0, 0)` і глядзіць направа. На колькі крокаў справа ад пачатку каардынат яна апынецца пасля выканання праграмы? У адказе запішыце толькі лік.\n\n```python\nfrom turtle import *\ngoto(45, 0)\nforward(65)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "110",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Спачатку чарапашка стаіць у `(0, 0)` і глядзіць направа. Якія малюнкі адпавядаюць Праграме 1 і Праграме 2?\n\nПраграма 1:\n```python\nfrom turtle import *\ngoto(0, -60)\nforward(50)\n```\n\nПраграма 2:\n```python\nfrom turtle import *\nright(90)\nforward(60)\nforward(50)\n```",
+      "image": "images/04-goto-heading-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Праграма 1 — малюнак 4, Праграма 2 — малюнак 2", "isCorrect": true },
+        { "text": "Абедзве праграмы намалююць малюнак 2", "isCorrect": false },
+        { "text": "Праграма 1 — малюнак 2, Праграма 2 — малюнак 4", "isCorrect": false },
+        { "text": "Праграма 1 — малюнак 1, Праграма 2 — малюнак 2", "isCorrect": false }
+      ]
+    }
+  ]
+}

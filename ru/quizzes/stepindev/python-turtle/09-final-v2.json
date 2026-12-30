@@ -1,0 +1,117 @@
+{
+  "id": "09-final-v2",
+  "title": "9. Итоговый тест — вариант 2",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, уроки 1–10",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа. Какова суммарная длина всех нарисованных отрезков (в шагах, без учёта перемещений с поднятым пером)? В ответе запишите только число.\n\n```python\nfrom turtle import *\n\ndef bar(n):\n    forward(n)\n    penup()\n    forward(15)\n    pendown()\n\nfor i in range(4):\n    bar(20)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "80",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строки `from turtle import *` и `fillcolor('red')` уже выполнены. Расставьте строки программы в правильном порядке, чтобы описать функцию `dot_ring(r)`, рисующую закрашенную окружность радиуса `r`, и вызвать её для радиуса `40`.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`def dot_ring(r):`" },
+        { "text": "    `begin_fill()`" },
+        { "text": "    `circle(r)`" },
+        { "text": "    `end_fill()`" },
+        { "text": "`dot_ring(40)`" }
+      ]
+    },
+    {
+      "prompt": "Ученик хотел провести только синий вертикальный отрезок из `(80, 0)` в `(80, 100)`, но получился ещё и лишний горизонтальный отрезок от `(0, 0)` (см. рисунок). В чём ошибка?\n\n```python\nfrom turtle import *\ncolor('blue')\ngoto(80, 0)\ngoto(80, 100)\n```",
+      "image": "images/09-final-pen-bug-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Перед `goto(80, 0)` не вызвана команда `penup()`, а после `goto(80, 0)` — `pendown()`", "isCorrect": true },
+        { "text": "Команда `goto` работает только после поворота черепашки командой `left(90)`", "isCorrect": false },
+        { "text": "Вместо `color('blue')` нужно было написать `fillcolor('blue')` перед `goto`", "isCorrect": false },
+        { "text": "Координаты `goto(80, 0)` и `goto(80, 100)` нужно было поменять местами", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Изначально черепашка стояла в `(0, 0)` и смотрела вправо. Программа уже нарисовала три стороны прямоугольника (см. рисунок). Какую одну команду нужно добавить следующей, чтобы провести пунктирную сторону и замкнуть прямоугольник?\n\n```python\nfrom turtle import *\npenup()\ngoto(-100, 20)\npendown()\ngoto(-100, 80)\ngoto(-20, 80)\ngoto(-20, 20)\n```",
+      "image": "images/09-final-rect-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`goto(-100, 20)`", "isCorrect": true },
+        { "text": "`goto(0, 0)`", "isCorrect": false },
+        { "text": "`goto(-80, 0)`", "isCorrect": false },
+        { "text": "`forward(80)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно нарисовать 6 одинаковых по форме треугольников разных размеров в разных местах рисунка. Какой способ лучше всего использует возможности Python?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Описать функцию `triangle(size)` с циклом `for`, переходить в новые точки через `goto` с поднятым пером и вызывать её", "isCorrect": true },
+        { "text": "Шесть раз скопировать все команды рисования треугольника подряд без функций и циклов, меняя лишь числа", "isCorrect": false },
+        { "text": "Описать функцию `triangle(size)` и вызвать её 6 раз в цикле `for i in range(6):`, не меняя положение черепашки", "isCorrect": false },
+        { "text": "Описать функцию `triangle(size)` и переходить к каждой новой точке командой `goto`, не поднимая перо", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Рома утверждает, что получится квадрат с синим контуром и красной заливкой. Лиза возражает, что и контур, и заливка станут красными. Кто прав?\n\n```python\nfrom turtle import *\ncolor('blue')\nfillcolor('red')\nbegin_fill()\nfor i in range(4):\n    forward(70)\n    right(90)\nend_fill()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Прав Рома: `fillcolor` меняет только цвет заливки, а цвет контура остаётся синим", "isCorrect": true },
+        { "text": "Права Лиза: любая команда цвета меняет сразу и контур, и заливку фигуры", "isCorrect": false },
+        { "text": "Оба ошибаются: цикл `for` нельзя использовать внутри `begin_fill()` и `end_fill()`", "isCorrect": false },
+        { "text": "Оба правы: заливка станет красной, а контур сбросится на чёрный цвет", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте команды и конструкции Python с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`penup()`", "match": "позволяет перемещать черепашку без рисования линии" },
+        { "text": "`circle(30)`", "match": "рисует окружность указанного радиуса" },
+        { "text": "`def`", "match": "начинает описание новой функции" },
+        { "text": "`right(60)`", "match": "поворачивает черепашку направо от текущего направления" },
+        { "text": "`fillcolor('red')`", "match": "выбирает цвет для внутреннего заполнения фигуры" }
+      ]
+    },
+    {
+      "prompt": "Изначально черепашка стоит в `(0, 0)` и смотрит вправо. Выберите все программы, которые нарисуют квадрат со стороной `80`.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\nfor i in range(4):\n    forward(80)\n    left(90)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nfor i in range(4):\n    forward(80)\n    right(90)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nfor i in range(4):\n    forward(80)\n    right(45)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\nfor i in range(3):\n    forward(80)\n    right(90)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Какое число нужно записать на месте пропуска, чтобы черепашка прошла вперёд ровно `180` шагов? В ответе запишите только число.\n\n```python\nfrom turtle import *\n\ndef walk(step):\n    forward(step)\n\nfor i in range(_____):\n    walk(30)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "6",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Сравните две программы. Чем рисунок первой программы отличается от второй?\n\nПрограмма 1:\n```python\nfrom turtle import *\ncolor('blue')\nforward(50)\nforward(50)\n```\n\nПрограмма 2:\n```python\nfrom turtle import *\nforward(50)\ncolor('blue')\nforward(50)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "В первой программе весь отрезок длиной `100` будет синим, а во второй — только вторая его половина", "isCorrect": true },
+        { "text": "В первой программе отрезок получится в два раза короче, чем во второй программе", "isCorrect": false },
+        { "text": "Обе программы нарисуют полностью синий отрезок длиной `100` шагов", "isCorrect": false },
+        { "text": "В первой программе синей будет только первая половина, а вторая станет чёрной", "isCorrect": false }
+      ]
+    }
+  ]
+}

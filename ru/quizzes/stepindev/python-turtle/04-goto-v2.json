@@ -1,0 +1,119 @@
+{
+  "id": "04-goto-v2",
+  "title": "4. Координаты и команда goto — вариант 2",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, урок 6",
+  "questions": [
+    {
+      "prompt": "Черепашка начинает в точке `(0, 0)`. В какую из отмеченных на рисунке точек она попадёт после выполнения программы?\n\n```python\nfrom turtle import *\ngoto(-50, 100)\n```",
+      "image": "images/04-goto-points-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Точка 3", "isCorrect": true },
+        { "text": "Точка 1", "isCorrect": false },
+        { "text": "Точка 2", "isCorrect": false },
+        { "text": "Точка 4", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Считайте, что строка `from turtle import *` уже записана, а черепашка стоит в точке `(0, 0)` с опущенным пером. Расставьте команды в правильном порядке, чтобы без следа перейти в точку `(100, 0)`, а затем провести отрезок из `(100, 0)` в `(100, 80)`.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`penup()`" },
+        { "text": "`goto(100, 0)`" },
+        { "text": "`pendown()`" },
+        { "text": "`goto(100, 80)`" }
+      ]
+    },
+    {
+      "prompt": "Ученик хотел провести отрезок из `(0, 0)` к зелёной цели (`60` шагов слева и `40` шагов сверху, отмечена пунктиром), но черепашка пошла по красной линии вниз. В чём ошибка?\n\n```python\nfrom turtle import *\ngoto(-60, -40)\n```",
+      "image": "images/04-goto-bug-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Вторую координату нужно сделать положительной: `goto(-60, 40)`", "isCorrect": true },
+        { "text": "Первую координату нужно сделать положительной: `goto(60, -40)`", "isCorrect": false },
+        { "text": "Координаты нужно поменять местами: `goto(-40, -60)`", "isCorrect": false },
+        { "text": "Координаты в `goto` нужно заключить в кавычки: `goto('-60', '40')`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В программе уже проведены две стороны треугольника от `(0, 0)` (см. рисунок). Какую команду нужно добавить следующей, чтобы провести пунктирную сторону и замкнуть треугольник?\n\n```python\nfrom turtle import *\ngoto(0, 100)\ngoto(80, 50)\n```",
+      "image": "images/04-goto-triangle-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`goto(0, 0)`", "isCorrect": true },
+        { "text": "`goto(-80, -50)`", "isCorrect": false },
+        { "text": "`goto(80, 100)`", "isCorrect": false },
+        { "text": "`goto(80, 0)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Черепашка находится в точке `(-30, 50)` и смотрит вниз. Нужно провести прямой отрезок сразу в точку `(70, -20)`, не вычисляя угол поворота. Какой одной командой это сделать?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`goto(70, -20)`", "isCorrect": true },
+        { "text": "`goto(100, -70)`", "isCorrect": false },
+        { "text": "`forward(70)`", "isCorrect": false },
+        { "text": "`right(90)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Настя считает, что черепашка окажется в точке `(0, 120)`, потому что дважды поднимется на `60` шагов. Тимур утверждает, что черепашка останется в точке `(0, 60)`. Кто прав?\n\n```python\nfrom turtle import *\ngoto(0, 60)\ngoto(0, 60)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Прав Тимур: координаты в `goto` всегда отсчитываются от начала координат `(0, 0)`", "isCorrect": true },
+        { "text": "Права Настя: каждый вызов `goto(0, 60)` прибавляет `60` шагов вверх от текущего места", "isCorrect": false },
+        { "text": "Оба ошибаются: второй вызов `goto(0, 60)` вернёт черепашку в `(0, 0)`", "isCorrect": false },
+        { "text": "Оба правы: черепашка окажется в `(0, 120)`, но отрезок закончится в `(0, 60)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте координаты точки с её расположением относительно начала координат `(0, 0)`.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`(60, 0)`", "match": "`60` шагов справа от центра" },
+        { "text": "`(-60, 0)`", "match": "`60` шагов слева от центра" },
+        { "text": "`(0, 60)`", "match": "`60` шагов сверху от центра" },
+        { "text": "`(0, -60)`", "match": "`60` шагов снизу от центра" }
+      ]
+    },
+    {
+      "prompt": "Изначально черепашка стоит в `(0, 0)` и смотрит вправо. Выберите все программы, после выполнения которых черепашка окажется в точке `(50, -30)`.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\ngoto(50, -30)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nforward(50)\nright(90)\nforward(30)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nforward(30)\nright(90)\nforward(50)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\ngoto(50, 30)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Изначально черепашка стоит в `(0, 0)` и смотрит вправо. На сколько шагов справа от начала координат она окажется после выполнения программы? В ответе запишите только число.\n\n```python\nfrom turtle import *\ngoto(45, 0)\nforward(65)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "110",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Изначально черепашка стоит в `(0, 0)` и смотрит вправо. Какие рисунки соответствуют Программе 1 и Программе 2?\n\nПрограмма 1:\n```python\nfrom turtle import *\ngoto(0, -60)\nforward(50)\n```\n\nПрограмма 2:\n```python\nfrom turtle import *\nright(90)\nforward(60)\nforward(50)\n```",
+      "image": "images/04-goto-heading-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Программа 1 — рисунок 4, Программа 2 — рисунок 2", "isCorrect": true },
+        { "text": "Обе программы нарисуют рисунок 2", "isCorrect": false },
+        { "text": "Программа 1 — рисунок 2, Программа 2 — рисунок 4", "isCorrect": false },
+        { "text": "Программа 1 — рисунок 1, Программа 2 — рисунок 2", "isCorrect": false }
+      ]
+    }
+  ]
+}

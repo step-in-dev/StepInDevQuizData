@@ -1,0 +1,108 @@
+{
+  "id": "05-fill-and-circle-v2",
+  "title": "5. Заливка цветом и окружность — вариант 2",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, урок 7",
+  "questions": [
+    {
+      "prompt": "Первая окружность нарисована командой `circle(30)`. Нужно нарисовать вторую окружность, радиус которой в 4 раза больше. Какое число нужно записать в скобках команды `circle`? В ответе запишите только число.",
+      "type": "OpenText",
+      "acceptedAnswer": "120",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строки `from turtle import *` и `fillcolor('yellow')` уже выполнены, а черепашка стоит в точке `(0, 0)` и смотрит вправо. Расставьте команды в правильном порядке, чтобы получить рисунок: круг радиуса `40` с чёрным контуром и жёлтой заливкой, а затем синий отрезок длиной `90`.",
+      "image": "images/05-circle-and-line-v2.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`begin_fill()`" },
+        { "text": "`circle(40)`" },
+        { "text": "`end_fill()`" },
+        { "text": "`color('blue')`" },
+        { "text": "`forward(90)`" }
+      ]
+    },
+    {
+      "prompt": "Ученик хотел получить окружность с зелёным контуром и красной заливкой (слева), но и контур, и заливка стали зелёными (справа). В чём ошибка?\n\n```python\nfrom turtle import *\nfillcolor('red')\ncolor('green')\nbegin_fill()\ncircle(50)\nend_fill()\n```",
+      "image": "images/05-fill-bug-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Команда `color('green')` задаёт и цвет линии, и цвет заливки, поэтому она заменила красную заливку на зелёную", "isCorrect": true },
+        { "text": "Команды `fillcolor` и `color` нельзя вызывать в одной программе перед `begin_fill()`", "isCorrect": false },
+        { "text": "Перед `circle(50)` нужно вызвать `end_fill()`, а после `circle(50)` — `begin_fill()`", "isCorrect": false },
+        { "text": "Красный цвет нельзя использовать для заливки, поэтому Python заменил его на зелёный", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Ученик хочет нарисовать окружность радиуса `45` с синим контуром шириной `4` (без заливки) и уже записал:\n\n```python\nfrom turtle import *\ncolor('blue')\n```\n\nКакую команду нужно добавить следующей, чтобы задать нужную толщину линии перед `circle(45)`?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`width(4)`", "isCorrect": true },
+        { "text": "`circle(45, 4)`", "isCorrect": false },
+        { "text": "`fillcolor(4)`", "isCorrect": false },
+        { "text": "`end_fill(4)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно нарисовать окружность радиуса `60` с красным контуром и зелёной заливкой внутри. Какой порядок команд для этого подходит?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`color('red')`, `fillcolor('green')`, `begin_fill()`, `circle(60)` и `end_fill()`", "isCorrect": true },
+        { "text": "`fillcolor('green')`, `color('red')`, `begin_fill()`, `circle(60)` и `end_fill()`", "isCorrect": false },
+        { "text": "`color('red')`, `fillcolor('green')`, `circle(60)` и `end_fill()`", "isCorrect": false },
+        { "text": "`color('red')`, `begin_fill()`, `fillcolor('green')` и `circle(60)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Катя считает, что обе окружности совпадут, так как черепашка не сдвинулась с места. Егор утверждает, что вторая окружность окажется в другом месте. Кто прав?\n\n```python\nfrom turtle import *\ncircle(30)\nright(90)\ncircle(30)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Прав Егор: место рисования окружности зависит не только от положения, но и от направления черепашки", "isCorrect": true },
+        { "text": "Права Катя: `circle(30)` всегда рисует окружность в одном и том же месте от текущей точки", "isCorrect": false },
+        { "text": "Оба ошибаются: после `right(90)` вторая окружность уменьшится в два раза", "isCorrect": false },
+        { "text": "Оба правы: окружности совпадут, но вторая закрасится чёрным цветом", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте команды с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`color('red')`", "match": "одновременно задаёт красный цвет линии и заливки" },
+        { "text": "`fillcolor('yellow')`", "match": "задаёт жёлтый цвет только для заливки фигуры" },
+        { "text": "`begin_fill()`", "match": "включает запоминание контура перед заливкой" },
+        { "text": "`circle(60)`", "match": "рисует окружность радиусом `60` шагов" }
+      ]
+    },
+    {
+      "prompt": "Выберите все программы, после выполнения которых получится окружность с зелёной заливкой внутри.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\ncolor('green')\nbegin_fill()\ncircle(35)\nend_fill()\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nfillcolor('green')\nbegin_fill()\ncircle(35)\nend_fill()\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nfillcolor('green')\ncircle(35)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\ncolor('green')\ncircle(35)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сравните две программы. Какие рисунки соответствуют Программе 1 и Программе 2?\n\nПрограмма 1:\n```python\nfrom turtle import *\nfillcolor('blue')\nbegin_fill()\ncircle(40)\nend_fill()\n```\n\nПрограмма 2:\n```python\nfrom turtle import *\ncolor('blue')\ncircle(40)\n```",
+      "image": "images/05-circle-styles-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Программа 1 — рисунок 4, Программа 2 — рисунок 3", "isCorrect": true },
+        { "text": "Программа 1 — рисунок 1, Программа 2 — рисунок 2", "isCorrect": false },
+        { "text": "Обе программы нарисуют рисунок 1", "isCorrect": false },
+        { "text": "Программа 1 — рисунок 3, Программа 2 — рисунок 4", "isCorrect": false }
+      ]
+    }
+  ]
+}

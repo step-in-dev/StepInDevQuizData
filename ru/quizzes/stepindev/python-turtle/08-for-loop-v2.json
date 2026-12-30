@@ -1,0 +1,115 @@
+{
+  "id": "08-for-loop-v2",
+  "title": "8. Цикл for — вариант 2",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, урок 10",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа. На сколько всего шагов вперёд переместится черепашка? В ответе запишите только число.\n\n```python\nfrom turtle import *\n\nfor i in range(5):\n    forward(35)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "175",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from turtle import *` уже записана, а черепашка стоит в точке `(0, 0)` и смотрит вправо. Расставьте строки программы в правильном порядке, чтобы получить синий рисунок: окружность радиуса `12` в начале каждого из четырёх отрезков по `40` шагов.",
+      "image": "images/08-loop-circles-v2.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`color('blue')`" },
+        { "text": "`for i in range(4):`" },
+        { "text": "    `circle(12)`" },
+        { "text": "    `forward(40)`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу с циклом, но Python сообщил об ошибке. В чём причина?\n\n```python\nfrom turtle import *\n\nfor i in range(5)\n    forward(40)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "В конце заголовка цикла `for i in range(5)` пропущено двоеточие `:`", "isCorrect": true },
+        { "text": "Команду `forward(40)` внутри цикла нужно записывать без отступа", "isCorrect": false },
+        { "text": "Число в скобках `range` не может быть больше `4`", "isCorrect": false },
+        { "text": "После `forward(40)` обязательно нужно добавить команду поворота", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Чтобы нарисовать равносторонний треугольник с рисунка (сторона `80`, поворот налево на `120` градусов после каждой стороны), ученик написал заголовок цикла:\n\n```python\nfrom turtle import *\n\nfor i in range(3):\n```\n\nКакие строки нужно разместить в теле этого цикла?",
+      "image": "images/08-triangle-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\n    forward(80)\n    left(120)\n```", "isCorrect": true },
+        { "text": "```python\n    forward(120)\n    left(80)\n```", "isCorrect": false },
+        { "text": "```python\n    forward(80)\n    left(60)\n```", "isCorrect": false },
+        { "text": "```python\n    forward(80)\n    left(90)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В программе без цикла 7 раз подряд повторяются две команды: `forward(30)` и `right(45)`. Как правильно сократить эту программу с помощью цикла `for`?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Записать `for i in range(7):`, а обе команды разместить ниже с отступом", "isCorrect": true },
+        { "text": "Записать `for i in range(2):`, а обе команды разместить ниже с отступом", "isCorrect": false },
+        { "text": "Записать `for i in range(7):`, а обе команды оставить без отступа", "isCorrect": false },
+        { "text": "Записать `for i in range(14):`, а внутри оставить только `forward(30)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Илья предлагает написать `for i in range(6)` без переменной `i` — просто `for in range(6):`, раз `i` нигде внутри цикла не встречается. Ксюша возражает, что без `i` программа не сработает. Кто прав?\n\n```python\nfrom turtle import *\n\nfor i in range(6):\n    forward(30)\n    left(60)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Права Ксюша: переменную-параметр цикла `i` обязательно записывать в заголовке `for`", "isCorrect": true },
+        { "text": "Прав Илья: если `i` не используется в теле цикла, её можно не писать", "isCorrect": false },
+        { "text": "Оба ошибаются: вместо `i` нужно записать число повторений `6`", "isCorrect": false },
+        { "text": "Оба правы: без `i` цикл выполнится, но повернёт черепашку только один раз", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте элементы цикла `for i in range(8):` с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`for`", "match": "начинает конструкцию повторения команд" },
+        { "text": "`i`", "match": "имя переменной-параметра цикла" },
+        { "text": "`range(8)`", "match": "указывает, что тело цикла повторится `8` раз" },
+        { "text": "отступ", "match": "выделяет команды, которые будут повторяться в цикле" }
+      ]
+    },
+    {
+      "prompt": "Выберите все программы, после выполнения которых черепашка пройдёт по прямой ровно `150` шагов.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\n\nfor i in range(5):\n    forward(30)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\n\nfor i in range(3):\n    forward(20)\n    forward(30)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\n\nfor i in range(5):\n    forward(25)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\n\nfor i in range(3):\n    forward(40)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сравните две программы. Чем рисунок первой программы отличается от второй?\n\nПрограмма 1:\n```python\nfrom turtle import *\n\nfor i in range(4):\n    forward(60)\nright(90)\n```\n\nПрограмма 2:\n```python\nfrom turtle import *\n\nfor i in range(4):\n    forward(60)\n    right(90)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "В первой программе вместо квадрата получится прямой отрезок длиной `240`, а поворот выполнится один раз в конце", "isCorrect": true },
+        { "text": "В первой программе получится такой же квадрат, потому что `right(90)` записано сразу после цикла", "isCorrect": false },
+        { "text": "В первой программе получится квадрат со стороной `240` шагов вместо квадрата со стороной `60`", "isCorrect": false },
+        { "text": "В первой программе черепашка пройдёт только `60` шагов, а цикл не сработает", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Сколько всего окружностей будет нарисовано? В ответе запишите только число.\n\n```python\nfrom turtle import *\n\ncircle(15)\nfor i in range(4):\n    forward(40)\n    circle(15)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "5",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    }
+  ]
+}

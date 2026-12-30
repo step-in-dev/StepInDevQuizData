@@ -1,0 +1,105 @@
+{
+  "id": "01-first-steps-v2",
+  "title": "1. Первые шаги и редактирование кода — вариант 2",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, урок 1",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа. На сколько всего шагов вперёд переместится черепашка? В ответе запишите только число.\n\n```python\nfrom turtle import *\nforward(55)\nforward(75)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "130",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "В редакторе команда разорвана на две строки: на первой записано `for`, на второй — `ward(80)`, а текстовый курсор стоит в конце второй строки. Расставьте действия в правильном порядке, чтобы с помощью клавиш `Backspace` и `Enter` получить целую команду `forward(80)` и пустую строку под ней.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "Переместить текстовый курсор в начало второй строки" },
+        { "text": "Нажать клавишу `Backspace` для склейки строк" },
+        { "text": "Переместить текстовый курсор в конец строки `forward(80)`" },
+        { "text": "Нажать клавишу `Enter` для добавления новой строки" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу, но Python сообщил об ошибке. В чём причина?\n\n```python\nFrom turtle import *\nforward(80)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Слово `from` записано с заглавной буквы вместо строчной", "isCorrect": true },
+        { "text": "Перед командой `forward(80)` не поставлен отступ из пробелов", "isCorrect": false },
+        { "text": "В команде `forward(80)` вместо `80` обязательно нужно писать `100`", "isCorrect": false },
+        { "text": "В конце каждой строки программы нужно поставить точку", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В редакторе две команды оказались на одной строке: `forward(50)forward(70)`. Ученик поставил текстовый курсор между закрывающей скобкой `)` и буквой `f`. Какое действие разделит команды на две строки?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Нажать клавишу `Enter`", "isCorrect": true },
+        { "text": "Нажать клавишу `Delete`", "isCorrect": false },
+        { "text": "Нажать клавишу `Backspace`", "isCorrect": false },
+        { "text": "Нажать сочетание клавиш `Ctrl+Z`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Ученик отредактировал строку `forward(100)` и случайно стёр лишние символы. Какое сочетание клавиш вернёт прежний текст?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`Ctrl+Z`", "isCorrect": true },
+        { "text": "`Enter`", "isCorrect": false },
+        { "text": "`Delete`", "isCorrect": false },
+        { "text": "`Backspace`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "На рисунке показана строка кода в редакторе с текстовым курсором сразу перед лишней буквой `z`. Даша утверждает, что для удаления буквы `z` нужно нажать `Backspace`, а Глеб — что нужно нажать `Delete`. Кто прав?",
+      "image": "images/01-cursor-delete-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Прав Глеб: `Delete` удаляет символ справа от курсора", "isCorrect": true },
+        { "text": "Права Даша: `Backspace` удаляет символ справа от курсора", "isCorrect": false },
+        { "text": "Оба правы: любая из этих клавиш удалит выделенную букву `z`", "isCorrect": false },
+        { "text": "Оба ошибаются: нужно нажать `Enter`, чтобы убрать лишнюю букву", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте клавиши и понятия редактора с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`Backspace`", "match": "удаляет символ слева от курсора" },
+        { "text": "`Delete`", "match": "удаляет символ справа от курсора" },
+        { "text": "`Enter`", "match": "добавляет новую строку или делит строку на две" },
+        { "text": "`Ctrl+Z`", "match": "отменяет последнее случайное изменение текста" }
+      ]
+    },
+    {
+      "prompt": "Выберите все программы без ошибок, после выполнения которых черепашка переместится вперёд ровно на `120` шагов.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom turtle import *\nforward(120)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nforward(70)\nforward(50)\n```", "isCorrect": true },
+        { "text": "```python\nfrom turtle import *\nforward(70)\nforward(40)\n```", "isCorrect": false },
+        { "text": "```python\nfrom turtle import *\nFORWARD(120)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сравните две программы. Чем результат выполнения первой программы отличается от второй?\n\nПрограмма 1:\n```python\nfrom turtle import *\n  forward(80)\n```\n\nПрограмма 2:\n```python\nfrom turtle import *\nforward(80)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Первая программа не выполнится из-за лишнего отступа в начале строки, а вторая нарисует отрезок длиной `80`", "isCorrect": true },
+        { "text": "Обе программы нарисуют одинаковый отрезок длиной `80`, так как пробелы в начале строки не важны", "isCorrect": false },
+        { "text": "В первой программе отрезок начнётся на два шага правее, чем во второй", "isCorrect": false },
+        { "text": "Вторая программа не выполнится, потому что перед `forward(80)` нужен отступ", "isCorrect": false }
+      ]
+    }
+  ]
+}

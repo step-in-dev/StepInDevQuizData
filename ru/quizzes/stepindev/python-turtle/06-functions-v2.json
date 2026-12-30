@@ -1,0 +1,89 @@
+{
+  "id": "06-functions-v2",
+  "title": "6. Функции — вариант 2",
+  "source": "StepInDev: Введение в программирование на Python с черепашкой, урок 8",
+  "questions": [
+    {
+      "prompt": "На рисунке показана одна ступенька, которую рисует функция `step()`. На сколько всего шагов вперёд переместится черепашка после выполнения программы? В ответе запишите только число.\n\n```python\nfrom turtle import *\n\ndef step():\n    forward(35)\n    right(90)\n    forward(35)\n    left(90)\n\nstep()\nstep()\nstep()\n```",
+      "image": "images/06-one-stair-v2.png",
+      "type": "OpenText",
+      "acceptedAnswer": "210",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from turtle import *` уже записана. Расставьте строки программы в правильном порядке, чтобы описать функцию `blue_line`, рисующую синий отрезок длиной `60`, и вызвать её.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`def blue_line():`" },
+        { "text": "    `color('blue')`" },
+        { "text": "    `forward(60)`" },
+        { "text": "`blue_line()`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу с функцией `turn_go`, но Python сообщил об ошибке. В чём причина?\n\n```python\nfrom turtle import *\n\nturn_go()\n\ndef turn_go():\n    left(90)\n    forward(80)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Функция `turn_go()` вызвана в программе до своего описания", "isCorrect": true },
+        { "text": "В имени функции нельзя использовать символ подчёркивания `_`", "isCorrect": false },
+        { "text": "В теле функции нельзя размещать две команды подряд", "isCorrect": false },
+        { "text": "После скобок `()` в вызове `turn_go()` не хватает двоеточия `:`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Миша утверждает, что черепашка нарисует синий отрезок длиной `70`. Полина считает, что на экране ничего не появится. Кто прав?\n\n```python\nfrom turtle import *\n\ndef dash():\n    color('blue')\n    forward(70)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Права Полина: команды внутри `def` не выполняются, пока функцию не вызовут по имени", "isCorrect": true },
+        { "text": "Прав Миша: описание функции сразу запускает все команды из её тела", "isCorrect": false },
+        { "text": "Оба ошибаются: Python выдаст ошибку, если функция описана и ни разу не вызвана", "isCorrect": false },
+        { "text": "Оба правы: цвет переключится на синий, но `forward(70)` не выполнится", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте элементы программы с функцией `def paint():` с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`def`", "match": "открывает описание новой функции" },
+        { "text": "`paint`", "match": "придуманное программистом имя функции" },
+        { "text": "`paint()`", "match": "запускает команды из тела функции" },
+        { "text": "отступ", "match": "показывает, какие строки входят в тело функции" }
+      ]
+    },
+    {
+      "prompt": "Какие из этих имён можно использовать при создании новой функции в Python?",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`make_box`", "isCorrect": true },
+        { "text": "`line3`", "isCorrect": true },
+        { "text": "`3line`", "isCorrect": false },
+        { "text": "`def`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "При написании тела функции в редакторе нужно добавить отступ в начале строки. Какую клавишу удобно для этого нажать? В ответе запишите только название клавиши на английском.",
+      "type": "OpenText",
+      "acceptedAnswer": "Tab",
+      "points": 1
+    },
+    {
+      "prompt": "Сравните две программы. Чем общее пройденное расстояние в первой программе отличается от второй?\n\nПрограмма 1:\n```python\nfrom turtle import *\n\ndef jump():\n    forward(30)\nforward(30)\n\njump()\njump()\n```\n\nПрограмма 2:\n```python\nfrom turtle import *\n\ndef jump():\n    forward(30)\n    forward(30)\n\njump()\njump()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "В первой программе черепашка пройдёт `90` шагов вместо `120`, так как вторая команда `forward(30)` находится вне тела функции", "isCorrect": true },
+        { "text": "В обеих программах черепашка пройдёт по `120` шагов, потому что набор команд одинаковый", "isCorrect": false },
+        { "text": "В первой программе черепашка пройдёт `60` шагов вместо `120`, потому что строка без отступа пропускается", "isCorrect": false },
+        { "text": "Первая программа не запустится, так как в теле функции должно быть минимум две команды", "isCorrect": false }
+      ]
+    }
+  ]
+}

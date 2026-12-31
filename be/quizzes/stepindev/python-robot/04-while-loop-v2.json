@@ -31,10 +31,10 @@
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "Правяраецца ўмова `is_free_up()` замест `is_free_down()`, таму ля ніжняй мяжы цыкл не спыняецца", "isCorrect": true },
-        { "text": "Замест `while` трэба было выкарыстоўваць функцыю `def`", "isCorrect": false },
-        { "text": "Каманда `move_down()` унутры цыкла `while` павінна ісці без водступу", "isCorrect": false },
-        { "text": "Перад цыклам трэба было зрабіць адзін крок уверх камандай `move_up()`", "isCorrect": false }
+        { "text": "Правяраецца `is_free_up()` замест `is_free_down()`, таму ля ніжняй мяжы цыкл не спыняецца", "isCorrect": true },
+        { "text": "Для руху ўніз у вертыкальным калідоры замест цыкла `while` трэба выкарыстоўваць функцыю `def`", "isCorrect": false },
+        { "text": "Каманда `move_down()` унутры цыкла `while` павінна быць запісана на адным узроўні без водступу", "isCorrect": false },
+        { "text": "Перад пачаткам цыкла `while` трэба спачатку зрабіць адзін крок уверх камандай `move_up()`", "isCorrect": false }
       ]
     },
     {

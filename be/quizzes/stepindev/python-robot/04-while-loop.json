@@ -38,14 +38,14 @@
       ]
     },
     {
-      "prompt": "У гарызантальным калідоры невядомай даўжыні Робат стаіць ля левай сцяны, а домік знаходзіцца ў самай правай клетцы. Перад цыклам ужо запісана `from robot import *`. Які радок трэба запісаць загалоўкам цыкла, каб Робат ішоў управа да сцяны?\n\n```python\nfrom robot import *\n# загаловак цыкла\n    move_right()\n```",
+      "prompt": "Робат стаіць пад гарызантальнай сцяной невядомай даўжыні, за правым канцом якой зверху адкрываецца праход. Перад цыклам ужо запісана `from robot import *`. Які радок трэба запісаць загалоўкам цыкла, каб Робат ішоў управа, пакуль над ім ёсць сцяна?\n\n```python\nfrom robot import *\n# загаловак цыкла\n    move_right()\n```",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "`while is_free_right():`", "isCorrect": true },
-        { "text": "`while is_wall_right():`", "isCorrect": false },
-        { "text": "`while is_free_left():`", "isCorrect": false },
-        { "text": "`for i in range(is_free_right()):`", "isCorrect": false }
+        { "text": "`while is_wall_up():`", "isCorrect": true },
+        { "text": "`while is_free_up():`", "isCorrect": false },
+        { "text": "`while is_wall_down():`", "isCorrect": false },
+        { "text": "`for i in range(is_wall_up()):`", "isCorrect": false }
       ]
     },
     {
@@ -64,10 +64,10 @@
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "Рацыю мае Даша: умова цыкла `while` правяраецца перад кожным паўтарэннем, і пры адказе «Не» цела не выконваецца ніводнага разу", "isCorrect": true },
+        { "text": "Рацыю мае Даша: умова `while` правяраецца да паўтарэння, і пры адказе «Не» цела не запускаецца", "isCorrect": true },
         { "text": "Рацыю мае Ягор: любы цыкл `while` спачатку выконвае цела адзін раз, а потым правярае ўмову", "isCorrect": false },
-        { "text": "Абое памыляюцца: цыкл завісне і будзе правяраць сцяну бясконца", "isCorrect": false },
-        { "text": "Абое маюць рацыю: Робат ступіць уніз замест кроку ўверх", "isCorrect": false }
+        { "text": "Абое памыляюцца: цыкл завісне і будзе бясконца правяраць верхнюю сцяну на адным месцы", "isCorrect": false },
+        { "text": "Абое маюць рацыю: пры сцяне зверху цыкл аўтаматычна заменіць крок уверх на крок у адваротны бок", "isCorrect": false }
       ]
     },
     {

@@ -75,10 +75,10 @@
       "type": "Matching",
       "points": 1,
       "choices": [
-        { "text": "`is_wall_up() and is_wall_down()`", "match": "стены есть одновременно и сверху, и снизу" },
-        { "text": "`is_wall_up() or is_wall_down()`", "match": "стена есть хотя бы сверху или снизу" },
-        { "text": "`is_free_right() and is_cell_painted()`", "match": "справа открыт проход и текущая клетка закрашена" },
-        { "text": "`is_free_left() or is_free_right()`", "match": "можно шагнуть хотя бы влево или вправо" }
+        { "text": "`is_wall_up() and is_wall_down()`", "match": "преграды есть одновременно сверху и снизу" },
+        { "text": "`is_wall_up() or is_wall_down()`", "match": "преграда есть хотя бы сверху или снизу" },
+        { "text": "`is_free_right() and is_cell_painted()`", "match": "открыт путь направо, причём текущая клетка уже закрашена" },
+        { "text": "`is_free_right() or is_cell_painted()`", "match": "либо открыт путь направо, либо текущая клетка уже закрашена" }
       ]
     },
     {

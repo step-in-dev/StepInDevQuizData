@@ -38,14 +38,14 @@
       ]
     },
     {
-      "prompt": "В горизонтальном коридоре неизвестной длины Робот стоит у левой стены, а домик находится в самой правой клетке. Перед циклом уже записано `from robot import *`. Какую строку нужно записать заголовком цикла, чтобы Робот шёл вправо до стены?\n\n```python\nfrom robot import *\n# заголовок цикла\n    move_right()\n```",
+      "prompt": "Робот стоит под горизонтальной стеной неизвестной длины, за правым концом которой сверху открывается проход. Перед циклом уже записано `from robot import *`. Какую строку нужно записать заголовком цикла, чтобы Робот шёл вправо, пока над ним есть стена?\n\n```python\nfrom robot import *\n# заголовок цикла\n    move_right()\n```",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "`while is_free_right():`", "isCorrect": true },
-        { "text": "`while is_wall_right():`", "isCorrect": false },
-        { "text": "`while is_free_left():`", "isCorrect": false },
-        { "text": "`for i in range(is_free_right()):`", "isCorrect": false }
+        { "text": "`while is_wall_up():`", "isCorrect": true },
+        { "text": "`while is_free_up():`", "isCorrect": false },
+        { "text": "`while is_wall_down():`", "isCorrect": false },
+        { "text": "`for i in range(is_wall_up()):`", "isCorrect": false }
       ]
     },
     {
@@ -64,10 +64,10 @@
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "Права Даша: условие цикла `while` проверяется перед каждым повторением, и при ответе «Нет» тело не выполняется ни разу", "isCorrect": true },
+        { "text": "Права Даша: условие `while` проверяется до повторения, и при ответе «Нет» тело не запускается", "isCorrect": true },
         { "text": "Прав Егор: любой цикл `while` сначала выполняет тело один раз, а потом проверяет условие", "isCorrect": false },
-        { "text": "Оба ошибаются: цикл зависнет и будет проверять стену бесконечно", "isCorrect": false },
-        { "text": "Оба правы: Робот шагнёт вниз вместо шага вверх", "isCorrect": false }
+        { "text": "Оба ошибаются: цикл зависнет и будет бесконечно проверять верхнюю стену на одном месте", "isCorrect": false },
+        { "text": "Оба правы: при стене сверху цикл автоматически заменит шаг вверх на шаг в противоположную сторону", "isCorrect": false }
       ]
     },
     {

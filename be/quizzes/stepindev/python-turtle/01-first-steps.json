@@ -51,9 +51,9 @@
       "points": 1,
       "choices": [
         { "text": "Націснуць спалучэнне клавіш `Ctrl+Z`", "isCorrect": true },
-        { "text": "Націснуць клавішу `Backspace`", "isCorrect": false },
-        { "text": "Націснуць клавішу `Delete`", "isCorrect": false },
-        { "text": "Націснуць клавішу `Enter`", "isCorrect": false }
+        { "text": "Націснуць спалучэнне клавіш `Ctrl+C`", "isCorrect": false },
+        { "text": "Націснуць спалучэнне клавіш `Ctrl+X`", "isCorrect": false },
+        { "text": "Націснуць спалучэнне клавіш `Ctrl+S`", "isCorrect": false }
       ]
     },
     {

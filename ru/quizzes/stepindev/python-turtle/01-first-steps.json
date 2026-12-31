@@ -51,9 +51,9 @@
       "points": 1,
       "choices": [
         { "text": "Нажать сочетание клавиш `Ctrl+Z`", "isCorrect": true },
-        { "text": "Нажать клавишу `Backspace`", "isCorrect": false },
-        { "text": "Нажать клавишу `Delete`", "isCorrect": false },
-        { "text": "Нажать клавишу `Enter`", "isCorrect": false }
+        { "text": "Нажать сочетание клавиш `Ctrl+C`", "isCorrect": false },
+        { "text": "Нажать сочетание клавиш `Ctrl+X`", "isCorrect": false },
+        { "text": "Нажать сочетание клавиш `Ctrl+S`", "isCorrect": false }
       ]
     },
     {

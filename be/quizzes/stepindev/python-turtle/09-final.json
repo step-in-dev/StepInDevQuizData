@@ -30,7 +30,7 @@
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "Перад `goto(0, 100)` не выклікана каманда `penup()`, а пасля `goto(0, 100)` — `pendown()`", "isCorrect": true },
+        { "text": "Перад `goto(0, 100)` не выклікана каманда `penup()`, а пасля — `pendown()`", "isCorrect": true },
         { "text": "Каманда `goto` працуе толькі пасля папярэдняга выкліку `forward(100)`", "isCorrect": false },
         { "text": "Замест `color('red')` трэба было напісаць `fillcolor('red')` перад `goto`", "isCorrect": false },
         { "text": "Перад `goto(100, 100)` трэба было павярнуць чарапашку камандай `right(90)`", "isCorrect": false }

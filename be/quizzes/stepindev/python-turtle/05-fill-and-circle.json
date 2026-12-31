@@ -31,7 +31,7 @@
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "Каманда `color('blue')` задае і колер лініі, і колер заліўкі, таму яна замяніла жоўтую заліўку на сінюю", "isCorrect": true },
+        { "text": "Каманда `color('blue')` задае і колер лініі, і колер заліўкі, замяніўшы жоўтую заліўку", "isCorrect": true },
         { "text": "Каманды `fillcolor` і `color` нельга выкарыстоўваць у адной праграме разам з `circle(50)`", "isCorrect": false },
         { "text": "Перад `circle(50)` трэба выклікаць `end_fill()`, а пасля `circle(50)` — каманду `begin_fill()`", "isCorrect": false },
         { "text": "Колер `yellow` не падтрымліваецца для заліўкі акружнасцей і аўтаматычна мяняецца на сіні", "isCorrect": false }

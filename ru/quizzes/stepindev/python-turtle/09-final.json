@@ -30,7 +30,7 @@
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "Перед `goto(0, 100)` не вызвана команда `penup()`, а после `goto(0, 100)` — `pendown()`", "isCorrect": true },
+        { "text": "Перед `goto(0, 100)` не вызвана команда `penup()`, а после — `pendown()`", "isCorrect": true },
         { "text": "Команда `goto` работает только после предварительного вызова `forward(100)`", "isCorrect": false },
         { "text": "Вместо `color('red')` нужно было написать `fillcolor('red')` перед `goto`", "isCorrect": false },
         { "text": "Перед `goto(100, 100)` нужно было повернуть черепашку командой `right(90)`", "isCorrect": false }

@@ -31,7 +31,7 @@
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "Команда `color('blue')` задаёт и цвет линии, и цвет заливки, поэтому она заменила жёлтую заливку на синюю", "isCorrect": true },
+        { "text": "Команда `color('blue')` задаёт и цвет линии, и цвет заливки, заменив жёлтую заливку", "isCorrect": true },
         { "text": "Команды `fillcolor` и `color` нельзя использовать в одной программе вместе с `circle(50)`", "isCorrect": false },
         { "text": "Перед `circle(50)` нужно вызвать `end_fill()`, а после `circle(50)` — команду `begin_fill()`", "isCorrect": false },
         { "text": "Цвет `yellow` не поддерживается для заливки окружностей и автоматически меняется на синий", "isCorrect": false }

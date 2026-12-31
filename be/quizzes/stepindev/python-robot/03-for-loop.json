@@ -29,7 +29,7 @@
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "Мала паўтарэнняў: для пяці адзначаных клетак патрэбна `range(5)`", "isCorrect": true },
+        { "text": "Не хапае паўтарэнняў: для пяці адзначаных клетак патрэбна `range(5)`", "isCorrect": true },
         { "text": "Каманды `move_right()` і `paint()` трэба памяняць месцамі ўнутры цыкла", "isCorrect": false },
         { "text": "У загалоўку цыкла замест зменнай `i` трэба было запісаць лік `5`", "isCorrect": false },
         { "text": "Каманду `paint()` трэба запісаць без водступу пасля цыкла `for`", "isCorrect": false }

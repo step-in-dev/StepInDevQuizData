@@ -30,7 +30,7 @@
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "Вместо `or` нужно `and`, чтобы цикл остановился без правой стены", "isCorrect": true },
+        { "text": "Вместо `or` нужно `and`, чтобы остановиться, когда справа нет стены", "isCorrect": true },
         { "text": "Нужно заменить `move_down()` на `move_right()` внутри цикла", "isCorrect": false },
         { "text": "Вместо `while` нужно использовать `for i in range(5):`", "isCorrect": false },
         { "text": "Нужно поменять местами `is_wall_left()` и `is_wall_right()` вокруг `or`", "isCorrect": false }

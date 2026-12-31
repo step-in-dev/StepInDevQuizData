@@ -31,7 +31,7 @@
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "Вместо `if` использован цикл `while`, и шаг выполнился дважды", "isCorrect": true },
+        { "text": "Вместо `if` использован цикл `while`, и шаг повторился дважды", "isCorrect": true },
         { "text": "Нужно было проверять `is_free_down()` вместо `is_cell_painted()`", "isCorrect": false },
         { "text": "В конце программы не хватает команды `move_up()` внутри цикла", "isCorrect": false },
         { "text": "После двоеточия нужно было убрать отступ перед `move_down()`", "isCorrect": false }

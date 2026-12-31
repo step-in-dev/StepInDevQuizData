@@ -31,7 +31,7 @@
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "Замест `if` выкарыстаны цыкл `while`, і крок выканаўся двойчы", "isCorrect": true },
+        { "text": "Замест `if` выкарыстаны цыкл `while`, і крок паўтарыўся двойчы", "isCorrect": true },
         { "text": "Трэба было правяраць `is_free_down()` замест `is_cell_painted()`", "isCorrect": false },
         { "text": "У канцы праграмы не хапае каманды `move_up()` унутры цыкла", "isCorrect": false },
         { "text": "Пасля двукроп’я трэба было прыбраць водступ перад `move_down()`", "isCorrect": false }

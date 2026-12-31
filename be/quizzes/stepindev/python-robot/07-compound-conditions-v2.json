@@ -30,7 +30,7 @@
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "Замест `or` патрэбна `and`, каб цыкл спыніўся без правай сцяны", "isCorrect": true },
+        { "text": "Замест `or` патрэбна `and`, каб спыніцца, калі справа няма сцяны", "isCorrect": true },
         { "text": "Трэба замяніць `move_down()` на `move_right()` унутры цыкла", "isCorrect": false },
         { "text": "Замест `while` трэба выкарыстоўваць `for i in range(5):`", "isCorrect": false },
         { "text": "Трэба памяняць месцамі `is_wall_left()` і `is_wall_right()` вакол `or`", "isCorrect": false }

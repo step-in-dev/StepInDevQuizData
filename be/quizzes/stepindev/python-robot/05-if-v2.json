@@ -26,7 +26,7 @@
       ]
     },
     {
-      "prompt": "Вучань напісаў праграму для дзвюх абстановак на малюнку, каб ссоўваць Робата ўніз на адну клетку, калі стартавая клетка зафарбавана. Аднак у абстаноўцы `1` Робат прайшоў міма доміка і спыніўся ў самай ніжняй клетцы. У чым памылка?\n\n```python\nfrom robot import *\nwhile is_cell_painted():\n    move_down()\n```",
+      "prompt": "Вучань напісаў праграму для дзвюх абстановак на малюнку, каб ссоўваць Робата ўніз на адну клетку, калі стартавая клетка зафарбавана. Аднак у абстаноўцы 1 Робат прайшоў міма доміка і спыніўся ў самай ніжняй клетцы. У чым памылка?\n\n```python\nfrom robot import *\nwhile is_cell_painted():\n    move_down()\n```",
       "image": "images/05-diagnose-if-v2.png",
       "type": "SingleChoice",
       "points": 1,
@@ -38,14 +38,14 @@
       ]
     },
     {
-      "prompt": "Трэба праверыць, ці свабодна злева ад Робата, і толькі ў гэтым выпадку ступіць на адну клетку ўлева. Пачатак праграмы ўжо напісаны:\n\n```python\nfrom robot import *\nif is_free_left():\n```\n\nЯкі радок трэба дапісаць наступным?",
+      "prompt": "Трэба праверыць, ці свабодна злева ад Робата, і толькі ў гэтым выпадку ступіць на адну клетку ўлева і зафарбаваць новую клетку. Пачатак праграмы ўжо напісаны:\n\n```python\nfrom robot import *\nif is_free_left():\n```\n\nЯкія радкі трэба дапісаць наступнымі?",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "    `move_left()`", "isCorrect": true },
-        { "text": "`move_left()`", "isCorrect": false },
-        { "text": "    `is_wall_left()`", "isCorrect": false },
-        { "text": "    `move_right()`", "isCorrect": false }
+        { "text": "```python\n    move_left()\n    paint()\n```", "isCorrect": true },
+        { "text": "```python\nmove_left()\npaint()\n```", "isCorrect": false },
+        { "text": "```python\n    move_left()\npaint()\n```", "isCorrect": false },
+        { "text": "```python\n    paint()\n    move_left()\n```", "isCorrect": false }
       ]
     },
     {
@@ -94,13 +94,13 @@
       ]
     },
     {
-      "prompt": "Якую каманду-ўмову трэба запісаць на месцы пропуску, каб Робат ступіў улева, толькі калі яго бягучая клетка зафарбавана? У адказе запішыце толькі назву каманды з дужкамі.\n\n```python\nfrom robot import *\nif _____:\n    move_left()\n```",
+      "prompt": "Калі знізу ад Робата ёсць сцяна, трэба адзін раз зафарбаваць бягучую клетку; калі сцяны знізу няма — нічога не рабіць. Якую каманду-ўмову трэба запісаць на месцы пропуску? У адказе запішыце толькі назву каманды з дужкамі.\n\n```python\nfrom robot import *\nif _____:\n    paint()\n```",
       "type": "OpenText",
-      "acceptedAnswer": "is_cell_painted()",
+      "acceptedAnswer": "is_wall_down()",
       "points": 1,
       "openTextRule": {
         "mode": "Text",
-        "additionalAcceptedAnswers": ["is_cell_painted"]
+        "additionalAcceptedAnswers": ["is_wall_down"]
       }
     },
     {

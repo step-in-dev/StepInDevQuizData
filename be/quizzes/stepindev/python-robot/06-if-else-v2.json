@@ -94,10 +94,14 @@
       ]
     },
     {
-      "prompt": "Якога сімвала не хапае ў канцы трэцяга радка праграмы? У адказе запішыце толькі гэты сімвал.\n\n```python\nfrom robot import *\nif is_free_left():\n    move_left()\nelse_____\n    move_right()\n```",
+      "prompt": "Трэба зафарбаваць бягучую клетку, калі справа ёсць сцяна, а інакш — ступіць управа. Якую каманду-ўмову трэба запісаць на месцы пропуску? У адказе запішыце толькі назву каманды з дужкамі.\n\n```python\nfrom robot import *\nif _____:\n    paint()\nelse:\n    move_right()\n```",
       "type": "OpenText",
-      "acceptedAnswer": ":",
-      "points": 1
+      "acceptedAnswer": "is_wall_right()",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Text",
+        "additionalAcceptedAnswers": ["is_wall_right"]
+      }
     },
     {
       "prompt": "Робат стаіць на незафарбаванай клетцы, а зверху ад яго свабодная клетка. Параўнайце дзве праграмы. Чым вынік другой праграмы адрозніваецца ад першай?\n\nПраграма 1:\n```python\nfrom robot import *\nif is_free_up():\n    move_up()\nelse:\n    paint()\n```\n\nПраграма 2:\n```python\nfrom robot import *\nif is_wall_up():\n    move_up()\nelse:\n    paint()\n```",

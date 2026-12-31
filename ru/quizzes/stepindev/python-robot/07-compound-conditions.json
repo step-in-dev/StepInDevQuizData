@@ -94,10 +94,13 @@
       ]
     },
     {
-      "prompt": "Какое слово нужно записать на месте пропуска, чтобы клетка закрашивалась, когда стена есть хотя бы с одной стороны — слева или справа? В ответе запишите только это слово.\n\n```python\nfrom robot import *\nif is_wall_left() _____ is_wall_right():\n    paint()\n```",
+      "prompt": "Вдоль верхнего края свободного поля идёт горизонтальная дорожка: стартовая клетка уже закрашена, а все клетки правее неё не закрашены (сверху везде граница поля). Какое число нужно записать на месте пропуска, чтобы добавилось ровно 5 новых закрашенных клеток? В ответе запишите только число.\n\n```python\nfrom robot import *\nfor i in range(_____):\n    if is_wall_up() and is_cell_not_painted():\n        paint()\n    move_right()\n```",
       "type": "OpenText",
-      "acceptedAnswer": "or",
-      "points": 1
+      "acceptedAnswer": "6",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
     },
     {
       "prompt": "Робот стоит на незакрашенной клетке, а сверху от него есть стена. Сравните две программы. Чем результат второй программы отличается от первой?\n\nПрограмма 1:\n```python\nfrom robot import *\nif is_cell_painted() and is_wall_up():\n    move_right()\n```\n\nПрограмма 2:\n```python\nfrom robot import *\nif is_cell_painted() or is_wall_up():\n    move_right()\n```",

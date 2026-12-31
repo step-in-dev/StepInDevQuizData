@@ -94,10 +94,13 @@
       ]
     },
     {
-      "prompt": "Якое слова трэба запісаць на месцы пропуску, каб клетка зафарбоўвалася, калі сцяна ёсць хаця б з аднаго боку — злева або справа? У адказе запішыце толькі гэтае слова.\n\n```python\nfrom robot import *\nif is_wall_left() _____ is_wall_right():\n    paint()\n```",
+      "prompt": "Уздоўж верхняга краю свабоднага поля ідзе гарызантальная дарожка: стартавая клетка ўжо зафарбавана, а ўсе клеткі правей за яе не зафарбаваныя (зверху ўсюды мяжа поля). Які лік трэба запісаць на месцы пропуску, каб дадалося роўна 5 новых зафарбаваных клетак? У адказе запішыце толькі лік.\n\n```python\nfrom robot import *\nfor i in range(_____):\n    if is_wall_up() and is_cell_not_painted():\n        paint()\n    move_right()\n```",
       "type": "OpenText",
-      "acceptedAnswer": "or",
-      "points": 1
+      "acceptedAnswer": "6",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
     },
     {
       "prompt": "Робат стаіць на незафарбаванай клетцы, а зверху ад яго ёсць сцяна. Параўнайце дзве праграмы. Чым вынік другой праграмы адрозніваецца ад першай?\n\nПраграма 1:\n```python\nfrom robot import *\nif is_cell_painted() and is_wall_up():\n    move_right()\n```\n\nПраграма 2:\n```python\nfrom robot import *\nif is_cell_painted() or is_wall_up():\n    move_right()\n```",

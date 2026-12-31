@@ -48,14 +48,14 @@
       ]
     },
     {
-      "prompt": "Нужно написать минимальную программу, которая сдвинет Робота ровно на одну клетку влево. Какая запись верна?",
+      "prompt": "На свободном поле без стен выполнились две команды: сначала `move_right()`, а затем `move_down()`. Какие две команды вернут Робота обратно в начальную клетку?",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "```python\nfrom robot import *\nmove_left()\n```", "isCorrect": true },
-        { "text": "```python\nmove_left()\n```", "isCorrect": false },
-        { "text": "```python\nfrom robot import *\nmove_left\n```", "isCorrect": false },
-        { "text": "```python\nfrom robot import *\nleft()\n```", "isCorrect": false }
+        { "text": "`move_left()` и `move_up()`", "isCorrect": true },
+        { "text": "`move_right()` и `move_up()`", "isCorrect": false },
+        { "text": "`move_left()` и `move_down()`", "isCorrect": false },
+        { "text": "`move_right()` и `move_down()`", "isCorrect": false }
       ]
     },
     {
@@ -70,14 +70,14 @@
       ]
     },
     {
-      "prompt": "Сопоставьте команды и элементы программы с их назначением.",
+      "prompt": "Сопоставьте команды и понятия с их назначением.",
       "type": "Matching",
       "points": 1,
       "choices": [
         { "text": "`move_left()`", "match": "сдвигает исполнителя на одну соседнюю клетку налево" },
-        { "text": "`move_up()`", "match": "сдвигает исполнителя на одну соседнюю клетку вверх" },
-        { "text": "`*`", "match": "обозначает подключение всех команд исполнителя сразу" },
-        { "text": "`#`", "match": "начинает пояснение в коде, которое Python пропускает" }
+        { "text": "`move_down()`", "match": "сдвигает исполнителя на одну соседнюю клетку вниз" },
+        { "text": "синий квадрат", "match": "обозначение самого исполнителя на клеточном поле" },
+        { "text": "минимальная программа", "match": "две строки: подключение команд и одно перемещение" }
       ]
     },
     {
@@ -93,13 +93,13 @@
       ]
     },
     {
-      "prompt": "Какая команда перемещает Робота на одну клетку вверх? В ответе запишите только название команды со скобками.",
+      "prompt": "На свободном поле без стен Робот должен вернуться точно в начальную клетку. Какую одну команду нужно записать на месте пропуска? В ответе запишите только название команды со скобками.\n\n```python\nfrom robot import *\nmove_down()\nmove_left()\nmove_up()\n_____\n```",
       "type": "OpenText",
-      "acceptedAnswer": "move_up()",
+      "acceptedAnswer": "move_right()",
       "points": 1,
       "openTextRule": {
         "mode": "Text",
-        "additionalAcceptedAnswers": ["move_up"]
+        "additionalAcceptedAnswers": ["move_right"]
       }
     },
     {

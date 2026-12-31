@@ -48,14 +48,14 @@
       ]
     },
     {
-      "prompt": "Трэба напісаць мінімальную праграму, якая ссуне Робата роўна на адну клетку ўлева. Які запіс правільны?",
+      "prompt": "На свабодным полі без сцен выканаліся дзве каманды: спачатку `move_right()`, а потым `move_down()`. Якія дзве каманды вернуць Робата назад у пачатковую клетку?",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "```python\nfrom robot import *\nmove_left()\n```", "isCorrect": true },
-        { "text": "```python\nmove_left()\n```", "isCorrect": false },
-        { "text": "```python\nfrom robot import *\nmove_left\n```", "isCorrect": false },
-        { "text": "```python\nfrom robot import *\nleft()\n```", "isCorrect": false }
+        { "text": "`move_left()` і `move_up()`", "isCorrect": true },
+        { "text": "`move_right()` і `move_up()`", "isCorrect": false },
+        { "text": "`move_left()` і `move_down()`", "isCorrect": false },
+        { "text": "`move_right()` і `move_down()`", "isCorrect": false }
       ]
     },
     {
@@ -70,14 +70,14 @@
       ]
     },
     {
-      "prompt": "Супастаўце каманды і элементы праграмы з іх прызначэннем.",
+      "prompt": "Супастаўце каманды і паняцці з іх прызначэннем.",
       "type": "Matching",
       "points": 1,
       "choices": [
         { "text": "`move_left()`", "match": "перасоўвае выканаўцу на адну суседнюю клетку налева" },
-        { "text": "`move_up()`", "match": "перасоўвае выканаўцу на адну суседнюю клетку ўверх" },
-        { "text": "`*`", "match": "абазначае падключэнне ўсіх каманд выканаўцы адразу" },
-        { "text": "`#`", "match": "пачынае тлумачэнне ў кодзе, якое Python прапускае" }
+        { "text": "`move_down()`", "match": "перасоўвае выканаўцу на адну суседнюю клетку ўніз" },
+        { "text": "сіні квадрат", "match": "абазначэнне самога выканаўцы на клетачным полі" },
+        { "text": "мінімальная праграма", "match": "два радкі: падключэнне каманд і адно перамяшчэнне" }
       ]
     },
     {
@@ -93,13 +93,13 @@
       ]
     },
     {
-      "prompt": "Якая каманда перамяшчае Робата на адну клетку ўверх? У адказе запішыце толькі назву каманды з дужкамі.",
+      "prompt": "На свабодным полі без сцен Робат павінен вярнуцца дакладна ў пачатковую клетку. Якую адну каманду трэба запісаць на месцы пропуску? У адказе запішыце толькі назву каманды з дужкамі.\n\n```python\nfrom robot import *\nmove_down()\nmove_left()\nmove_up()\n_____\n```",
       "type": "OpenText",
-      "acceptedAnswer": "move_up()",
+      "acceptedAnswer": "move_right()",
       "points": 1,
       "openTextRule": {
         "mode": "Text",
-        "additionalAcceptedAnswers": ["move_up"]
+        "additionalAcceptedAnswers": ["move_right"]
       }
     },
     {

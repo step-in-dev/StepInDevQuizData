@@ -26,7 +26,7 @@
       ]
     },
     {
-      "prompt": "Вучань напісаў праграму для дзвюх абстановак на малюнку, каб ссоўваць Робата ўправа на адну клетку, калі стартавая клетка зафарбавана. Аднак у абстаноўцы `1` Робат праскочыў міма доміка і апынуўся ў самай правай клетцы. У чым памылка?\n\n```python\nfrom robot import *\nwhile is_cell_painted():\n    move_right()\n```",
+      "prompt": "Вучань напісаў праграму для дзвюх абстановак на малюнку, каб ссоўваць Робата ўправа на адну клетку, калі стартавая клетка зафарбавана. Аднак у абстаноўцы 1 Робат праскочыў міма доміка і апынуўся ў самай правай клетцы. У чым памылка?\n\n```python\nfrom robot import *\nwhile is_cell_painted():\n    move_right()\n```",
       "image": "images/05-diagnose-if.png",
       "type": "SingleChoice",
       "points": 1,
@@ -38,14 +38,14 @@
       ]
     },
     {
-      "prompt": "Трэба праверыць, ці ёсць сцяна зверху ад Робата, і толькі ў гэтым выпадку адзін раз зафарбаваць бягучую клетку. Пачатак праграмы ўжо напісаны:\n\n```python\nfrom robot import *\nif is_wall_up():\n```\n\nЯкі радок трэба дапісаць наступным?",
+      "prompt": "Трэба праверыць, ці ёсць сцяна зверху ад Робата, і толькі ў гэтым выпадку адзін раз зафарбаваць бягучую клетку і ступіць управа. Пачатак праграмы ўжо напісаны:\n\n```python\nfrom robot import *\nif is_wall_up():\n```\n\nЯкія радкі трэба дапісаць наступнымі?",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "    `paint()`", "isCorrect": true },
-        { "text": "`paint()`", "isCorrect": false },
-        { "text": "    `is_cell_painted()`", "isCorrect": false },
-        { "text": "    `move_up()`", "isCorrect": false }
+        { "text": "```python\n    paint()\n    move_right()\n```", "isCorrect": true },
+        { "text": "```python\npaint()\nmove_right()\n```", "isCorrect": false },
+        { "text": "```python\n    paint()\nmove_right()\n```", "isCorrect": false },
+        { "text": "```python\n    move_right()\n    paint()\n```", "isCorrect": false }
       ]
     },
     {
@@ -94,10 +94,14 @@
       ]
     },
     {
-      "prompt": "Якое ключавое слова трэба запісаць на месцы пропуску, каб пры свабодным шляху ўверх Робат зрабіў роўна адзін крок уверх? У адказе запішыце толькі гэтае слова.\n\n```python\nfrom robot import *\n_____ is_free_up():\n    move_up()\n```",
+      "prompt": "Робат павінен зрабіць роўна адзін крок уверх, толькі калі зверху няма сцяны. Якую каманду-ўмову трэба запісаць на месцы пропуску? У адказе запішыце толькі назву каманды з дужкамі.\n\n```python\nfrom robot import *\nif _____:\n    move_up()\n```",
       "type": "OpenText",
-      "acceptedAnswer": "if",
-      "points": 1
+      "acceptedAnswer": "is_free_up()",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Text",
+        "additionalAcceptedAnswers": ["is_free_up"]
+      }
     },
     {
       "prompt": "Робат стаіць на незафарбаванай клетцы, а справа ад яго — тры свабодныя клеткі да сцяны. Параўнайце дзве праграмы. Чым выніковае становішча Робата ў другой праграме адрозніваецца ад першай?\n\nПраграма 1:\n```python\nfrom robot import *\nif is_free_right():\n    move_right()\n```\n\nПраграма 2:\n```python\nfrom robot import *\nwhile is_free_right():\n    move_right()\n```",

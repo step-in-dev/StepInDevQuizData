@@ -48,14 +48,14 @@
       ]
     },
     {
-      "prompt": "Вучань стварыў новы файл праграмы для кіравання Робатам, але забыўся падключыць каманды выканаўцы. Які радок павінен стаяць у пачатку праграмы?",
+      "prompt": "На свабодным полі без сцен выканаліся дзве каманды: спачатку `move_down()`, а потым `move_left()`. Якія дзве каманды вернуць Робата назад у пачатковую клетку?",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "`from robot import *`", "isCorrect": true },
-        { "text": "`move_right(robot)`", "isCorrect": false },
-        { "text": "`import move_right *`", "isCorrect": false },
-        { "text": "`from python import robot`", "isCorrect": false }
+        { "text": "`move_up()` і `move_right()`", "isCorrect": true },
+        { "text": "`move_down()` і `move_right()`", "isCorrect": false },
+        { "text": "`move_up()` і `move_left()`", "isCorrect": false },
+        { "text": "`move_down()` і `move_left()`", "isCorrect": false }
       ]
     },
     {
@@ -75,7 +75,7 @@
       "points": 1,
       "choices": [
         { "text": "`move_right()`", "match": "перасоўвае выканаўцу на адну суседнюю клетку направа" },
-        { "text": "`move_down()`", "match": "перасоўвае выканаўцу на адну суседнюю клетку ўніз" },
+        { "text": "`move_left()`", "match": "перасоўвае выканаўцу на адну суседнюю клетку налева" },
         { "text": "абстаноўка", "match": "поле з клетак разам з выканаўцам, які на ім знаходзіцца" },
         { "text": "домік", "match": "мэтавая клетка, у якую трэба прывесці сіні квадрат" }
       ]
@@ -93,10 +93,14 @@
       ]
     },
     {
-      "prompt": "Запоўніце пропуск у мінімальнай праграме, каб падключыць усе каманды для Робата. У адказе запішыце толькі прапушчанае слова.\n\n```python\nfrom _____ import *\nmove_right()\n```",
+      "prompt": "На свабодным полі без сцен Робат павінен вярнуцца дакладна ў пачатковую клетку. Якую адну каманду трэба запісаць на месцы пропуску? У адказе запішыце толькі назву каманды з дужкамі.\n\n```python\nfrom robot import *\nmove_right()\nmove_up()\nmove_left()\n_____\n```",
       "type": "OpenText",
-      "acceptedAnswer": "robot",
-      "points": 1
+      "acceptedAnswer": "move_down()",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Text",
+        "additionalAcceptedAnswers": ["move_down"]
+      }
     },
     {
       "prompt": "Параўнайце дзве праграмы на свабодным полі без сцен. Чым выніковае становішча Робата пасля другой праграмы адрозніваецца ад першай?\n\nПраграма 1:\n```python\nfrom robot import *\nmove_right()\nmove_right()\nmove_up()\n```\n\nПраграма 2:\n```python\nfrom robot import *\nmove_right()\nmove_right()\nmove_down()\n```",

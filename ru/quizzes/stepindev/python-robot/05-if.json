@@ -26,7 +26,7 @@
       ]
     },
     {
-      "prompt": "Ученик написал программу для двух обстановок на рисунке, чтобы сдвигать Робота вправо на одну клетку, если стартовая клетка закрашена. Однако в обстановке `1` Робот проскочил мимо домика и оказался в самой правой клетке. В чём ошибка?\n\n```python\nfrom robot import *\nwhile is_cell_painted():\n    move_right()\n```",
+      "prompt": "Ученик написал программу для двух обстановок на рисунке, чтобы сдвигать Робота вправо на одну клетку, если стартовая клетка закрашена. Однако в обстановке 1 Робот проскочил мимо домика и оказался в самой правой клетке. В чём ошибка?\n\n```python\nfrom robot import *\nwhile is_cell_painted():\n    move_right()\n```",
       "image": "images/05-diagnose-if.png",
       "type": "SingleChoice",
       "points": 1,
@@ -38,14 +38,14 @@
       ]
     },
     {
-      "prompt": "Нужно проверить, есть ли стена сверху от Робота, и только в этом случае один раз закрасить текущую клетку. Начало программы уже написано:\n\n```python\nfrom robot import *\nif is_wall_up():\n```\n\nКакую строку нужно дописать следующей?",
+      "prompt": "Нужно проверить, есть ли стена сверху от Робота, и только в этом случае один раз закрасить текущую клетку и шагнуть вправо. Начало программы уже написано:\n\n```python\nfrom robot import *\nif is_wall_up():\n```\n\nКакие строки нужно дописать следующими?",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "    `paint()`", "isCorrect": true },
-        { "text": "`paint()`", "isCorrect": false },
-        { "text": "    `is_cell_painted()`", "isCorrect": false },
-        { "text": "    `move_up()`", "isCorrect": false }
+        { "text": "```python\n    paint()\n    move_right()\n```", "isCorrect": true },
+        { "text": "```python\npaint()\nmove_right()\n```", "isCorrect": false },
+        { "text": "```python\n    paint()\nmove_right()\n```", "isCorrect": false },
+        { "text": "```python\n    move_right()\n    paint()\n```", "isCorrect": false }
       ]
     },
     {
@@ -94,10 +94,14 @@
       ]
     },
     {
-      "prompt": "Какое ключевое слово нужно записать на месте пропуска, чтобы при свободном пути вверх Робот сделал ровно один шаг вверх? В ответе запишите только это слово.\n\n```python\nfrom robot import *\n_____ is_free_up():\n    move_up()\n```",
+      "prompt": "Робот должен сделать ровно один шаг вверх, только если сверху нет стены. Какую команду-условие нужно записать на месте пропуска? В ответе запишите только название команды со скобками.\n\n```python\nfrom robot import *\nif _____:\n    move_up()\n```",
       "type": "OpenText",
-      "acceptedAnswer": "if",
-      "points": 1
+      "acceptedAnswer": "is_free_up()",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Text",
+        "additionalAcceptedAnswers": ["is_free_up"]
+      }
     },
     {
       "prompt": "Робот стоит на незакрашенной клетке, а справа от него — три свободные клетки до стены. Сравните две программы. Чем итоговое положение Робота во второй программе отличается от первой?\n\nПрограмма 1:\n```python\nfrom robot import *\nif is_free_right():\n    move_right()\n```\n\nПрограмма 2:\n```python\nfrom robot import *\nwhile is_free_right():\n    move_right()\n```",

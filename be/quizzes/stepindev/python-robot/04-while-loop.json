@@ -94,10 +94,14 @@
       ]
     },
     {
-      "prompt": "Якое слова трэба запісаць на месцы пропуску, каб Робат ішоў улева да найбліжэйшай сцяны? У адказе запішыце толькі гэтае ключавое слова.\n\n```python\nfrom robot import *\n_____ is_free_left():\n    move_left()\n```",
+      "prompt": "Робат стаіць у верхняй клетцы вертыкальнага калідора невядомай даўжыні, а домік знаходзіцца ў самай ніжняй клетцы. Якую каманду-ўмову трэба запісаць на месцы пропуску, каб Робат дайшоў да доміка і не ўрэзаўся ў сцяну? У адказе запішыце толькі назву каманды з дужкамі.\n\n```python\nfrom robot import *\nwhile _____:\n    move_down()\n```",
       "type": "OpenText",
-      "acceptedAnswer": "while",
-      "points": 1
+      "acceptedAnswer": "is_free_down()",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Text",
+        "additionalAcceptedAnswers": ["is_free_down"]
+      }
     },
     {
       "prompt": "Робат стаіць на незафарбаванай клетцы ў пачатку доўгага калідора, дзе ўсе клеткі да канца не зафарбаваныя. Параўнайце дзве праграмы. Чым паводзіны другой праграмы адрозніваюцца ад першай?\n\nПраграма 1:\n```python\nfrom robot import *\nwhile is_free_right():\n    move_right()\n```\n\nПраграма 2:\n```python\nfrom robot import *\nwhile is_cell_not_painted():\n    move_right()\n```",

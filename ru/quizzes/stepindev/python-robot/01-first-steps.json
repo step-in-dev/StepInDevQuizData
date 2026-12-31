@@ -48,14 +48,14 @@
       ]
     },
     {
-      "prompt": "Ученик создал новый файл программы для управления Роботом, но забыл подключить команды исполнителя. Какая строка должна стоять в начале программы?",
+      "prompt": "На свободном поле без стен выполнились две команды: сначала `move_down()`, а затем `move_left()`. Какие две команды вернут Робота обратно в начальную клетку?",
       "type": "SingleChoice",
       "points": 1,
       "choices": [
-        { "text": "`from robot import *`", "isCorrect": true },
-        { "text": "`move_right(robot)`", "isCorrect": false },
-        { "text": "`import move_right *`", "isCorrect": false },
-        { "text": "`from python import robot`", "isCorrect": false }
+        { "text": "`move_up()` и `move_right()`", "isCorrect": true },
+        { "text": "`move_down()` и `move_right()`", "isCorrect": false },
+        { "text": "`move_up()` и `move_left()`", "isCorrect": false },
+        { "text": "`move_down()` и `move_left()`", "isCorrect": false }
       ]
     },
     {
@@ -75,7 +75,7 @@
       "points": 1,
       "choices": [
         { "text": "`move_right()`", "match": "сдвигает исполнителя на одну соседнюю клетку направо" },
-        { "text": "`move_down()`", "match": "сдвигает исполнителя на одну соседнюю клетку вниз" },
+        { "text": "`move_left()`", "match": "сдвигает исполнителя на одну соседнюю клетку налево" },
         { "text": "обстановка", "match": "поле из клеток вместе с находящимся на нём исполнителем" },
         { "text": "домик", "match": "целевая клетка, в которую нужно привести синий квадрат" }
       ]
@@ -93,10 +93,14 @@
       ]
     },
     {
-      "prompt": "Заполните пропуск в минимальной программе, чтобы подключить все команды для Робота. В ответе запишите только пропущенное слово.\n\n```python\nfrom _____ import *\nmove_right()\n```",
+      "prompt": "На свободном поле без стен Робот должен вернуться точно в начальную клетку. Какую одну команду нужно записать на месте пропуска? В ответе запишите только название команды со скобками.\n\n```python\nfrom robot import *\nmove_right()\nmove_up()\nmove_left()\n_____\n```",
       "type": "OpenText",
-      "acceptedAnswer": "robot",
-      "points": 1
+      "acceptedAnswer": "move_down()",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Text",
+        "additionalAcceptedAnswers": ["move_down"]
+      }
     },
     {
       "prompt": "Сравните две программы на свободном поле без стен. Чем итоговое положение Робота после второй программы отличается от первой?\n\nПрограмма 1:\n```python\nfrom robot import *\nmove_right()\nmove_right()\nmove_up()\n```\n\nПрограмма 2:\n```python\nfrom robot import *\nmove_right()\nmove_right()\nmove_down()\n```",

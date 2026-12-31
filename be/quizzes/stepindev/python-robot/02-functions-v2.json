@@ -1,0 +1,113 @@
+{
+  "id": "02-functions-v2",
+  "title": "2. Функцыі — варыянт 2",
+  "source": "StepInDev: Вывучаем Python, кіруючы Робатам, урок 3",
+  "questions": [
+    {
+      "prompt": "Выканана праграма для абстаноўкі на малюнку. Колькі ўсяго каманд перамяшчэння (`move_down()` і `move_right()` разам) выканаецца? У адказе запішыце толькі лік.\n\n```python\nfrom robot import *\n\ndef move_down2():\n    move_down()\n    move_down()\n\nmove_down2()\nmove_right()\nmove_down2()\nmove_right()\nmove_down2()\n```",
+      "image": "images/02-predict-stairs-v2.png",
+      "type": "OpenText",
+      "acceptedAnswer": "8",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Лічыце, што радок `from robot import *` ужо запісаны. Расстаўце радкі праграмы ў правільным парадку, каб апісаць функцыю `step_up_left`, якая спачатку ссоўвае Робата на клетку ўверх, а потым на клетку ўлева, і выклікаць яе.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`def step_up_left():`" },
+        { "text": "    `move_up()`" },
+        { "text": "    `move_left()`" },
+        { "text": "`step_up_left()`" }
+      ]
+    },
+    {
+      "prompt": "Вучань напісаў праграму з функцыяй, але Python паведаміў пра памылку. У чым прычына?\n\n```python\nfrom robot import *\n\ndef step_left()\n    move_left()\n    move_left()\n\nstep_left()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "У канцы загалоўка функцыі `def step_left()` прапушчана двукроп’е `:`", "isCorrect": true },
+        { "text": "Выклік `step_left()` трэба запісаць з тым жа водступам, што і цела функцыі", "isCorrect": false },
+        { "text": "Пасля слова `def` нельга выкарыстоўваць імя з сімвалам падкрэслівання", "isCorrect": false },
+        { "text": "Функцыю `step_left()` трэба выклікаць мінімум два разы, каб яна спрацавала", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "У абстаноўцы на малюнку ўжо напісана частка праграмы. Якую адну каманду трэба дадаць у канец, каб Робат апынуўся ў клетцы з домікам?\n\n```python\nfrom robot import *\n\ndef move_down3():\n    move_down()\n    move_down()\n    move_down()\n\nmove_down3()\nmove_right()\nmove_down3()\n```",
+      "image": "images/02-next-step-corridor-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`move_right()`", "isCorrect": true },
+        { "text": "`move_down()`", "isCorrect": false },
+        { "text": "`move_down3()`", "isCorrect": false },
+        { "text": "`move_up()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Трэба стварыць уласную каманду, якая перамяшчае Робата на чатыры клеткі ўверх. Што абавязкова павінна стаяць у радку загалоўка такой функцыі?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Слова `def`, дапушчальнае імя функцыі, пара круглых дужак `()` і двукроп’е `:`", "isCorrect": true },
+        { "text": "Слова `import`, імя функцыі і кропка з коскай `;` у канцы радка", "isCorrect": false },
+        { "text": "Толькі імя функцыі і водступ у пачатку радка загалоўка", "isCorrect": false },
+        { "text": "Слова `def`, колькасць паўтарэнняў у дужках і знак роўнасці `=`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "У праграме трэба апісаць функцыю `jump` і выклікаць яе. Іра кажа, што радком без водступу пасля цела функцыі заканчваецца яе апісанне. Максім лічыць, што функцыя заканчваецца толькі ў канцы ўсяго файла. Хто мае рацыю?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Іра: першы радок без водступу паказвае, што цела функцыі скончылася", "isCorrect": true },
+        { "text": "Рацыю мае Максім: усе радкі ніжэй за `def` заўсёды адносяцца да функцыі да канца файла", "isCorrect": false },
+        { "text": "Абое памыляюцца: канец функцыі ў Python абавязкова пазначаецца словам `end`", "isCorrect": false },
+        { "text": "Абое маюць рацыю: водступ патрэбны толькі ў першым радку цела функцыі", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце часткі і правілы працы з функцыяй `def go_down():` з іх сэнсам.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "цела функцыі", "match": "каманды з водступам, аб’яднаныя пад агульным імем" },
+        { "text": "`go_down`", "match": "назва, прыдуманая аўтарам праграмы для новай каманды" },
+        { "text": "`()`", "match": "круглыя дужкі, абавязковыя пры апісанні і выкліку" },
+        { "text": "ключавыя словы", "match": "службовыя словы Python (`def`, `import`, `from`), забароненыя як імёны" }
+      ]
+    },
+    {
+      "prompt": "Адзначце ўсе варыянты, якія можна выкарыстоўваць у якасці імені новай функцыі ў Python.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`walk_4`", "isCorrect": true },
+        { "text": "`turn_back`", "isCorrect": true },
+        { "text": "`def`", "isCorrect": false },
+        { "text": "`1_step`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "З якога ключавога слова ў Python пачынаецца апісанне любой новай функцыі? У адказе запішыце толькі гэтае слова.",
+      "type": "OpenText",
+      "acceptedAnswer": "def",
+      "points": 1
+    },
+    {
+      "prompt": "Параўнайце дзве праграмы для поля на малюнку. Чым вынік выканання другой праграмы адрозніваецца ад першай?\n\nПраграма 1:\n```python\nfrom robot import *\n\ndef down2():\n    move_down()\n    move_down()\n\ndown2()\ndown2()\n```\n\nПраграма 2:\n```python\nfrom robot import *\n\ndef down2():\n    move_down()\nmove_down()\n\ndown2()\ndown2()\n```",
+      "image": "images/02-what-changed-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "У другой праграме Робат ссунецца на `3` клеткі ўніз замест `4`, бо другая каманда `move_down()` не ўваходзіць у функцыю", "isCorrect": true },
+        { "text": "У абедзвюх праграмах Робат ссунецца на `4` клеткі ўніз, бо колькасць каманд не змянілася", "isCorrect": false },
+        { "text": "У другой праграме Робат ссунецца на `5` клетак уніз і трапіць у домік", "isCorrect": false },
+        { "text": "Другая праграма завершыцца памылкай, бо ўнутры функцыі засталася толькі адна каманда", "isCorrect": false }
+      ]
+    }
+  ]
+}

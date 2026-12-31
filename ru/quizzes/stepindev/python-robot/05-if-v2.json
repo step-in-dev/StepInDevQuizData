@@ -1,0 +1,118 @@
+{
+  "id": "05-if-v2",
+  "title": "5. Конструкция «if» — вариант 2",
+  "source": "StepInDev: Учим Python, управляя Роботом, урок 13",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа для обстановки на рисунке. На сколько клеток вниз сместится Робот? В ответе запишите только число.\n\n```python\nfrom robot import *\nif is_free_down():\n    move_down()\nif is_free_down():\n    move_down()\nif is_free_down():\n    move_down()\nif is_free_down():\n    move_down()\n```",
+      "image": "images/05-predict-if-v2.png",
+      "type": "OpenText",
+      "acceptedAnswer": "3",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from robot import *` уже записана. Расставьте строки программы в правильном порядке, чтобы в вертикальной обстановке на рисунке Робот перешёл на среднюю клетку и, если она закрашена, спустился в домик и закрасил его.",
+      "image": "images/05-order-if-v2.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`move_down()`" },
+        { "text": "`if is_cell_painted():`" },
+        { "text": "    `move_down()`" },
+        { "text": "    `paint()`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу для двух обстановок на рисунке, чтобы сдвигать Робота вниз на одну клетку, если стартовая клетка закрашена. Однако в обстановке `1` Робот прошёл мимо домика и остановился в самой нижней клетке. В чём ошибка?\n\n```python\nfrom robot import *\nwhile is_cell_painted():\n    move_down()\n```",
+      "image": "images/05-diagnose-if-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Вместо конструкции `if` использован цикл `while`, поэтому команда `move_down()` выполнилась дважды", "isCorrect": true },
+        { "text": "Нужно было проверять `is_free_down()` вместо `is_cell_painted()`", "isCorrect": false },
+        { "text": "В конце программы не хватает команды `move_up()` внутри цикла", "isCorrect": false },
+        { "text": "После двоеточия нужно было убрать отступ перед `move_down()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно проверить, свободно ли слева от Робота, и только в этом случае шагнуть на одну клетку влево. Начало программы уже написано:\n\n```python\nfrom robot import *\nif is_free_left():\n```\n\nКакую строку нужно дописать следующей?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "    `move_left()`", "isCorrect": true },
+        { "text": "`move_left()`", "isCorrect": false },
+        { "text": "    `is_wall_left()`", "isCorrect": false },
+        { "text": "    `move_right()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Если справа от Робота есть стена, нужно один раз закрасить клетку под Роботом; если стены нет — ничего не делать. Какой фрагмент кода решает эту задачу?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nif is_wall_right():\n    paint()\n```", "isCorrect": true },
+        { "text": "```python\nwhile is_wall_right():\n    paint()\n```", "isCorrect": false },
+        { "text": "```python\nif is_free_right():\n    paint()\n```", "isCorrect": false },
+        { "text": "```python\nif is_wall_right():\npaint()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Робот стоит у левой стены (слева стена, снизу свободно). Была выполнена программа ниже. Саша утверждает, что Робот сместится на одну клетку вниз. Лера считает, что программа ничего не сделает. Кто прав?\n\n```python\nfrom robot import *\nif is_free_left():\n    move_left()\nmove_down()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Прав Саша: `move_left()` пропустится, а `move_down()` без отступа выполнится после `if`", "isCorrect": true },
+        { "text": "Права Лера: при ложном условии `if` пропускаются все следующие команды программы", "isCorrect": false },
+        { "text": "Оба ошибаются: Робот врежется в левую стену при проверке `is_free_left()`", "isCorrect": false },
+        { "text": "Оба правы: `move_down()` выполнится только если её записать с отступом", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте понятия и конструкции с тем, как они работают в Python.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "краткая форма `if`", "match": "выполняет вложенные команды один раз при истинном условии или пропускает их" },
+        { "text": "цикл `while`", "match": "повторяет вложенные команды, пока условие остаётся истинным" },
+        { "text": "истинное условие", "match": "результат проверки, при котором запускается блок внутри `if`" },
+        { "text": "ложное условие", "match": "результат проверки, при котором вложенные команды `if` не выполняются" }
+      ]
+    },
+    {
+      "prompt": "Отметьте все программы, после выполнения которых Робот окажется в клетке с домиком в обеих вертикальных обстановках на рисунке.",
+      "image": "images/05-choose-if-v2.png",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom robot import *\nif is_free_down():\n    move_down()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nif is_cell_not_painted():\n    move_down()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nwhile is_free_down():\n    move_down()\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nif is_cell_painted():\n    move_down()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Какую команду-условие нужно записать на месте пропуска, чтобы Робот шагнул влево, только если его текущая клетка закрашена? В ответе запишите только название команды со скобками.\n\n```python\nfrom robot import *\nif _____:\n    move_left()\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "is_cell_painted()",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Text",
+        "additionalAcceptedAnswers": ["is_cell_painted"]
+      }
+    },
+    {
+      "prompt": "Робот стоит на незакрашенной клетке, а справа от него свободная клетка. Сравните две программы. Чем результат второй программы отличается от первой?\n\nПрограмма 1:\n```python\nfrom robot import *\nif is_cell_painted():\n    move_right()\n    paint()\n```\n\nПрограмма 2:\n```python\nfrom robot import *\nif is_cell_painted():\n    move_right()\npaint()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Во второй программе начальная клетка окажется закрашенной, а в первой Робот не сделает ничего", "isCorrect": true },
+        { "text": "В обеих программах ни одна команда внутри и после `if` не выполнится", "isCorrect": false },
+        { "text": "Во второй программе Робот сначала шагнёт вправо, а потом закрасит правую клетку", "isCorrect": false },
+        { "text": "Вторая программа завершится ошибкой из-за команды `paint()` без отступа", "isCorrect": false }
+      ]
+    }
+  ]
+}

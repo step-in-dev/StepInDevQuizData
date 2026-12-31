@@ -1,0 +1,114 @@
+{
+  "id": "04-while-loop",
+  "title": "4. Цикл «while»",
+  "source": "StepInDev: Учим Python, управляя Роботом, уроки 8–9",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа для обстановки на рисунке. На сколько клеток вправо сместится Робот? В ответе запишите только число.\n\n```python\nfrom robot import *\nwhile is_wall_down():\n    move_right()\n```",
+      "image": "images/04-predict-while.png",
+      "type": "OpenText",
+      "acceptedAnswer": "4",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from robot import *` уже записана. Расставьте строки программы в правильном порядке, чтобы в обстановке на рисунке закрасить все отмеченные клетки и привести Робота в домик.",
+      "image": "images/04-order-while.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`while is_free_right():`" },
+        { "text": "    `paint()`" },
+        { "text": "    `move_right()`" },
+        { "text": "`move_down()`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу, чтобы довести Робота до домика на рисунке, но при выполнении Робот врезался в правую границу поля. В чём ошибка?\n\n```python\nfrom robot import *\nwhile is_free_left():\n    move_right()\n```",
+      "image": "images/04-diagnose-while.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Проверяется условие `is_free_left()` вместо `is_free_right()`, поэтому у правой стены цикл не останавливается", "isCorrect": true },
+        { "text": "Вместо цикла `while` здесь можно использовать только цикл `for`", "isCorrect": false },
+        { "text": "Перед циклом `while` нужно обязательно вызвать команду `paint()`", "isCorrect": false },
+        { "text": "После `while is_free_left():` нужно убрать отступ у `move_right()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В горизонтальном коридоре неизвестной длины Робот стоит у левой стены, а домик находится в самой правой клетке. Перед циклом уже записано `from robot import *`. Какую строку нужно записать заголовком цикла, чтобы Робот шёл вправо до стены?\n\n```python\nfrom robot import *\n# заголовок цикла\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`while is_free_right():`", "isCorrect": true },
+        { "text": "`while is_wall_right():`", "isCorrect": false },
+        { "text": "`while is_free_left():`", "isCorrect": false },
+        { "text": "`for i in range(is_free_right()):`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно написать одну программу, которая приведёт Робота к левому краю поля, но ширина поля заранее неизвестна (может быть 3 клетки, а может быть 12). Какую конструкцию следует выбрать?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Цикл `while` с условием `is_free_left()` и командой `move_left()`", "isCorrect": true },
+        { "text": "Цикл `for i in range(12):` с командой `move_left()`", "isCorrect": false },
+        { "text": "Цикл `while` с условием `is_wall_left()` и командой `move_left()`", "isCorrect": false },
+        { "text": "Функцию `def move():` с тремя командами `move_left()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Робот стоит вплотную к верхней стене (сверху стены нет прохода). Была выполнена программа ниже. Егор утверждает, что Робот всё равно сделает один шаг вверх и врежется в стену. Даша считает, что шаг вверх не выполнится ни разу. Кто прав?\n\n```python\nfrom robot import *\nwhile is_free_up():\n    move_up()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Права Даша: условие цикла `while` проверяется перед каждым повторением, и при ответе «Нет» тело не выполняется ни разу", "isCorrect": true },
+        { "text": "Прав Егор: любой цикл `while` сначала выполняет тело один раз, а потом проверяет условие", "isCorrect": false },
+        { "text": "Оба ошибаются: цикл зависнет и будет проверять стену бесконечно", "isCorrect": false },
+        { "text": "Оба правы: Робот шагнёт вниз вместо шага вверх", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте команды-условия с вопросом, который они проверяют.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`is_free_up()`", "match": "можно ли шагнуть в соседнюю клетку сверху" },
+        { "text": "`is_wall_right()`", "match": "есть ли преграда непосредственно справа от Робота" },
+        { "text": "`is_cell_painted()`", "match": "окрашена ли текущая клетка под Роботом" },
+        { "text": "`is_cell_not_painted()`", "match": "остаётся ли текущая клетка чистой (не закрашенной)" }
+      ]
+    },
+    {
+      "prompt": "Выберите все программы, которые приведут Робота в клетку с домиком в обеих показанных на рисунке обстановках.",
+      "image": "images/04-choose-while.png",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom robot import *\nwhile is_free_right():\n    move_right()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nwhile is_cell_painted():\n    move_right()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nwhile is_wall_right():\n    move_right()\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nfor i in range(4):\n    move_right()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Какое слово нужно записать на месте пропуска, чтобы Робот шёл влево до ближайшей стены? В ответе запишите только это ключевое слово.\n\n```python\nfrom robot import *\n_____ is_free_left():\n    move_left()\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "while",
+      "points": 1
+    },
+    {
+      "prompt": "Робот стоит на незакрашенной клетке в начале длинного коридора, где все клетки до конца не закрашены. Сравните две программы. Чем поведение второй программы отличается от первой?\n\nПрограмма 1:\n```python\nfrom robot import *\nwhile is_free_right():\n    move_right()\n```\n\nПрограмма 2:\n```python\nfrom robot import *\nwhile is_cell_not_painted():\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Во второй программе Робот дойдёт до правой стены и врежется в неё, так как последняя клетка тоже не закрашена", "isCorrect": true },
+        { "text": "Обе программы одинаково остановят Робота в самой правой клетке коридора", "isCorrect": false },
+        { "text": "Во второй программе Робот не сделает ни одного шага и останется на месте", "isCorrect": false },
+        { "text": "Во второй программе Робот по пути закрасит все клетки коридора", "isCorrect": false }
+      ]
+    }
+  ]
+}

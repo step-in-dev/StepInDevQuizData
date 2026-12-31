@@ -1,0 +1,114 @@
+{
+  "id": "05-if",
+  "title": "5. Канструкцыя «if»",
+  "source": "StepInDev: Вывучаем Python, кіруючы Робатам, урок 13",
+  "questions": [
+    {
+      "prompt": "Выканана праграма для абстаноўкі на малюнку. На колькі клетак управа ссунецца Робат? У адказе запішыце толькі лік.\n\n```python\nfrom robot import *\nif is_free_right():\n    move_right()\nif is_free_right():\n    move_right()\nif is_free_right():\n    move_right()\n```",
+      "image": "images/05-predict-if.png",
+      "type": "OpenText",
+      "acceptedAnswer": "2",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Лічыце, што радок `from robot import *` ужо запісаны. Расстаўце радкі праграмы ў правільным парадку, каб у абстаноўцы на малюнку Робат ступіў на сярэднюю клетку, а потым — калі яна зафарбавана — перайшоў у клетку з домікам і зафарбаваў яе.",
+      "image": "images/05-order-if.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`move_right()`" },
+        { "text": "`if is_cell_painted():`" },
+        { "text": "    `move_right()`" },
+        { "text": "    `paint()`" }
+      ]
+    },
+    {
+      "prompt": "Вучань напісаў праграму для дзвюх абстановак на малюнку, каб ссоўваць Робата ўправа на адну клетку, калі стартавая клетка зафарбавана. Аднак у абстаноўцы `1` Робат праскочыў міма доміка і апынуўся ў самай правай клетцы. У чым памылка?\n\n```python\nfrom robot import *\nwhile is_cell_painted():\n    move_right()\n```",
+      "image": "images/05-diagnose-if.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Выкарыстаны цыкл `while` замест канструкцыі `if`, таму крок управа паўтарыўся двойчы", "isCorrect": true },
+        { "text": "Умову `is_cell_painted()` трэба замяніць на `is_cell_not_painted()`", "isCorrect": false },
+        { "text": "Каманду `move_right()` трэба запісаць без водступу", "isCorrect": false },
+        { "text": "Перад цыклам трэба абавязкова дадаць каманду `paint()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Трэба праверыць, ці ёсць сцяна зверху ад Робата, і толькі ў гэтым выпадку адзін раз зафарбаваць бягучую клетку. Пачатак праграмы ўжо напісаны:\n\n```python\nfrom robot import *\nif is_wall_up():\n```\n\nЯкі радок трэба дапісаць наступным?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "    `paint()`", "isCorrect": true },
+        { "text": "`paint()`", "isCorrect": false },
+        { "text": "    `is_cell_painted()`", "isCorrect": false },
+        { "text": "    `move_up()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Трэба зафарбаваць бягучую клетку пад Робатам не больш за адзін раз і толькі тады, калі яна яшчэ не зафарбавана. Якая канструкцыя падыходзіць найлепш?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Кароткая форма `if is_cell_not_painted():` з камандай `paint()` унутры", "isCorrect": true },
+        { "text": "Цыкл `for i in range(2):` з камандай `paint()` унутры", "isCorrect": false },
+        { "text": "Кароткая форма `if is_cell_painted():` з камандай `paint()` унутры", "isCorrect": false },
+        { "text": "Функцыя `def if_paint():` без выкліку ў асноўнай праграме", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Робат стаіць на незафарбаванай клетцы (справа свабодна). Выканана праграма ніжэй. Ігар сцвярджае, што Робат не зрушыцца з месца, бо ўмова `if` ілжывая. Паліна лічыць, што Робат усё роўна ступіць управа. Хто мае рацыю?\n\n```python\nfrom robot import *\nif is_cell_painted():\n    paint()\nmove_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Паліна: `move_right()` запісана без водступу і выконваецца пасля `if` незалежна ад умовы", "isCorrect": true },
+        { "text": "Рацыю мае Ігар: пры ілжывай умове `if` праграма адразу спыняецца да канца файла", "isCorrect": false },
+        { "text": "Абое памыляюцца: спачатку выканаецца `paint()`, а каманда `move_right()` прапусціцца", "isCorrect": false },
+        { "text": "Абое маюць рацыю: Python выдасць памылку, калі пасля блока `if` стаіць радок без водступу", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце элементы кароткай формы канструкцыі `if` з іх роляй.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`if`", "match": "ключавое слова, якое пачынае аднаразовую праверку ўмовы" },
+        { "text": "умова", "match": "каманда-праверка, якая дае адказ ісцінна або ілжыва" },
+        { "text": "`:`", "match": "знак у канцы радка загалоўка перад укладзенымі камандамі" },
+        { "text": "водступ", "match": "паказвае, якія каманды выканаюцца толькі пры ісціннай умове" }
+      ]
+    },
+    {
+      "prompt": "Выберыце ўсе праграмы, якія прывядуць Робата ў клетку з домікам у абедзвюх паказаных на малюнку абстаноўках.",
+      "image": "images/05-choose-if.png",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom robot import *\nif is_free_right():\n    move_right()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nif is_cell_painted():\n    move_right()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nwhile is_free_right():\n    move_right()\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nif is_wall_right():\n    move_right()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Якое ключавое слова трэба запісаць на месцы пропуску, каб пры свабодным шляху ўверх Робат зрабіў роўна адзін крок уверх? У адказе запішыце толькі гэтае слова.\n\n```python\nfrom robot import *\n_____ is_free_up():\n    move_up()\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "if",
+      "points": 1
+    },
+    {
+      "prompt": "Робат стаіць на незафарбаванай клетцы, а справа ад яго — тры свабодныя клеткі да сцяны. Параўнайце дзве праграмы. Чым выніковае становішча Робата ў другой праграме адрозніваецца ад першай?\n\nПраграма 1:\n```python\nfrom robot import *\nif is_free_right():\n    move_right()\n```\n\nПраграма 2:\n```python\nfrom robot import *\nwhile is_free_right():\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "У другой праграме Робат пройдзе ўсе тры клеткі да сцяны, а ў першай — зробіць толькі адзін крок управа", "isCorrect": true },
+        { "text": "У абедзвюх праграмах Робат зробіць роўна адзін крок управа", "isCorrect": false },
+        { "text": "У другой праграме Робат застанецца на месцы, а ў першай — дойдзе да сцяны", "isCorrect": false },
+        { "text": "У другой праграме Робат урэжацца ў правую сцяну, а ў першай — спыніцца перад ёй", "isCorrect": false }
+      ]
+    }
+  ]
+}

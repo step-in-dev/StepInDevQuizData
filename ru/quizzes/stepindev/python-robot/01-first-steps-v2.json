@@ -1,0 +1,117 @@
+{
+  "id": "01-first-steps-v2",
+  "title": "1. Первые шаги — вариант 2",
+  "source": "StepInDev: Учим Python, управляя Роботом, урок 1",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа на большом свободном поле без внутренних стен. На сколько клеток вниз от начального положения окажется Робот в итоге? В ответе запишите только число.\n\n```python\nfrom robot import *\nmove_down()\nmove_down()\nmove_down()\nmove_down()\nmove_up()\nmove_down()\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "4",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from robot import *` уже записана. Расставьте команды в верном порядке, чтобы в обстановке на рисунке Робот обошёл горизонтальную стену и пришёл в клетку с домиком.",
+      "image": "images/01-order-corridor-v2.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`move_left()`" },
+        { "text": "`move_down()`" },
+        { "text": "`move_right()`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу, чтобы привести Робота в клетку с домиком (см. рисунок), но при выполнении произошла ошибка столкновения со стеной. В чём причина?\n\n```python\nfrom robot import *\nmove_down()\nmove_down()\nmove_right()\nmove_down()\n```",
+      "image": "images/01-diagnose-wall-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Вторая команда `move_down()` пытается переместить Робота сквозь стену; сдвинуться вправо командой `move_right()` нужно раньше", "isCorrect": true },
+        { "text": "Команду `move_right()` нельзя записывать между двумя командами `move_down()`", "isCorrect": false },
+        { "text": "В начале программы нужно было сначала выполнить команду `move_up()`", "isCorrect": false },
+        { "text": "В конце программы не хватает ещё одной команды `move_right()` до клетки с домиком", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В обстановке на рисунке уже выполнены команды ниже. Какую одну команду нужно добавить следующей, чтобы Робот оказался в клетке с домиком?\n\n```python\nfrom robot import *\nmove_left()\nmove_left()\nmove_down()\n```",
+      "image": "images/01-next-step-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`move_down()`", "isCorrect": true },
+        { "text": "`move_left()`", "isCorrect": false },
+        { "text": "`move_right()`", "isCorrect": false },
+        { "text": "`move_up()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно написать минимальную программу, которая сдвинет Робота ровно на одну клетку влево. Какая запись верна?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom robot import *\nmove_left()\n```", "isCorrect": true },
+        { "text": "```python\nmove_left()\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nmove_left\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nleft()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Дима утверждает, что для шага на две клетки вправо можно написать `move_right(2)`. Катя возражает, что нужно вызвать `move_right()` два раза подряд. Кто прав?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Права Катя: команда `move_right()` всегда сдвигает Робота на одну клетку и вызывается без числа в скобках", "isCorrect": true },
+        { "text": "Прав Дима: число в скобках команды `move_right()` задаёт количество клеток за один шаг", "isCorrect": false },
+        { "text": "Оба правы: оба способа переместят Робота на две клетки вправо", "isCorrect": false },
+        { "text": "Оба ошибаются: для двух клеток существует отдельная встроенная команда `move_right2()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте команды и элементы программы с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`move_left()`", "match": "сдвигает исполнителя на одну соседнюю клетку налево" },
+        { "text": "`move_up()`", "match": "сдвигает исполнителя на одну соседнюю клетку вверх" },
+        { "text": "`*`", "match": "обозначает подключение всех команд исполнителя сразу" },
+        { "text": "`#`", "match": "начинает пояснение в коде, которое Python пропускает" }
+      ]
+    },
+    {
+      "prompt": "Отметьте все программы, при выполнении которых Робот в обстановке на рисунке благополучно доберётся до клетки с домиком.",
+      "image": "images/01-choose-path-v2.png",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom robot import *\nmove_down()\nmove_down()\nmove_right()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nmove_right()\nmove_down()\nmove_down()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nmove_down()\nmove_right()\nmove_down()\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nmove_right()\nmove_down()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Какая команда перемещает Робота на одну клетку вверх? В ответе запишите только название команды со скобками.",
+      "type": "OpenText",
+      "acceptedAnswer": "move_up()",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Text",
+        "additionalAcceptedAnswers": ["move_up"]
+      }
+    },
+    {
+      "prompt": "Сравните две программы на свободном поле без стен. Чем итоговое положение Робота после второй программы отличается от первой?\n\nПрограмма 1:\n```python\nfrom robot import *\nmove_down()\nmove_right()\nmove_right()\n```\n\nПрограмма 2:\n```python\nfrom robot import *\nmove_down()\nmove_left()\nmove_left()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Во второй программе Робот окажется в той же строке, но на четыре клетки левее, чем в первой", "isCorrect": true },
+        { "text": "Во второй программе Робот окажется на две клетки левее, чем в первой", "isCorrect": false },
+        { "text": "Во второй программе Робот окажется на две клетки выше, чем в первой", "isCorrect": false },
+        { "text": "Обе программы переместят Робота в одну и ту же клетку поля", "isCorrect": false }
+      ]
+    }
+  ]
+}

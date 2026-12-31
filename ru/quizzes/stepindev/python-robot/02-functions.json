@@ -1,0 +1,113 @@
+{
+  "id": "02-functions",
+  "title": "2. Функции",
+  "source": "StepInDev: Учим Python, управляя Роботом, урок 3",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа для обстановки на рисунке. Сколько всего раз выполнится команда `move_right()`? В ответе запишите только число.\n\n```python\nfrom robot import *\n\ndef move_right2():\n    move_right()\n    move_right()\n\nmove_right2()\nmove_down()\nmove_right2()\nmove_down()\nmove_right2()\n```",
+      "image": "images/02-predict-stairs.png",
+      "type": "OpenText",
+      "acceptedAnswer": "6",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from robot import *` уже записана. Расставьте строки программы в правильном порядке, чтобы описать функцию `step_right_down`, которая сначала сдвигает Робота на клетку вправо, а затем на клетку вниз, и вызвать её.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`def step_right_down():`" },
+        { "text": "    `move_right()`" },
+        { "text": "    `move_down()`" },
+        { "text": "`step_right_down()`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу с функцией, но Python сообщил об ошибке. В чём причина?\n\n```python\nfrom robot import *\n\ngo_right()\n\ndef go_right():\n    move_right()\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Функция `go_right()` вызвана в программе раньше, чем она описана", "isCorrect": true },
+        { "text": "В имени функции нельзя использовать символ подчёркивания `_`", "isCorrect": false },
+        { "text": "В теле функции нельзя записывать две одинаковые команды подряд", "isCorrect": false },
+        { "text": "Между вызовом функции и её описанием нельзя оставлять пустую строку", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В обстановке на рисунке уже написана часть программы. Какую одну команду нужно добавить в конец, чтобы Робот оказался в клетке с домиком?\n\n```python\nfrom robot import *\n\ndef move_right3():\n    move_right()\n    move_right()\n    move_right()\n\nmove_right3()\nmove_down()\nmove_right3()\n```",
+      "image": "images/02-next-step-corridor.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`move_down()`", "isCorrect": true },
+        { "text": "`move_right()`", "isCorrect": false },
+        { "text": "`move_right3()`", "isCorrect": false },
+        { "text": "`move_left()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В длинной программе один и тот же набор из пяти команд обхода препятствия встречается четыре раза. Как удобнее всего организовать этот код в Python?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Объединить пять команд в одну функцию с помощью `def` и вызвать её по имени четыре раза", "isCorrect": true },
+        { "text": "Записать все двадцать команд в одну строку без отступов и пробелов", "isCorrect": false },
+        { "text": "Написать слово `def` перед каждой из двадцати команд программы", "isCorrect": false },
+        { "text": "Поместить команды в комментарии со знаком `#`, чтобы код стал короче", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа. Олег утверждает, что Робот сместится на три клетки вправо. Маша возражает, что Робот останется на месте. Кто прав?\n\n```python\nfrom robot import *\n\ndef move_right3():\n    move_right()\n    move_right()\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Права Маша: при описании функции команды из её тела не выполняются, пока функцию не вызовут", "isCorrect": true },
+        { "text": "Прав Олег: Python сразу выполняет команды внутри `def` сверху вниз", "isCorrect": false },
+        { "text": "Оба ошибаются: программа завершится ошибкой, потому что функция не вызвана", "isCorrect": false },
+        { "text": "Оба правы: выполнится только первая команда `move_right()` из тела функции", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте элементы описания и вызова функции `move_right3` с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`def`", "match": "ключевое слово, открывающее создание новой функции" },
+        { "text": "`:`", "match": "символ в конце заголовка перед телом функции" },
+        { "text": "отступ", "match": "показывает, какие команды входят внутрь функции" },
+        { "text": "`move_right3()`", "match": "запускает выполнение всех команд из тела функции" }
+      ]
+    },
+    {
+      "prompt": "Выберите все допустимые имена для функции в Python.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`step_up2`", "isCorrect": true },
+        { "text": "`go_left`", "isCorrect": true },
+        { "text": "`3steps`", "isCorrect": false },
+        { "text": "`from`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Какой клавишей удобно добавлять отступ для строк тела функции? В ответе запишите только название клавиши на английском.",
+      "type": "OpenText",
+      "acceptedAnswer": "Tab",
+      "points": 1
+    },
+    {
+      "prompt": "Сравните две программы для поля на рисунке. Чем результат выполнения второй программы отличается от первой?\n\nПрограмма 1:\n```python\nfrom robot import *\n\ndef go():\n    move_right()\n    move_right()\n\ngo()\ngo()\n```\n\nПрограмма 2:\n```python\nfrom robot import *\n\ndef go():\n    move_right()\nmove_right()\n\ngo()\ngo()\n```",
+      "image": "images/02-what-changed.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Во второй программе Робот сместится на `3` клетки вправо вместо `4`, потому что вторая команда `move_right()` вышла из тела функции", "isCorrect": true },
+        { "text": "В обеих программах Робот сместится на `4` клетки вправо, так как набор команд одинаковый", "isCorrect": false },
+        { "text": "Во второй программе Робот сместится на `2` клетки вправо, потому что строка без отступа не выполнится", "isCorrect": false },
+        { "text": "Во второй программе Робот дойдёт до клетки с домиком, сместившись на `5` клеток вправо", "isCorrect": false }
+      ]
+    }
+  ]
+}

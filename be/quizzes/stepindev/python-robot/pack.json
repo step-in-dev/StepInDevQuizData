@@ -1,0 +1,10 @@
+{
+  "id": "stepindev-python-robot",
+  "lang": "be",
+  "kind": "quiz",
+  "folder": "StepInDev. Python з Робатам",
+  "title": "Вывучаем Python, кіруючы Робатам",
+  "description": "16 тэстаў (8 тэм па 2 варыянты) па курсе StepInDev «Вывучаем Python, кіруючы Робатам» (урокі 1, 3, 5, 8–9, 13, 15–16 і выніковы тэст).",
+  "source": "StepInDev: Вывучаем Python, кіруючы Робатам",
+  "publish": true
+}

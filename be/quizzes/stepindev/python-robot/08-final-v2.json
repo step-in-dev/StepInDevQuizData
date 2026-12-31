@@ -1,0 +1,118 @@
+{
+  "id": "08-final-v2",
+  "title": "8. Выніковы тэст — варыянт 2",
+  "source": "StepInDev: Вывучаем Python, кіруючы Робатам, урокі 1, 3, 5, 8–9, 13, 15–16",
+  "questions": [
+    {
+      "prompt": "Выканана праграма для абстаноўкі на малюнку. На колькі клетак уніз ссунецца Робат? У адказе запішыце толькі лік.\n\n```python\nfrom robot import *\nwhile is_wall_right() or is_cell_painted():\n    move_down()\n```",
+      "image": "images/08-predict-final-v2.png",
+      "type": "OpenText",
+      "acceptedAnswer": "5",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Лічыце, што радок `from robot import *` ужо запісаны. Расстаўце радкі праграмы ў правільным парадку, каб апісаць функцыю `paint_down`, якая спачатку зафарбоўвае бягучую клетку, а потым крочыць на клетку ўніз, і выклікаць яе.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`def paint_down():`" },
+        { "text": "    `paint()`" },
+        { "text": "    `move_down()`" },
+        { "text": "`paint_down()`" }
+      ]
+    },
+    {
+      "prompt": "Вучань напісаў праграму для дзвюх абстановак на малюнку, каб пры свабодным шляху знізу ступіць уніз, а інакш — ступіць управа. Аднак у абстаноўцы `1` Робат спачатку трапляе ў домік, а потым ссоўваецца ўправа. У чым памылка?\n\n```python\nfrom robot import *\nif is_free_down():\n    move_down()\nmove_right()\n```",
+      "image": "images/08-diagnose-final-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Не хапае `else:` і водступу перад `move_right()`, таму крок управа выконваецца ў абедзвюх абстаноўках", "isCorrect": true },
+        { "text": "Умову `is_free_down()` трэба замяніць на `is_wall_down()`", "isCorrect": false },
+        { "text": "Замест канструкцыі `if` трэба выкарыстоўваць цыкл `while is_free_down():`", "isCorrect": false },
+        { "text": "Каманду `move_down()` трэба запісаць без водступу пад радком `if`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "У абстаноўцы на малюнку ўжо выкананы цыкл ніжэй: Робат зафарбаваў усе адзначаныя клеткі і спыніўся ў левай ніжняй клетцы. Якую адну каманду трэба дадаць пасля цыкла (без водступу), каб Робат трапіў у клетку з домікам?\n\n```python\nfrom robot import *\nwhile is_free_down():\n    paint()\n    move_down()\n```",
+      "image": "images/08-next-step-final-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`move_right()`", "isCorrect": true },
+        { "text": "`paint()`", "isCorrect": false },
+        { "text": "`move_down()`", "isCorrect": false },
+        { "text": "`move_up()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Трэба адзін раз праверыць абстаноўку і выканаць роўна адно з двух дзеянняў: зафарбаваць бягучую клетку (калі справа ёсць сцяна і клетка яшчэ не зафарбавана) або ступіць управа (ва ўсіх астатніх выпадках). Якая канструкцыя падыходзіць найлепш?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Поўная форма `if is_wall_right() and is_cell_not_painted(): ... else: ...`", "isCorrect": true },
+        { "text": "Цыкл `while is_wall_right() and is_cell_not_painted():` без `else:`", "isCorrect": false },
+        { "text": "Кароткая форма `if is_wall_right() or is_cell_not_painted():` без галіны `else:`", "isCorrect": false },
+        { "text": "Цыкл `for i in range(2):` з абедзвюма камандамі ўнутры", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Робат стаіць у левай клетцы свабоднага гарызантальнага калідора з `4` клетак. Выканана праграма ніжэй. Арцём сцвярджае, што Робат дойдзе да правай сцяны, зрабіўшы `3` крокі. Ліза пярэчыць, што Робат зробіць толькі `1` крок управа. Хто мае рацыю?\n\n```python\nfrom robot import *\nif is_free_right():\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Ліза: канструкцыя `if` выконвае ўкладзеную каманду не больш за адзін раз, а не паўтарае яе да сцяны", "isCorrect": true },
+        { "text": "Рацыю мае Арцём: пры ісціннай умове `if` паўтарае `move_right()` датуль, пакуль шлях не скончыцца", "isCorrect": false },
+        { "text": "Абое памыляюцца: Робат увогуле не зрушыцца з месца без галіны `else:`", "isCorrect": false },
+        { "text": "Абое маюць рацыю: Робат дойдзе да сцяны і потым вернецца на першую клетку", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце каманды і ключавыя словы Python з іх прызначэннем у праграмах для Робата.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`paint()`", "match": "зафарбоўвае бягучую клетку пад Робатам" },
+        { "text": "`is_wall_down()`", "match": "правярае наяўнасць перашкоды непасрэдна знізу" },
+        { "text": "`is_cell_not_painted()`", "match": "ісцінная, калі бягучая клетка яшчэ не зафарбавана" },
+        { "text": "`range(4)`", "match": "задае дакладную колькасць паўтарэнняў у загалоўку цыкла `for`" },
+        { "text": "`else:`", "match": "адкрывае галіну каманд для выпадку, калі ўмова `if` ілжывая" }
+      ]
+    },
+    {
+      "prompt": "Адзначце ўсе праграмы, пры выкананні якіх Робат у вертыкальным калідоры на малюнку апынецца ў клетцы з домікам без сутыкнення са сцяной.",
+      "image": "images/08-choose-final-v2.png",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom robot import *\nfor i in range(4):\n    move_down()\n    move_down()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nwhile is_free_down():\n    move_down()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nwhile is_wall_down():\n    move_down()\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nfor i in range(9):\n    move_down()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Які лік трэба запісаць на месцы пропуску, каб на доўгім свабодным полі Робат зафарбаваў роўна `10` клетак? У адказе запішыце толькі лік.\n\n```python\nfrom robot import *\npaint()\nfor i in range(_____):\n    move_left()\n    paint()\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "9",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Робат стаіць у пачатку гарызантальнага калідора, дзе ўсе клеткі не зафарбаваныя, а справа праз 3 клеткі — сцяна. Параўнайце дзве праграмы. Чым вынік другой праграмы адрозніваецца ад першай?\n\nПраграма 1:\n```python\nfrom robot import *\nwhile is_free_right():\n    paint()\n    move_right()\npaint()\n```\n\nПраграма 2:\n```python\nfrom robot import *\nwhile is_free_right():\n    paint()\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "У другой праграме апошняя клетка ля правай сцяны застанецца незафарбаванай, а ў першай зафарбуюцца ўсе клеткі калідора", "isCorrect": true },
+        { "text": "У другой праграме застанецца незафарбаванай самая першая клетка калідора", "isCorrect": false },
+        { "text": "Абедзве праграмы зафарбуюць аднолькавую колькасць клетак калідора", "isCorrect": false },
+        { "text": "У другой праграме Робат зробіць на адзін крок менш і не дойдзе да сцяны", "isCorrect": false }
+      ]
+    }
+  ]
+}

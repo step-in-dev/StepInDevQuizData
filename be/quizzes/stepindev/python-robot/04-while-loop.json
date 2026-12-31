@@ -1,0 +1,114 @@
+{
+  "id": "04-while-loop",
+  "title": "4. Цыкл «while»",
+  "source": "StepInDev: Вывучаем Python, кіруючы Робатам, урокі 8–9",
+  "questions": [
+    {
+      "prompt": "Выканана праграма для абстаноўкі на малюнку. На колькі клетак управа ссунецца Робат? У адказе запішыце толькі лік.\n\n```python\nfrom robot import *\nwhile is_wall_down():\n    move_right()\n```",
+      "image": "images/04-predict-while.png",
+      "type": "OpenText",
+      "acceptedAnswer": "4",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Лічыце, што радок `from robot import *` ужо запісаны. Расстаўце радкі праграмы ў правільным парадку, каб у абстаноўцы на малюнку зафарбаваць усе адзначаныя клеткі і прывесці Робата ў домік.",
+      "image": "images/04-order-while.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`while is_free_right():`" },
+        { "text": "    `paint()`" },
+        { "text": "    `move_right()`" },
+        { "text": "`move_down()`" }
+      ]
+    },
+    {
+      "prompt": "Вучань напісаў праграму, каб давесці Робата да доміка на малюнку, але пры выкананні Робат урэзаўся ў правую мяжу поля. У чым памылка?\n\n```python\nfrom robot import *\nwhile is_free_left():\n    move_right()\n```",
+      "image": "images/04-diagnose-while.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Правяраецца ўмова `is_free_left()` замест `is_free_right()`, таму ля правай сцяны цыкл не спыняецца", "isCorrect": true },
+        { "text": "Замест цыкла `while` тут можна выкарыстоўваць толькі цыкл `for`", "isCorrect": false },
+        { "text": "Перад цыклам `while` трэба абавязкова выклікаць каманду `paint()`", "isCorrect": false },
+        { "text": "Пасля `while is_free_left():` трэба прыбраць водступ у `move_right()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "У гарызантальным калідоры невядомай даўжыні Робат стаіць ля левай сцяны, а домік знаходзіцца ў самай правай клетцы. Перад цыклам ужо запісана `from robot import *`. Які радок трэба запісаць загалоўкам цыкла, каб Робат ішоў управа да сцяны?\n\n```python\nfrom robot import *\n# загаловак цыкла\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`while is_free_right():`", "isCorrect": true },
+        { "text": "`while is_wall_right():`", "isCorrect": false },
+        { "text": "`while is_free_left():`", "isCorrect": false },
+        { "text": "`for i in range(is_free_right()):`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Трэба напісаць адну праграму, якая прывядзе Робата да левага краю поля, але шырыня поля загадзя невядомая (можа быць 3 клеткі, а можа быць 12). Якую канструкцыю варта выбраць?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Цыкл `while` з умовай `is_free_left()` і камандай `move_left()`", "isCorrect": true },
+        { "text": "Цыкл `for i in range(12):` з камандай `move_left()`", "isCorrect": false },
+        { "text": "Цыкл `while` з умовай `is_wall_left()` і камандай `move_left()`", "isCorrect": false },
+        { "text": "Функцыю `def move():` з трыма камандамі `move_left()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Робат стаіць упрытык да верхняй сцяны (зверху няма праходу). Выканана праграма ніжэй. Ягор сцвярджае, што Робат усё роўна зробіць адзін крок уверх і ўрэжацца ў сцяну. Даша лічыць, што крок уверх не выканаецца ніводнага разу. Хто мае рацыю?\n\n```python\nfrom robot import *\nwhile is_free_up():\n    move_up()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Даша: умова цыкла `while` правяраецца перад кожным паўтарэннем, і пры адказе «Не» цела не выконваецца ніводнага разу", "isCorrect": true },
+        { "text": "Рацыю мае Ягор: любы цыкл `while` спачатку выконвае цела адзін раз, а потым правярае ўмову", "isCorrect": false },
+        { "text": "Абое памыляюцца: цыкл завісне і будзе правяраць сцяну бясконца", "isCorrect": false },
+        { "text": "Абое маюць рацыю: Робат ступіць уніз замест кроку ўверх", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце каманды-ўмовы з пытаннем, якое яны правяраюць.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`is_free_up()`", "match": "ці можна ступіць у суседнюю клетку зверху" },
+        { "text": "`is_wall_right()`", "match": "ці ёсць перашкода непасрэдна справа ад Робата" },
+        { "text": "`is_cell_painted()`", "match": "ці афарбаваная бягучая клетка пад Робатам" },
+        { "text": "`is_cell_not_painted()`", "match": "ці застаецца бягучая клетка чыстай (незафарбаванай)" }
+      ]
+    },
+    {
+      "prompt": "Выберыце ўсе праграмы, якія прывядуць Робата ў клетку з домікам у абедзвюх паказаных на малюнку абстаноўках.",
+      "image": "images/04-choose-while.png",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom robot import *\nwhile is_free_right():\n    move_right()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nwhile is_cell_painted():\n    move_right()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nwhile is_wall_right():\n    move_right()\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nfor i in range(4):\n    move_right()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Якое слова трэба запісаць на месцы пропуску, каб Робат ішоў улева да найбліжэйшай сцяны? У адказе запішыце толькі гэтае ключавое слова.\n\n```python\nfrom robot import *\n_____ is_free_left():\n    move_left()\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "while",
+      "points": 1
+    },
+    {
+      "prompt": "Робат стаіць на незафарбаванай клетцы ў пачатку доўгага калідора, дзе ўсе клеткі да канца не зафарбаваныя. Параўнайце дзве праграмы. Чым паводзіны другой праграмы адрозніваюцца ад першай?\n\nПраграма 1:\n```python\nfrom robot import *\nwhile is_free_right():\n    move_right()\n```\n\nПраграма 2:\n```python\nfrom robot import *\nwhile is_cell_not_painted():\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "У другой праграме Робат дойдзе да правай сцяны і ўрэжацца ў яе, бо апошняя клетка таксама не зафарбаваная", "isCorrect": true },
+        { "text": "Абедзве праграмы аднолькава спыняць Робата ў самай правай клетцы калідора", "isCorrect": false },
+        { "text": "У другой праграме Робат не зробіць ніводнага кроку і застанецца на месцы", "isCorrect": false },
+        { "text": "У другой праграме Робат па дарозе зафарбуе ўсе клеткі калідора", "isCorrect": false }
+      ]
+    }
+  ]
+}

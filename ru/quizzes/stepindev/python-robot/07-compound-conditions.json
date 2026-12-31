@@ -1,0 +1,114 @@
+{
+  "id": "07-compound-conditions",
+  "title": "7. Составные условия",
+  "source": "StepInDev: Учим Python, управляя Роботом, урок 16",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа для обстановки на рисунке. На сколько клеток вправо сместится Робот? В ответе запишите только число.\n\n```python\nfrom robot import *\nwhile is_wall_up() or is_wall_down():\n    move_right()\n```",
+      "image": "images/07-predict-compound.png",
+      "type": "OpenText",
+      "acceptedAnswer": "5",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from robot import *` уже записана. Начальная клетка закрашена, снизу от неё есть стена, а справа свободно и снизу от соседней правой клетки проход открыт. Расставьте строки программы в правильном порядке, чтобы при наличии закрашенной клетки и свободного пути справа Робот шагнул вправо, закрасил новую клетку, а затем спустился вниз.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`if is_cell_painted() and is_free_right():`" },
+        { "text": "    `move_right()`" },
+        { "text": "    `paint()`" },
+        { "text": "`move_down()`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу, чтобы довести Робота до домика в коридоре на рисунке, но Робот остановился раньше — в третьей клетке, где осталась только нижняя стена. В чём ошибка?\n\n```python\nfrom robot import *\nwhile is_wall_up() and is_wall_down():\n    move_right()\n```",
+      "image": "images/07-diagnose-compound.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Вместо `and` нужно использовать `or`, чтобы движение продолжалось при наличии хотя бы одной стены", "isCorrect": true },
+        { "text": "Вместо `while` нужно использовать краткую форму `if`", "isCorrect": false },
+        { "text": "Нужно поменять местами `is_wall_up()` и `is_wall_down()` вокруг слова `and`", "isCorrect": false },
+        { "text": "В теле цикла не хватает команды `paint()` перед `move_right()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В обстановке на рисунке уже записан цикл ниже. Какую одну команду нужно добавить после цикла (без отступа), чтобы Робот попал в клетку с домиком?\n\n```python\nfrom robot import *\nwhile is_wall_up() or is_wall_down():\n    move_right()\n```",
+      "image": "images/07-next-step-compound.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`move_down()`", "isCorrect": true },
+        { "text": "`move_up()`", "isCorrect": false },
+        { "text": "`move_right()`", "isCorrect": false },
+        { "text": "`move_left()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно закрасить клетку только тогда, когда она ещё не закрашена и одновременно справа от Робота есть стена. Какое составное условие подходит?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`is_cell_not_painted() and is_wall_right()`", "isCorrect": true },
+        { "text": "`is_cell_not_painted() or is_wall_right()`", "isCorrect": false },
+        { "text": "`is_cell_painted() and is_wall_right()`", "isCorrect": false },
+        { "text": "`is_cell_not_painted() and is_free_right()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Над Роботом есть стена, но текущая клетка не закрашена. Была выполнена программа ниже. Кира утверждает, что Робот шагнёт вправо, потому что `is_wall_up()` истинно. Женя возражает, что шаг не выполнится. Кто прав?\n\n```python\nfrom robot import *\nif is_wall_up() and is_cell_painted():\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Прав Женя: условие с `and` истинно только тогда, когда истинны обе его части", "isCorrect": true },
+        { "text": "Права Кира: для истинности `and` достаточно, чтобы выполнялась первая часть", "isCorrect": false },
+        { "text": "Оба ошибаются: `and` нельзя применять вместе с командой `is_cell_painted()`", "isCorrect": false },
+        { "text": "Оба правы: Робот сначала закрасит клетку, а потом шагнёт вправо", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте логические слова и виды составных условий с правилом их истинности.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`and`", "match": "соединяет условия так, что должны выполняться оба сразу" },
+        { "text": "`or`", "match": "соединяет условия так, что достаточно выполнения хотя бы одного" },
+        { "text": "`A and B` ложно", "match": "когда не выполняется хотя бы одна из двух частей" },
+        { "text": "`A or B` ложно", "match": "только когда не выполняется ни первая, ни вторая часть" }
+      ]
+    },
+    {
+      "prompt": "Выберите все составные условия, которые истинны для положения Робота на рисунке.",
+      "image": "images/07-choose-compound.png",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`is_wall_up() and is_cell_painted()`", "isCorrect": true },
+        { "text": "`is_wall_down() or is_free_right()`", "isCorrect": true },
+        { "text": "`is_wall_left() and is_free_up()`", "isCorrect": false },
+        { "text": "`is_wall_right() or is_cell_not_painted()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Какое слово нужно записать на месте пропуска, чтобы клетка закрашивалась, когда стена есть хотя бы с одной стороны — слева или справа? В ответе запишите только это слово.\n\n```python\nfrom robot import *\nif is_wall_left() _____ is_wall_right():\n    paint()\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "or",
+      "points": 1
+    },
+    {
+      "prompt": "Робот стоит на незакрашенной клетке, а сверху от него есть стена. Сравните две программы. Чем результат второй программы отличается от первой?\n\nПрограмма 1:\n```python\nfrom robot import *\nif is_cell_painted() and is_wall_up():\n    move_right()\n```\n\nПрограмма 2:\n```python\nfrom robot import *\nif is_cell_painted() or is_wall_up():\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Во второй программе Робот шагнёт вправо (так как `is_wall_up()` истинно), а в первой останется на месте", "isCorrect": true },
+        { "text": "Обе программы переместят Робота на одну клетку вправо", "isCorrect": false },
+        { "text": "В обеих программах Робот останется на месте, потому что клетка не закрашена", "isCorrect": false },
+        { "text": "Во второй программе Робот сделает два шага вправо вместо одного", "isCorrect": false }
+      ]
+    }
+  ]
+}

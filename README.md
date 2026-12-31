@@ -15,6 +15,8 @@
 
 | Файл релиза | Язык | Тип | Папки и состав |
 | --- | --- | --- | --- |
+| `stepindev-python-robot-ru-<version>.sidquiz` | `RU` | Тесты | 16 тестов (8 тем × 2 варианта): «StepInDev. Python с Роботом» (уроки 1, 3, 5, 8–9, 13, 15–16 и итоговый тест) |
+| `stepindev-python-robot-be-<version>.sidquiz` | `BE` | Тэсты | 16 тэстаў (8 тэм × 2 варыянты): «StepInDev. Python з Робатам» (урокі 1, 3, 5, 8–9, 13, 15–16 і выніковы тэст) |
 | `stepindev-python-turtle-ru-<version>.sidquiz` | `RU` | Тесты | 18 тестов (9 тем × 2 варианта): «StepInDev. Python с черепашкой» (уроки 1–10 и итоговый тест) |
 | `stepindev-python-turtle-be-<version>.sidquiz` | `BE` | Тэсты | 18 тэстаў (9 тэм × 2 варыянты): «StepInDev. Python з чарапашкай» (урокі 1–10 і выніковы тэст) |
 | `informatics-rb-crosswords-ru-<version>.sidcross` | `RU` | Кроссворды | 24 кроссворда: «Информатика 6 класс» (8), «Информатика 7 класс» (8), «Информатика 8 класс» (8) |

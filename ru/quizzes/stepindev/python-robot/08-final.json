@@ -1,0 +1,118 @@
+{
+  "id": "08-final",
+  "title": "8. Итоговый тест",
+  "source": "StepInDev: Учим Python, управляя Роботом, уроки 1, 3, 5, 8–9, 13, 15–16",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа для обстановки на рисунке. На сколько клеток вправо сместится Робот? В ответе запишите только число.\n\n```python\nfrom robot import *\nwhile is_wall_up() and is_cell_painted():\n    move_right()\n```",
+      "image": "images/08-predict-final.png",
+      "type": "OpenText",
+      "acceptedAnswer": "3",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from robot import *` уже записана. Расставьте строки программы в правильном порядке, чтобы описать функцию `paint_right`, которая сначала шагает на клетку вправо, а затем закрашивает новую клетку, и вызвать её.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`def paint_right():`" },
+        { "text": "    `move_right()`" },
+        { "text": "    `paint()`" },
+        { "text": "`paint_right()`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу для двух обстановок на рисунке, чтобы при свободном пути справа шагнуть вправо, а иначе — шагнуть вниз. Однако в обстановке `1` Робот сначала попадает в домик, а затем уходит на клетку ниже. В чём ошибка?\n\n```python\nfrom robot import *\nif is_free_right():\n    move_right()\nmove_down()\n```",
+      "image": "images/08-diagnose-final.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Не хватает `else:` и отступа перед `move_down()`, поэтому шаг вниз выполняется в обеих обстановках", "isCorrect": true },
+        { "text": "Условие `is_free_right()` нужно заменить на `is_wall_right()`", "isCorrect": false },
+        { "text": "Вместо конструкции `if` нужно использовать цикл `while is_free_right():`", "isCorrect": false },
+        { "text": "Команду `move_right()` нужно записать без отступа на одном уровне с `if`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В обстановке на рисунке уже выполнен цикл ниже: Робот дошёл до домика и закрасил первые четыре клетки, но последняя клетка с домиком осталась незакрашенной. Какую одну команду нужно добавить после цикла (без отступа), чтобы закрасить оставшуюся клетку?\n\n```python\nfrom robot import *\nwhile is_free_right():\n    paint()\n    move_right()\n```",
+      "image": "images/08-next-step-final.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`paint()`", "isCorrect": true },
+        { "text": "`move_right()`", "isCorrect": false },
+        { "text": "`move_left()`", "isCorrect": false },
+        { "text": "`is_cell_painted()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно написать одну программу, которая проведёт Робота вправо по коридору неизвестной длины до клетки, у которой нет стены ни сверху, ни снизу. Какая конструкция лучше всего подходит для этой задачи?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Цикл `while is_wall_up() or is_wall_down():` с командой `move_right()` в теле цикла", "isCorrect": true },
+        { "text": "Цикл `while is_wall_up() and is_wall_down():` с командой `move_right()` в теле цикла", "isCorrect": false },
+        { "text": "Цикл `for i in range(5):` с командой `move_right()` в теле цикла", "isCorrect": false },
+        { "text": "Краткая форма `if is_wall_up() or is_wall_down():` с командой `move_right()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа на свободном поле. Влад утверждает, что Робот сместится на `5` клеток вправо. Соня возражает, что смещение составит только `2` клетки вправо. Кто прав?\n\n```python\nfrom robot import *\n\ndef step3():\n    move_right()\n    move_right()\n    move_right()\n\nfor i in range(2):\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Права Соня: функция `step3()` ни разу не вызвана, поэтому выполнится только цикл `for` из двух шагов", "isCorrect": true },
+        { "text": "Прав Влад: сначала выполнятся команды из `def step3()`, а затем два шага в цикле `for`", "isCorrect": false },
+        { "text": "Оба ошибаются: программа завершится ошибкой, так как описанную функцию нельзя оставлять без вызова", "isCorrect": false },
+        { "text": "Оба правы: выполнится три шага из `step3()`, а цикл `for` пропустится", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте конструкции Python с их назначением в программах для Робота.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`def`", "match": "создаёт новую именованную группу команд для повторного вызова" },
+        { "text": "`for`", "match": "повторяет вложенные команды заранее известное число раз" },
+        { "text": "`while`", "match": "повторяет вложенные команды, пока истинно условие" },
+        { "text": "`if ... else`", "match": "выполняет ровно одну из двух альтернативных веток команд" },
+        { "text": "`and` / `or`", "match": "объединяют несколько команд-условий в одно составное условие" }
+      ]
+    },
+    {
+      "prompt": "Выберите все программы, после выполнения которых Робот на рисунке окажется в клетке с домиком без столкновения со стеной.",
+      "image": "images/08-choose-final.png",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom robot import *\nfor i in range(6):\n    move_right()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nwhile is_free_right():\n    move_right()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nfor i in range(7):\n    move_right()\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nif is_free_right():\n    move_right()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Какое число нужно записать на месте пропуска, чтобы на длинном свободном поле Робот сместился вправо ровно на `12` клеток? В ответе запишите только число.\n\n```python\nfrom robot import *\nfor i in range(_____):\n    move_right()\n    move_right()\n    move_right()\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "4",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Робот стоит в первой клетке горизонтального коридора из `4` клеток: у первой клетки стены есть сверху и снизу, у второй и третьей — только сверху, у четвёртой стен сверху и снизу нет. Сравните две программы. Чем итоговое положение Робота во второй программе отличается от первой?\n\nПрограмма 1:\n```python\nfrom robot import *\nwhile is_wall_up() and is_wall_down():\n    move_right()\n```\n\nПрограмма 2:\n```python\nfrom robot import *\nwhile is_wall_up() or is_wall_down():\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Во второй программе Робот сделает `3` шага и дойдёт до четвёртой клетки, а в первой остановится во второй клетке", "isCorrect": true },
+        { "text": "Обе программы одинаково доведут Робота до четвёртой клетки коридора", "isCorrect": false },
+        { "text": "Во второй программе Робот сделает `1` шаг, а в первой — `3` шага", "isCorrect": false },
+        { "text": "Во второй программе Робот врежется в правую границу коридора", "isCorrect": false }
+      ]
+    }
+  ]
+}

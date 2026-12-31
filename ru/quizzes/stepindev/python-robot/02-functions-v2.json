@@ -1,0 +1,113 @@
+{
+  "id": "02-functions-v2",
+  "title": "2. Функции — вариант 2",
+  "source": "StepInDev: Учим Python, управляя Роботом, урок 3",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа для обстановки на рисунке. Сколько всего команд перемещения (`move_down()` и `move_right()` вместе) выполнится? В ответе запишите только число.\n\n```python\nfrom robot import *\n\ndef move_down2():\n    move_down()\n    move_down()\n\nmove_down2()\nmove_right()\nmove_down2()\nmove_right()\nmove_down2()\n```",
+      "image": "images/02-predict-stairs-v2.png",
+      "type": "OpenText",
+      "acceptedAnswer": "8",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from robot import *` уже записана. Расставьте строки программы в правильном порядке, чтобы описать функцию `step_up_left`, которая сначала сдвигает Робота на клетку вверх, а затем на клетку влево, и вызвать её.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`def step_up_left():`" },
+        { "text": "    `move_up()`" },
+        { "text": "    `move_left()`" },
+        { "text": "`step_up_left()`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу с функцией, но Python сообщил об ошибке. В чём причина?\n\n```python\nfrom robot import *\n\ndef step_left()\n    move_left()\n    move_left()\n\nstep_left()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "В конце заголовка функции `def step_left()` пропущено двоеточие `:`", "isCorrect": true },
+        { "text": "Вызов `step_left()` нужно записать с тем же отступом, что и тело функции", "isCorrect": false },
+        { "text": "После слова `def` нельзя использовать имя с символом подчёркивания", "isCorrect": false },
+        { "text": "Функцию `step_left()` нужно вызвать минимум два раза, чтобы она сработала", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В обстановке на рисунке уже написана часть программы. Какую одну команду нужно добавить в конец, чтобы Робот оказался в клетке с домиком?\n\n```python\nfrom robot import *\n\ndef move_down3():\n    move_down()\n    move_down()\n    move_down()\n\nmove_down3()\nmove_right()\nmove_down3()\n```",
+      "image": "images/02-next-step-corridor-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`move_right()`", "isCorrect": true },
+        { "text": "`move_down()`", "isCorrect": false },
+        { "text": "`move_down3()`", "isCorrect": false },
+        { "text": "`move_up()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно создать собственную команду, которая перемещает Робота на четыре клетки вверх. Что обязательно должно стоять в строке заголовка такой функции?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Слово `def`, допустимое имя функции, пара круглых скобок `()` и двоеточие `:`", "isCorrect": true },
+        { "text": "Слово `import`, имя функции и точка с запятой `;` в конце строки", "isCorrect": false },
+        { "text": "Только имя функции и отступ в начале строки заголовка", "isCorrect": false },
+        { "text": "Слово `def`, число повторений в скобках и знак равно `=`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В программе нужно описать функцию `jump` и вызвать её. Ира говорит, что строкой без отступа после тела функции заканчивается её описание. Максим считает, что функция заканчивается только в конце всего файла. Кто прав?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Права Ира: первая строка без отступа показывает, что тело функции закончилось", "isCorrect": true },
+        { "text": "Прав Максим: все строки ниже `def` всегда относятся к функции до конца файла", "isCorrect": false },
+        { "text": "Оба ошибаются: конец функции в Python обязательно помечается словом `end`", "isCorrect": false },
+        { "text": "Оба правы: отступ нужен только в первой строке тела функции", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте части и правила работы с функцией `def go_down():` с их смыслом.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "тело функции", "match": "команды с отступом, объединённые под общим именем" },
+        { "text": "`go_down`", "match": "название, придуманное автором программы для новой команды" },
+        { "text": "`()`", "match": "круглые скобки, обязательные при описании и вызове" },
+        { "text": "ключевые слова", "match": "служебные слова Python (`def`, `import`, `from`), запрещённые как имена" }
+      ]
+    },
+    {
+      "prompt": "Отметьте все варианты, которые можно использовать в качестве имени новой функции в Python.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`walk_4`", "isCorrect": true },
+        { "text": "`turn_back`", "isCorrect": true },
+        { "text": "`def`", "isCorrect": false },
+        { "text": "`1_step`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "С какого ключевого слова в Python начинается описание любой новой функции? В ответе запишите только это слово.",
+      "type": "OpenText",
+      "acceptedAnswer": "def",
+      "points": 1
+    },
+    {
+      "prompt": "Сравните две программы для поля на рисунке. Чем результат выполнения второй программы отличается от первой?\n\nПрограмма 1:\n```python\nfrom robot import *\n\ndef down2():\n    move_down()\n    move_down()\n\ndown2()\ndown2()\n```\n\nПрограмма 2:\n```python\nfrom robot import *\n\ndef down2():\n    move_down()\nmove_down()\n\ndown2()\ndown2()\n```",
+      "image": "images/02-what-changed-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Во второй программе Робот сместится на `3` клетки вниз вместо `4`, так как вторая команда `move_down()` не входит в функцию", "isCorrect": true },
+        { "text": "В обеих программах Робот сместится на `4` клетки вниз, потому что число команд не изменилось", "isCorrect": false },
+        { "text": "Во второй программе Робот сместится на `5` клеток вниз и попадёт в домик", "isCorrect": false },
+        { "text": "Вторая программа завершится ошибкой, потому что внутри функции осталась только одна команда", "isCorrect": false }
+      ]
+    }
+  ]
+}

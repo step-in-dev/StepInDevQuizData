@@ -1,0 +1,115 @@
+{
+  "id": "03-for-loop-v2",
+  "title": "3. Цикл «for» — вариант 2",
+  "source": "StepInDev: Учим Python, управляя Роботом, урок 5",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа на длинном свободном поле. Сколько всего клеток окажется закрашено? В ответе запишите только число.\n\n```python\nfrom robot import *\nfor i in range(3):\n    paint()\n    move_down()\n    paint()\n    move_down()\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "6",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from robot import *` уже записана. Расставьте строки программы в правильном порядке, чтобы в вертикальном коридоре на рисунке закрасить только отмеченные клетки и привести Робота в домик.",
+      "image": "images/03-order-paint-v2.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`for i in range(4):`" },
+        { "text": "    `paint()`" },
+        { "text": "    `move_up()`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу для обстановки на рисунке, но Робот остановился на одну клетку выше домика, а клетка с домиком осталась незакрашенной. В чём ошибка?\n\n```python\nfrom robot import *\nfor i in range(4):\n    move_down()\n    paint()\n```",
+      "image": "images/03-diagnose-corridor-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "В `range(4)` указано на одно повторение меньше: для пяти отмеченных клеток нужно `range(5)`", "isCorrect": true },
+        { "text": "Команду `paint()` нужно поставить перед `move_down()` внутри цикла", "isCorrect": false },
+        { "text": "После `range(4)` в цикле `for` не нужно ставить двоеточие `:`", "isCorrect": false },
+        { "text": "В теле цикла `for` нельзя использовать одновременно перемещение и `paint()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно закрасить начальную клетку и ещё 4 клетки слева от неё, после чего остановиться на шестой клетке (не закрашивая её). Заголовок цикла уже написан:\n\n```python\nfrom robot import *\nfor i in range(5):\n```\n\nКакие строки нужно разместить в теле этого цикла?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\n    paint()\n    move_left()\n```", "isCorrect": true },
+        { "text": "```python\n    move_left()\n    paint()\n```", "isCorrect": false },
+        { "text": "```python\npaint()\nmove_left()\n```", "isCorrect": false },
+        { "text": "```python\n    paint()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В программе записано две команды в одной строке: `move_right(); paint()`. Зачем в такой записи поставлена точка с запятой `;`?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Она разделяет несколько команд, записанных в одной строке для компактности", "isCorrect": true },
+        { "text": "Она заставляет вторую команду повториться пять раз автоматически", "isCorrect": false },
+        { "text": "Она заменяет отступ внутри цикла `for`", "isCorrect": false },
+        { "text": "Без неё команда `move_right()` не работает даже на отдельной строке", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Была выполнена программа на свободном поле. Паша утверждает, что закрасятся `3` клетки, а Оля — что Python сообщит об ошибке. Кто прав?\n\n```python\nfrom robot import *\nfor i in range(3):\nmove_up()\npaint()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Права Оля: команды для повторения в теле цикла `for` обязательно записываются с отступом", "isCorrect": true },
+        { "text": "Прав Паша: Python сам понимает, что две строки после двоеточия относятся к циклу", "isCorrect": false },
+        { "text": "Оба ошибаются: цикл сработает и закрасит только одну клетку", "isCorrect": false },
+        { "text": "Оба правы: сначала возникнет предупреждение, а затем закрасятся три клетки", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте элементы кода с их ролью в программе с циклом `for`.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`range(7)`", "match": "указывает, сколько раз выполнится группа команд" },
+        { "text": "`:`", "match": "завершает заголовок цикла перед телом" },
+        { "text": "отступ", "match": "выделяет команды, которые должны повторяться" },
+        { "text": "`in`", "match": "связывает переменную цикла и `range(...)` в заголовке" }
+      ]
+    },
+    {
+      "prompt": "Выберите все программы без ошибок, после выполнения которых Робот на длинном свободном поле сместится ровно на `8` клеток вниз.",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom robot import *\nfor i in range(8):\n    move_down()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nfor i in range(4):\n    move_down()\n    move_down()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nfor i in range(4):\n    move_down()\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nfor in range(8):\n    move_down()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Какое число нужно записать на месте пропуска, чтобы в обстановке на рисунке закрасить все отмеченные клетки и дойти до домика? В ответе запишите только число.\n\n```python\nfrom robot import *\nfor i in range(_____):\n    move_up()\n    paint()\n```",
+      "image": "images/03-fill-gap-corridor-v2.png",
+      "type": "OpenText",
+      "acceptedAnswer": "6",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Сравните две программы на свободном горизонтальном коридоре. Чем закрашенные клетки во второй программе отличаются от первой?\n\nПрограмма 1:\n```python\nfrom robot import *\nfor i in range(3):\n    move_right()\n    paint()\n```\n\nПрограмма 2:\n```python\nfrom robot import *\nfor i in range(3):\n    paint()\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Во второй программе закрасится начальная клетка и две следующих, а последняя клетка с Роботом останется незакрашенной", "isCorrect": true },
+        { "text": "Во второй программе закрасятся на одну клетку больше, чем в первой", "isCorrect": false },
+        { "text": "Обе программы закрасят один и тот же набор из трёх клеток", "isCorrect": false },
+        { "text": "Во второй программе Робот останется на начальной клетке и не сдвинется вправо", "isCorrect": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "01-first-steps-v2",
+  "title": "1. Першыя крокі — варыянт 2",
+  "source": "StepInDev: Вывучаем Python, кіруючы Робатам, урок 1",
+  "questions": [
+    {
+      "prompt": "Выканана праграма на вялікім свабодным полі без унутраных сцен. На колькі клетак уніз ад пачатковага становішча апынецца Робат у выніку? У адказе запішыце толькі лік.\n\n```python\nfrom robot import *\nmove_down()\nmove_down()\nmove_down()\nmove_down()\nmove_up()\nmove_down()\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "4",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Лічыце, што радок `from robot import *` ужо запісаны. Расстаўце каманды ў правільнай паслядоўнасці, каб у абстаноўцы на малюнку Робат абышоў гарызантальную сцяну і прыйшоў у клетку з домікам.",
+      "image": "images/01-order-corridor-v2.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`move_left()`" },
+        { "text": "`move_down()`" },
+        { "text": "`move_right()`" }
+      ]
+    },
+    {
+      "prompt": "Вучань напісаў праграму, каб прывесці Робата ў клетку з домікам (гл. малюнак), але пры выкананні адбылася памылка сутыкнення са сцяной. У чым прычына?\n\n```python\nfrom robot import *\nmove_down()\nmove_down()\nmove_right()\nmove_down()\n```",
+      "image": "images/01-diagnose-wall-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Другая каманда `move_down()` спрабуе перамясціць Робата скрозь сцяну; ссунуцца ўправа камандай `move_right()` трэба раней", "isCorrect": true },
+        { "text": "Каманду `move_right()` нельга запісваць паміж дзвюма камандамі `move_down()`", "isCorrect": false },
+        { "text": "У пачатку праграмы трэба было спачатку выканаць каманду `move_up()`", "isCorrect": false },
+        { "text": "У канцы праграмы не хапае яшчэ адной каманды `move_right()` да клеткі з домікам", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "У абстаноўцы на малюнку ўжо выкананы каманды ніжэй. Якую адну каманду трэба дадаць наступнай, каб Робат апынуўся ў клетцы з домікам?\n\n```python\nfrom robot import *\nmove_left()\nmove_left()\nmove_down()\n```",
+      "image": "images/01-next-step-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`move_down()`", "isCorrect": true },
+        { "text": "`move_left()`", "isCorrect": false },
+        { "text": "`move_right()`", "isCorrect": false },
+        { "text": "`move_up()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Трэба напісаць мінімальную праграму, якая ссуне Робата роўна на адну клетку ўлева. Які запіс правільны?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom robot import *\nmove_left()\n```", "isCorrect": true },
+        { "text": "```python\nmove_left()\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nmove_left\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nleft()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Дзіма сцвярджае, што для кроку на дзве клеткі ўправа можна напісаць `move_right(2)`. Каця пярэчыць, што трэба выклікаць `move_right()` два разы запар. Хто мае рацыю?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Каця: каманда `move_right()` заўсёды ссоўвае Робата на адну клетку і выклікаецца без ліку ў дужках", "isCorrect": true },
+        { "text": "Рацыю мае Дзіма: лік у дужках каманды `move_right()` задае колькасць клетак за адзін крок", "isCorrect": false },
+        { "text": "Абое маюць рацыю: абодва спосабы перамесцяць Робата на дзве клеткі ўправа", "isCorrect": false },
+        { "text": "Абое памыляюцца: для дзвюх клетак існуе асобная ўбудаваная каманда `move_right2()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце каманды і элементы праграмы з іх прызначэннем.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`move_left()`", "match": "перасоўвае выканаўцу на адну суседнюю клетку налева" },
+        { "text": "`move_up()`", "match": "перасоўвае выканаўцу на адну суседнюю клетку ўверх" },
+        { "text": "`*`", "match": "абазначае падключэнне ўсіх каманд выканаўцы адразу" },
+        { "text": "`#`", "match": "пачынае тлумачэнне ў кодзе, якое Python прапускае" }
+      ]
+    },
+    {
+      "prompt": "Адзначце ўсе праграмы, пры выкананні якіх Робат у абстаноўцы на малюнку паспяхова дабярэцца да клеткі з домікам.",
+      "image": "images/01-choose-path-v2.png",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom robot import *\nmove_down()\nmove_down()\nmove_right()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nmove_right()\nmove_down()\nmove_down()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nmove_down()\nmove_right()\nmove_down()\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nmove_right()\nmove_down()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Якая каманда перамяшчае Робата на адну клетку ўверх? У адказе запішыце толькі назву каманды з дужкамі.",
+      "type": "OpenText",
+      "acceptedAnswer": "move_up()",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Text",
+        "additionalAcceptedAnswers": ["move_up"]
+      }
+    },
+    {
+      "prompt": "Параўнайце дзве праграмы на свабодным полі без сцен. Чым выніковае становішча Робата пасля другой праграмы адрозніваецца ад першай?\n\nПраграма 1:\n```python\nfrom robot import *\nmove_down()\nmove_right()\nmove_right()\n```\n\nПраграма 2:\n```python\nfrom robot import *\nmove_down()\nmove_left()\nmove_left()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "У другой праграме Робат апынецца ў тым жа радку, але на чатыры клеткі лявей, чым у першай", "isCorrect": true },
+        { "text": "У другой праграме Робат апынецца на дзве клеткі лявей, чым у першай", "isCorrect": false },
+        { "text": "У другой праграме Робат апынецца на дзве клеткі вышэй, чым у першай", "isCorrect": false },
+        { "text": "Абедзве праграмы перамесцяць Робата ў адну і тую ж клетку поля", "isCorrect": false }
+      ]
+    }
+  ]
+}

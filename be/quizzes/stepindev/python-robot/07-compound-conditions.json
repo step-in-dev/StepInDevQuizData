@@ -1,0 +1,114 @@
+{
+  "id": "07-compound-conditions",
+  "title": "7. Састаўныя ўмовы",
+  "source": "StepInDev: Вывучаем Python, кіруючы Робатам, урок 16",
+  "questions": [
+    {
+      "prompt": "Выканана праграма для абстаноўкі на малюнку. На колькі клетак управа ссунецца Робат? У адказе запішыце толькі лік.\n\n```python\nfrom robot import *\nwhile is_wall_up() or is_wall_down():\n    move_right()\n```",
+      "image": "images/07-predict-compound.png",
+      "type": "OpenText",
+      "acceptedAnswer": "5",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Лічыце, што радок `from robot import *` ужо запісаны. Пачатковая клетка зафарбавана, знізу ад яе ёсць сцяна, а справа свабодна і знізу ад суседняй правай клеткі праход адкрыты. Расстаўце радкі праграмы ў правільным парадку, каб пры наяўнасці зафарбаванай клеткі і свабоднага шляху справа Робат ступіў управа, зафарбаваў новую клетку, а потым спусціўся ўніз.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`if is_cell_painted() and is_free_right():`" },
+        { "text": "    `move_right()`" },
+        { "text": "    `paint()`" },
+        { "text": "`move_down()`" }
+      ]
+    },
+    {
+      "prompt": "Вучань напісаў праграму, каб давесці Робата да доміка ў калідоры на малюнку, але Робат спыніўся раней — у трэцяй клетцы, дзе засталася толькі ніжняя сцяна. У чым памылка?\n\n```python\nfrom robot import *\nwhile is_wall_up() and is_wall_down():\n    move_right()\n```",
+      "image": "images/07-diagnose-compound.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Замест `and` трэба выкарыстоўваць `or`, каб рух працягваўся пры наяўнасці хаця б адной сцяны", "isCorrect": true },
+        { "text": "Замест `while` трэба выкарыстоўваць кароткую форму `if`", "isCorrect": false },
+        { "text": "Трэба памяняць месцамі `is_wall_up()` і `is_wall_down()` вакол слова `and`", "isCorrect": false },
+        { "text": "У целе цыкла не хапае каманды `paint()` перад `move_right()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "У абстаноўцы на малюнку ўжо запісаны цыкл ніжэй. Якую адну каманду трэба дадаць пасля цыкла (без водступу), каб Робат трапіў у клетку з домікам?\n\n```python\nfrom robot import *\nwhile is_wall_up() or is_wall_down():\n    move_right()\n```",
+      "image": "images/07-next-step-compound.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`move_down()`", "isCorrect": true },
+        { "text": "`move_up()`", "isCorrect": false },
+        { "text": "`move_right()`", "isCorrect": false },
+        { "text": "`move_left()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Трэба зафарбаваць клетку толькі тады, калі яна яшчэ не зафарбавана і адначасова справа ад Робата ёсць сцяна. Якая састаўная ўмова падыходзіць?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`is_cell_not_painted() and is_wall_right()`", "isCorrect": true },
+        { "text": "`is_cell_not_painted() or is_wall_right()`", "isCorrect": false },
+        { "text": "`is_cell_painted() and is_wall_right()`", "isCorrect": false },
+        { "text": "`is_cell_not_painted() and is_free_right()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Над Робатам ёсць сцяна, але бягучая клетка не зафарбавана. Выканана праграма ніжэй. Кіра сцвярджае, што Робат ступіць управа, бо `is_wall_up()` ісцінная. Жэня пярэчыць, што крок не выканаецца. Хто мае рацыю?\n\n```python\nfrom robot import *\nif is_wall_up() and is_cell_painted():\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Жэня: умова з `and` ісцінная толькі тады, калі ісцінныя абедзве яе часткі", "isCorrect": true },
+        { "text": "Рацыю мае Кіра: для ісціннасці `and` дастаткова, каб выконвалася першая частка", "isCorrect": false },
+        { "text": "Абое памыляюцца: `and` нельга прымяняць разам з камандай `is_cell_painted()`", "isCorrect": false },
+        { "text": "Абое маюць рацыю: Робат спачатку зафарбуе клетку, а потым ступіць управа", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце лагічныя словы і віды састаўных умоў з правілам іх ісціннасці.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`and`", "match": "злучае ўмовы так, што павінны выконвацца абедзве адразу" },
+        { "text": "`or`", "match": "злучае ўмовы так, што дастаткова выканання хаця б адной" },
+        { "text": "`A and B` ілжыва", "match": "калі не выконваецца хаця б адна з дзвюх частак" },
+        { "text": "`A or B` ілжыва", "match": "толькі калі не выконваецца ні першая, ні другая частка" }
+      ]
+    },
+    {
+      "prompt": "Выберыце ўсе састаўныя ўмовы, якія ісцінныя для становішча Робата на малюнку.",
+      "image": "images/07-choose-compound.png",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`is_wall_up() and is_cell_painted()`", "isCorrect": true },
+        { "text": "`is_wall_down() or is_free_right()`", "isCorrect": true },
+        { "text": "`is_wall_left() and is_free_up()`", "isCorrect": false },
+        { "text": "`is_wall_right() or is_cell_not_painted()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Якое слова трэба запісаць на месцы пропуску, каб клетка зафарбоўвалася, калі сцяна ёсць хаця б з аднаго боку — злева або справа? У адказе запішыце толькі гэтае слова.\n\n```python\nfrom robot import *\nif is_wall_left() _____ is_wall_right():\n    paint()\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "or",
+      "points": 1
+    },
+    {
+      "prompt": "Робат стаіць на незафарбаванай клетцы, а зверху ад яго ёсць сцяна. Параўнайце дзве праграмы. Чым вынік другой праграмы адрозніваецца ад першай?\n\nПраграма 1:\n```python\nfrom robot import *\nif is_cell_painted() and is_wall_up():\n    move_right()\n```\n\nПраграма 2:\n```python\nfrom robot import *\nif is_cell_painted() or is_wall_up():\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "У другой праграме Робат ступіць управа (бо `is_wall_up()` ісцінная), а ў першай застанецца на месцы", "isCorrect": true },
+        { "text": "Абедзве праграмы перамесцяць Робата на адну клетку ўправа", "isCorrect": false },
+        { "text": "У абедзвюх праграмах Робат застанецца на месцы, бо клетка не зафарбавана", "isCorrect": false },
+        { "text": "У другой праграме Робат зробіць два крокі ўправа замест аднаго", "isCorrect": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "06-if-else",
+  "title": "6. «if» и «else»",
+  "source": "StepInDev: Учим Python, управляя Роботом, урок 15",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа для обстановки на рисунке. Сколько клеток окажется закрашено в итоге? В ответе запишите только число.\n\n```python\nfrom robot import *\nif is_free_right():\n    move_right()\n    paint()\nelse:\n    move_left()\n    paint()\n    move_left()\n    paint()\n```",
+      "image": "images/06-predict-ifelse.png",
+      "type": "OpenText",
+      "acceptedAnswer": "2",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from robot import *` уже записана. Расставьте строки программы в правильном порядке, чтобы в обеих обстановках на рисунке Робот оказался в клетке с домиком.",
+      "image": "images/06-order-ifelse.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`if is_free_right():`" },
+        { "text": "    `move_right()`" },
+        { "text": "`else:`" },
+        { "text": "    `move_left()`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу для двух обстановок на рисунке, но Python сообщил о синтаксической ошибке. В чём причина?\n\n```python\nfrom robot import *\nif is_cell_painted():\n    move_right()\nelse is_cell_not_painted():\n    move_left()\n```",
+      "image": "images/06-diagnose-ifelse.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "После слова `else` нельзя писать условие — нужно указать просто `else:`", "isCorrect": true },
+        { "text": "Слово `else` нужно записать с тем же отступом, что и `move_right()`", "isCorrect": false },
+        { "text": "Условие `is_cell_painted()` нельзя использовать в полной форме `if`", "isCorrect": false },
+        { "text": "В ветке `else` нельзя размещать команду `move_left()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно сдвинуть Робота вверх, если сверху свободно, а иначе — сдвинуть его вниз. Начало программы уже записано:\n\n```python\nfrom robot import *\nif is_free_up():\n    move_up()\n```\n\nКакие строки нужно дописать, чтобы завершить полную форму конструкции `if`?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nelse:\n    move_down()\n```", "isCorrect": true },
+        { "text": "```python\n    else:\n        move_down()\n```", "isCorrect": false },
+        { "text": "```python\nelse\n    move_down()\n```", "isCorrect": false },
+        { "text": "```python\nelse:\nmove_down()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В зависимости от того, закрашена ли клетка под Роботом, программа должна выполнить ровно одно из двух действий: либо шагнуть вверх, либо шагнуть вниз. Какая конструкция подходит лучше всего?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Полная форма `if is_cell_painted(): ... else: ...`", "isCorrect": true },
+        { "text": "Цикл `for i in range(2):` с обеими командами перемещения", "isCorrect": false },
+        { "text": "Краткая форма `if` только с веткой `move_up()`", "isCorrect": false },
+        { "text": "Цикл `while is_cell_painted():` с командой `move_up()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Робот стоит на закрашенной клетке (сверху и снизу свободно). Была выполнена программа ниже. Денис утверждает, что Робот сначала шагнёт вверх, а потом — вниз. Алина возражает, что выполнится только шаг вверх. Кто прав?\n\n```python\nfrom robot import *\nif is_cell_painted():\n    move_up()\nelse:\n    move_down()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Права Алина: при истинном условии выполняется только первая ветка, а ветка `else` пропускается", "isCorrect": true },
+        { "text": "Прав Денис: после выполнения ветки `if` Python всегда переходит к ветке `else`", "isCorrect": false },
+        { "text": "Оба ошибаются: выполнится только ветка `else`, потому что она записана последней", "isCorrect": false },
+        { "text": "Оба правы: в ветке `if` выполняется `move_up()`, а `else` возвращает Робота назад", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте части полной формы конструкции `if` с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`if условие:`", "match": "заголовок, проверяющий условие для выбора ветки" },
+        { "text": "ветка после `if`", "match": "группа команд, выполняемая только при истинном условии" },
+        { "text": "`else:`", "match": "заголовок альтернативной ветки без собственного условия" },
+        { "text": "ветка после `else`", "match": "группа команд, выполняемая только при ложном условии" }
+      ]
+    },
+    {
+      "prompt": "Выберите все программы, которые приведут Робота в клетку с домиком в обеих показанных на рисунке обстановках.",
+      "image": "images/06-choose-ifelse.png",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom robot import *\nif is_free_right():\n    move_right()\nelse:\n    move_left()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nif is_wall_right():\n    move_left()\nelse:\n    move_right()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nif is_wall_left():\n    move_left()\nelse:\n    move_right()\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nif is_free_right():\n    move_right()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Какое ключевое слово нужно записать на месте пропуска, чтобы при ложном условии выполнилась команда `move_down()`? В ответе запишите только это слово.\n\n```python\nfrom robot import *\nif is_free_up():\n    move_up()\n_____:\n    move_down()\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "else",
+      "points": 1
+    },
+    {
+      "prompt": "Робот стоит на закрашенной клетке, а справа от него свободная незакрашенная клетка. Сравните две программы. Чем результат второй программы отличается от первой?\n\nПрограмма 1:\n```python\nfrom robot import *\nif is_cell_painted():\n    move_right()\nelse:\n    paint()\n```\n\nПрограмма 2:\n```python\nfrom robot import *\nif is_cell_painted():\n    move_right()\npaint()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Во второй программе Робот шагнёт вправо и закрасит новую клетку, а в первой только шагнёт вправо", "isCorrect": true },
+        { "text": "Обе программы выполнят одно и то же: шаг вправо без закрашивания", "isCorrect": false },
+        { "text": "Во второй программе Робот останется на месте и не шагнёт вправо", "isCorrect": false },
+        { "text": "В первой программе закрасятся обе клетки, а во второй — только правая", "isCorrect": false }
+      ]
+    }
+  ]
+}

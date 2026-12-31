@@ -1,0 +1,114 @@
+{
+  "id": "06-if-else-v2",
+  "title": "6. «if» и «else» — вариант 2",
+  "source": "StepInDev: Учим Python, управляя Роботом, урок 15",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа для обстановки на рисунке. Сколько клеток окажется закрашено в итоге? В ответе запишите только число.\n\n```python\nfrom robot import *\nif is_free_up():\n    paint()\n    move_up()\n    paint()\n    move_up()\n    paint()\nelse:\n    move_down()\n    paint()\n```",
+      "image": "images/06-predict-ifelse-v2.png",
+      "type": "OpenText",
+      "acceptedAnswer": "3",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from robot import *` уже записана. Расставьте строки программы в правильном порядке, чтобы в обеих вертикальных обстановках на рисунке Робот перешёл в клетку с домиком.",
+      "image": "images/06-order-ifelse-v2.png",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`if is_free_down():`" },
+        { "text": "    `move_down()`" },
+        { "text": "`else:`" },
+        { "text": "    `move_up()`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу для двух обстановок на рисунке, но Python сообщил о синтаксической ошибке. В чём причина?\n\n```python\nfrom robot import *\nif is_wall_down():\n    move_up()\nelse is_wall_up():\n    move_down()\n```",
+      "image": "images/06-diagnose-ifelse-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "После `else` указано условие `is_wall_up()`, хотя нужно писать просто `else:`", "isCorrect": true },
+        { "text": "В строке `if is_wall_down():` нельзя использовать проверку стены", "isCorrect": false },
+        { "text": "Команду `move_down()` нужно записать без отступа после `else`", "isCorrect": false },
+        { "text": "Слово `else` всегда должно стоять раньше слова `if`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно закрасить клетку, если слева есть стена, а иначе — шагнуть влево. Начало программы уже записано:\n\n```python\nfrom robot import *\nif is_wall_left():\n    paint()\n```\n\nКакие строки нужно дописать, чтобы завершить полную форму конструкции `if`?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nelse:\n    move_left()\n```", "isCorrect": true },
+        { "text": "```python\n    else:\n        move_left()\n```", "isCorrect": false },
+        { "text": "```python\nelse is_free_left():\n    move_left()\n```", "isCorrect": false },
+        { "text": "```python\nelse:\nmove_left()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В программе нужно выбрать один из двух путей: если снизу стена — пойти вправо, иначе — пойти вниз. Какое оформление отступов и двоеточий верно?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Слова `if` и `else:` записаны на одном уровне без отступа, оба с двоеточием, а команды в обеих ветках — с отступом", "isCorrect": true },
+        { "text": "Слово `else:` записывается с отступом внутри ветки `if`, а двоеточие ставится только после `if`", "isCorrect": false },
+        { "text": "Двоеточие ставится после `if`, а после `else` и перед вложенными командами отступ не нужен", "isCorrect": false },
+        { "text": "В ветке `if` команды идут с отступом, а в ветке `else:` — без отступа", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Робот стоит на незакрашенной клетке (слева и справа свободно). Была выполнена программа ниже. Максим считает, что Робот сместится на одну клетку влево. Рита утверждает, что Робот останется на месте. Кто прав?\n\n```python\nfrom robot import *\nif is_cell_painted():\n    move_right()\nelse:\n    move_left()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Прав Максим: условие `is_cell_painted()` ложно, поэтому выполнится ветка `else` с командой `move_left()`", "isCorrect": true },
+        { "text": "Права Рита: если условие `if` ложно, обе ветки пропускаются", "isCorrect": false },
+        { "text": "Оба ошибаются: Робот сначала шагнёт вправо, а потом влево", "isCorrect": false },
+        { "text": "Оба правы: ветка `else` работает только когда клетка закрашена", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте элементы кода и ситуации с результатом работы полной формы `if ... else`.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "полная форма `if`", "match": "выбирает для выполнения ровно одну из двух веток команд" },
+        { "text": "условие истинно", "match": "выполняется первая группа команд, а вторая игнорируется" },
+        { "text": "условие ложно", "match": "первая группа команд пропускается и запускается блок после `else:`" },
+        { "text": "`:` после `else`", "match": "обязательный знак перед командами альтернативной ветки" }
+      ]
+    },
+    {
+      "prompt": "Отметьте все программы, после выполнения которых Робот окажется в клетке с домиком в обеих показанных на рисунке обстановках.",
+      "image": "images/06-choose-ifelse-v2.png",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\nfrom robot import *\nif is_cell_painted():\n    move_right()\nelse:\n    move_left()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nif is_cell_not_painted():\n    move_left()\nelse:\n    move_right()\n```", "isCorrect": true },
+        { "text": "```python\nfrom robot import *\nif is_cell_painted():\n    move_left()\nelse:\n    move_right()\n```", "isCorrect": false },
+        { "text": "```python\nfrom robot import *\nif is_cell_not_painted():\n    move_left()\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Какого символа не хватает в конце третьей строки программы? В ответе запишите только этот символ.\n\n```python\nfrom robot import *\nif is_free_left():\n    move_left()\nelse_____\n    move_right()\n```",
+      "type": "OpenText",
+      "acceptedAnswer": ":",
+      "points": 1
+    },
+    {
+      "prompt": "Робот стоит на незакрашенной клетке, а сверху от него свободная клетка. Сравните две программы. Чем результат второй программы отличается от первой?\n\nПрограмма 1:\n```python\nfrom robot import *\nif is_free_up():\n    move_up()\nelse:\n    paint()\n```\n\nПрограмма 2:\n```python\nfrom robot import *\nif is_wall_up():\n    move_up()\nelse:\n    paint()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Во второй программе Робот останется на месте и закрасит стартовую клетку, а в первой — шагнёт вверх без закрашивания", "isCorrect": true },
+        { "text": "Во второй программе Робот врежется в верхнюю стену, а в первой — закрасит клетку", "isCorrect": false },
+        { "text": "Обе программы выполнят одинаковое действие — шаг вверх", "isCorrect": false },
+        { "text": "Во второй программе Робот шагнёт вверх и сразу закрасит новую клетку", "isCorrect": false }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "07-compound-conditions-v2",
+  "title": "7. Составные условия — вариант 2",
+  "source": "StepInDev: Учим Python, управляя Роботом, урок 16",
+  "questions": [
+    {
+      "prompt": "Была выполнена программа для обстановки на рисунке. На сколько клеток вниз сместится Робот? В ответе запишите только число.\n\n```python\nfrom robot import *\nwhile is_wall_left() and is_wall_right():\n    move_down()\n```",
+      "image": "images/07-predict-compound-v2.png",
+      "type": "OpenText",
+      "acceptedAnswer": "4",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Numeric"
+      }
+    },
+    {
+      "prompt": "Считайте, что строка `from robot import *` уже записана. Начальная клетка не закрашена, справа от неё есть стена, а снизу свободно и справа от нижней клетки проход открыт. Расставьте строки программы в правильном порядке, чтобы при наличии стены сверху или справа Робот шагнул вниз, закрасил новую клетку, а затем шагнул вправо.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`if is_wall_up() or is_wall_right():`" },
+        { "text": "    `move_down()`" },
+        { "text": "    `paint()`" },
+        { "text": "`move_right()`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу, чтобы довести Робота до домика на рисунке (где справа пропадает стена), но Робот проскочил мимо домика и остановился в самой нижней клетке. В чём ошибка?\n\n```python\nfrom robot import *\nwhile is_wall_left() or is_wall_right():\n    move_down()\n```",
+      "image": "images/07-diagnose-compound-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Вместо `or` нужно использовать `and`, чтобы движение остановилось сразу после исчезновения правой стены", "isCorrect": true },
+        { "text": "Нужно заменить `move_down()` на `move_right()` внутри цикла", "isCorrect": false },
+        { "text": "Вместо `while` нужно использовать `for i in range(5):`", "isCorrect": false },
+        { "text": "Нужно поменять местами `is_wall_left()` и `is_wall_right()` вокруг `or`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "В обстановке на рисунке уже записан цикл ниже. Какую одну команду нужно добавить после цикла (без отступа), чтобы Робот попал в клетку с домиком?\n\n```python\nfrom robot import *\nwhile is_wall_left() and is_wall_right():\n    move_down()\n```",
+      "image": "images/07-next-step-compound-v2.png",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`move_right()`", "isCorrect": true },
+        { "text": "`move_left()`", "isCorrect": false },
+        { "text": "`move_down()`", "isCorrect": false },
+        { "text": "`move_up()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно двигать Робота влево до тех пор, пока слева свободно и текущая клетка ещё не закрашена. Какой заголовок цикла `while` подойдёт?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`while is_free_left() and is_cell_not_painted():`", "isCorrect": true },
+        { "text": "`while is_free_left() or is_cell_not_painted():`", "isCorrect": false },
+        { "text": "`while is_wall_left() and is_cell_not_painted():`", "isCorrect": false },
+        { "text": "`while is_free_left() and is_cell_painted():`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Слева от Робота нет стены, а справа стена есть. Была выполнена программа ниже. Тимур считает, что клетка закрасится. Вика утверждает, что клетка останется незакрашенной, так как первое условие ложно. Кто прав?\n\n```python\nfrom robot import *\nif is_wall_left() or is_wall_right():\n    paint()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Прав Тимур: для истинности `or` достаточно, чтобы выполнялась хотя бы одна часть условия", "isCorrect": true },
+        { "text": "Права Вика: если первая часть перед `or` ложна, всё условие считается ложным", "isCorrect": false },
+        { "text": "Оба ошибаются: `or` можно использовать только в цикле `while`, но не в `if`", "isCorrect": false },
+        { "text": "Оба правы: клетка закрасится, только если стены есть с обеих сторон", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте примеры составных условий со смыслом их проверки.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`is_wall_up() and is_wall_down()`", "match": "стены есть одновременно и сверху, и снизу" },
+        { "text": "`is_wall_up() or is_wall_down()`", "match": "стена есть хотя бы сверху или снизу" },
+        { "text": "`is_free_right() and is_cell_painted()`", "match": "справа открыт проход и текущая клетка закрашена" },
+        { "text": "`is_free_left() or is_free_right()`", "match": "можно шагнуть хотя бы влево или вправо" }
+      ]
+    },
+    {
+      "prompt": "Отметьте все составные условия, которые дают истинный результат в показанной на рисунке обстановке.",
+      "image": "images/07-choose-compound-v2.png",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`is_wall_down() and is_cell_not_painted()`", "isCorrect": true },
+        { "text": "`is_cell_painted() or is_free_up()`", "isCorrect": true },
+        { "text": "`is_wall_right() and is_wall_left()`", "isCorrect": false },
+        { "text": "`is_free_down() or is_cell_painted()`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Какое слово нужно записать на месте пропуска, чтобы Робот шёл вверх только пока сверху свободно и при этом текущая клетка закрашена? В ответе запишите только это слово.\n\n```python\nfrom robot import *\nwhile is_free_up() _____ is_cell_painted():\n    move_up()\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "and",
+      "points": 1
+    },
+    {
+      "prompt": "Робот стоит в коридоре, где в первой клетке стены есть сверху и снизу, во второй — только сверху, а в третьей стен нет вообще. Сравните две программы. Чем итоговое положение Робота во второй программе отличается от первой?\n\nПрограмма 1:\n```python\nfrom robot import *\nwhile is_wall_up() and is_wall_down():\n    move_right()\n```\n\nПрограмма 2:\n```python\nfrom robot import *\nwhile is_wall_up() or is_wall_down():\n    move_right()\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Во второй программе Робот сделает `2` шага и дойдёт до третьей клетки, а в первой остановится на второй клетке", "isCorrect": true },
+        { "text": "Обе программы остановят Робота в третьей клетке коридора", "isCorrect": false },
+        { "text": "Во второй программе Робот сделает только `1` шаг, а в первой — `2` шага", "isCorrect": false },
+        { "text": "В первой программе Робот не сдвинется с места, а во второй сделает `1` шаг", "isCorrect": false }
+      ]
+    }
+  ]
+}

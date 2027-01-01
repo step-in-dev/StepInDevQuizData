@@ -79,14 +79,14 @@
       ]
     },
     {
-      "prompt": "У зменнай `x` захоўваецца цэлы лік. Выберыце ўсе выразы Python, якія правільна вылічваюць суму пятай і трэцяй ступеняў ліку `x`.",
+      "prompt": "У зменных `a` і `b` захоўваюцца ненулявыя лікі. Выберыце ўсе выразы Python, якія правільна вылічваюць дроб, дзе ў лічніку сума квадратаў `a` і `b`, а ў назоўніку іх здабытак.",
       "type": "MultipleChoice",
       "points": 1,
       "choices": [
-        { "text": "`x ** 5 + x ** 3`", "isCorrect": true },
-        { "text": "`x ** 3 + x ** 5`", "isCorrect": true },
-        { "text": "`x * 5 + x * 3`", "isCorrect": false },
-        { "text": "`x ** (5 + 3)`", "isCorrect": false }
+        { "text": "`(a ** 2 + b ** 2) / (a * b)`", "isCorrect": true },
+        { "text": "`(a * a + b * b) / (a * b)`", "isCorrect": true },
+        { "text": "`(a ** 2 + b ** 2) / a * b`", "isCorrect": false },
+        { "text": "`a ** 2 + b ** 2 / (a * b)`", "isCorrect": false }
       ]
     },
     {

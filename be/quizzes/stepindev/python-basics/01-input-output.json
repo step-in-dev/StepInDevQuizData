@@ -83,7 +83,7 @@
       "points": 1,
       "choices": [
         { "text": "```python\ns = input()\nprint(\"Прывітанне\")\nprint(s)\n```", "isCorrect": true },
-        { "text": "```python\nprint(\"Прывітанне\")\ns = input()\nprint(s)\n```", "isCorrect": true },
+        { "text": "```python\ns = input()\nword = \"Прывітанне\"\nprint(word)\nprint(s)\n```", "isCorrect": true },
         { "text": "```python\ns = input()\nprint(\"Прывітанне\", s)\n```", "isCorrect": false },
         { "text": "```python\ns = input()\nprint(s)\nprint(\"Прывітанне\")\n```", "isCorrect": false }
       ]

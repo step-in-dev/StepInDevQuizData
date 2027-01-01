@@ -79,14 +79,14 @@
       ]
     },
     {
-      "prompt": "В переменной `x` хранится целое число. Выберите все выражения Python, которые верно вычисляют сумму пятой и третьей степеней числа `x`.",
+      "prompt": "В переменных `a` и `b` хранятся ненулевые числа. Выберите все выражения Python, которые верно вычисляют дробь, где в числителе сумма квадратов `a` и `b`, а в знаменателе их произведение.",
       "type": "MultipleChoice",
       "points": 1,
       "choices": [
-        { "text": "`x ** 5 + x ** 3`", "isCorrect": true },
-        { "text": "`x ** 3 + x ** 5`", "isCorrect": true },
-        { "text": "`x * 5 + x * 3`", "isCorrect": false },
-        { "text": "`x ** (5 + 3)`", "isCorrect": false }
+        { "text": "`(a ** 2 + b ** 2) / (a * b)`", "isCorrect": true },
+        { "text": "`(a * a + b * b) / (a * b)`", "isCorrect": true },
+        { "text": "`(a ** 2 + b ** 2) / a * b`", "isCorrect": false },
+        { "text": "`a ** 2 + b ** 2 / (a * b)`", "isCorrect": false }
       ]
     },
     {

@@ -1,0 +1,112 @@
+{
+  "id": "01-input-output-v2",
+  "title": "1. Ввод и вывод — вариант 2",
+  "source": "StepInDev: Основы Python, урок 1",
+  "questions": [
+    {
+      "prompt": "Что выведет программа, если ввести строку `Сосна`? В ответе запишите точный вывод программы (с учётом пробелов и переносов строк).\n\n```python\ntree = input()\nprint(tree)\nprint(\"Дерево:\", tree)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "Сосна\nДерево: Сосна",
+      "points": 1,
+      "openTextRule": {
+        "mode": "ProgramOutput"
+      }
+    },
+    {
+      "prompt": "Расставьте строки программы в правильном порядке, чтобы ввести слово в переменную `word`, вывести его дважды в одной строке через пробел, а на следующей строке вывести `Готово!`.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`word = input()`" },
+        { "text": "`print(word, word)`" },
+        { "text": "`print(\"Готово!\")`" }
+      ]
+    },
+    {
+      "prompt": "Ученик написал программу, чтобы сохранить введённую строку в переменную `title` и вывести её на экран, но при запуске возникла синтаксическая ошибка. В чём причина?\n\n```python\ninput() = title\nprint(title)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Имя переменной должно стоять слева от знака `=`, а вызов `input()` — справа", "isCorrect": true },
+        { "text": "После имени переменной `title` при присваивании нужно поставить двоеточие", "isCorrect": false },
+        { "text": "В одной программе нельзя вызывать `input()` и `print()` на соседних строках", "isCorrect": false },
+        { "text": "При выводе переменной в `print(title)` её имя обязательно нужно брать в кавычки", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Нужно написать программу, которая считывает два слова (сначала цвет, затем предмет) и выводит сначала второе слово, а на следующей строке — первое. Первые три строки уже написаны. Какую строку нужно добавить следующей?\n\n```python\ncolor = input()\nitem = input()\nprint(item)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`print(color)`", "isCorrect": true },
+        { "text": "`print(item)`", "isCorrect": false },
+        { "text": "`print(color, item)`", "isCorrect": false },
+        { "text": "`print(item, color)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Для хранения результата игры ученик хочет завести переменную. Какое имя переменной допустимо в Python?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`game_score`", "isCorrect": true },
+        { "text": "`2score`", "isCorrect": false },
+        { "text": "`import`", "isCorrect": false },
+        { "text": "`game-score`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Кирилл утверждает, что текст в функции `print` можно записывать только в двойных кавычках (`print(\"Привет\")`). Лена возражает, что одинарные кавычки (`print('Привет')`) тоже допустимы и дадут тот же вывод. Кто прав?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Права Лена: текст в Python можно заключать и в одинарные, и в двойные кавычки", "isCorrect": true },
+        { "text": "Прав Кирилл: одинарные кавычки в Python подходят только для имён переменных", "isCorrect": false },
+        { "text": "Оба правы: одинарные кавычки работают, но при выводе печатаются на экране", "isCorrect": false },
+        { "text": "Оба ошибаются: в Python текст внутри `print` записывают вообще без кавычек", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Сопоставьте элементы языка Python с их назначением.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`print()`", "match": "выводит текст или числа на экран" },
+        { "text": "`input()`", "match": "получает очередную строку текста со входа" },
+        { "text": "`,`", "match": "разделяет значения в `print()` для вывода в одной строке" },
+        { "text": "`()`", "match": "ставятся после имени встроенной функции при её вызове" }
+      ]
+    },
+    {
+      "prompt": "На вход подаётся строка `Кот`. Выберите все программы, которые выведут одну строку `Кот Кот` (два слова через один пробел).",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\npet = input()\nprint(pet, pet)\n```", "isCorrect": true },
+        { "text": "```python\na = input()\nb = a\nprint(a, b)\n```", "isCorrect": true },
+        { "text": "```python\npet = input()\nprint(pet)\nprint(pet)\n```", "isCorrect": false },
+        { "text": "```python\npet = input()\nprint(\"pet\", pet)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "На вход в первой строке подаётся `Зима`, во второй — `Весна`. Программа должна вывести `Зима` на первой строке и `Весна` на второй. Какое имя переменной нужно записать на месте пропуска? В ответе запишите только имя переменной.\n\n```python\nfirst = input()\nsecond = input()\nprint(first)\nprint(___)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "second",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Text"
+      }
+    },
+    {
+      "prompt": "Сравните две программы, если на вход подаётся строка `Снег`. Чем вывод второй программы отличается от вывода первой?\n\nПрограмма 1:\n```python\nw = input()\nprint(\"Слово:\", w)\n```\n\nПрограмма 2:\n```python\nw = input()\nprint(\"Слово:\", \"w\")\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Вторая вместо введённого слова выведет букву `w` после двоеточия", "isCorrect": true },
+        { "text": "Вторая выведет слово `Снег` без пробела сразу после двоеточия", "isCorrect": false },
+        { "text": "Вторая выведет `Слово:` и `Снег` на двух разных строках экрана", "isCorrect": false },
+        { "text": "Вторая завершится с ошибкой, так как в `print` нельзя писать две строки", "isCorrect": false }
+      ]
+    }
+  ]
+}

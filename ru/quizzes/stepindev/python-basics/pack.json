@@ -1,0 +1,10 @@
+{
+  "id": "stepindev-python-basics",
+  "lang": "ru",
+  "kind": "quiz",
+  "folder": "StepInDev. Основы Python",
+  "title": "Основы Python",
+  "description": "6 тестов (3 темы по 2 варианта) по курсу StepInDev «Основы Python» (уроки 1–5).",
+  "source": "StepInDev: Основы Python",
+  "publish": true
+}

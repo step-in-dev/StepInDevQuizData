@@ -1,0 +1,112 @@
+{
+  "id": "01-input-output-v2",
+  "title": "1. Увод і вывад — варыянт 2",
+  "source": "StepInDev: Асновы Python, урок 1",
+  "questions": [
+    {
+      "prompt": "Што выведзе праграма, калі ўвесці радок `Сасна`? У адказе запішыце дакладны вывад праграмы (з улікам прабелаў і пераносаў радкоў).\n\n```python\ntree = input()\nprint(tree)\nprint(\"Дрэва:\", tree)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "Сасна\nДрэва: Сасна",
+      "points": 1,
+      "openTextRule": {
+        "mode": "ProgramOutput"
+      }
+    },
+    {
+      "prompt": "Расстаўце радкі праграмы ў правільным парадку, каб увесці слова ў зменную `word`, вывесці яго двойчы ў адным радку праз прабел, а на наступным радку вывесці `Гатова!`.",
+      "type": "Order",
+      "points": 1,
+      "choices": [
+        { "text": "`word = input()`" },
+        { "text": "`print(word, word)`" },
+        { "text": "`print(\"Гатова!\")`" }
+      ]
+    },
+    {
+      "prompt": "Вучань напісаў праграму, каб захаваць уведзены радок у зменную `title` і вывесці яго на экран, але пры запуску ўзнікла сінтаксічная памылка. У чым прычына?\n\n```python\ninput() = title\nprint(title)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Імя зменнай павінна стаяць злева ад знака `=`, а выклік `input()` — справа", "isCorrect": true },
+        { "text": "Пасля імя зменнай `title` пры прысваенні трэба паставіць двукроп’е", "isCorrect": false },
+        { "text": "У адной праграме нельга выклікаць `input()` і `print()` на суседніх радках", "isCorrect": false },
+        { "text": "Пры вывадзе зменнай у `print(title)` яе імя абавязкова трэба браць у двукоссі", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Трэба напісаць праграму, якая счытвае два словы (спачатку колер, потым прадмет) і выводзіць спачатку другое слова, а на наступным радку — першае. Першыя тры радкі ўжо напісаны. Які радок трэба дадаць наступным?\n\n```python\ncolor = input()\nitem = input()\nprint(item)\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`print(color)`", "isCorrect": true },
+        { "text": "`print(item)`", "isCorrect": false },
+        { "text": "`print(color, item)`", "isCorrect": false },
+        { "text": "`print(item, color)`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Для захавання выніку гульні вучань хоча завесці зменную. Якое імя зменнай дапушчальнае ў Python?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "`game_score`", "isCorrect": true },
+        { "text": "`2score`", "isCorrect": false },
+        { "text": "`import`", "isCorrect": false },
+        { "text": "`game-score`", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Кірыл сцвярджае, што тэкст у функцыі `print` можна запісваць толькі ў падвойных двукоссях (`print(\"Прывітанне\")`). Лена пярэчыць, што адзінарныя двукоссі (`print('Прывітанне')`) таксама дапушчальныя і дадуць той жа вывад. Хто мае рацыю?",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Рацыю мае Лена: тэкст у Python можна браць і ў адзінарныя, і ў падвойныя двукоссі", "isCorrect": true },
+        { "text": "Рацыю мае Кірыл: адзінарныя двукоссі ў Python падыходзяць толькі для імёнаў зменных", "isCorrect": false },
+        { "text": "Абое маюць рацыю: адзінарныя двукоссі працуюць, але пры вывадзе друкуюцца на экране", "isCorrect": false },
+        { "text": "Абое памыляюцца: у Python тэкст унутры `print` запісваюць зусім без двукоссяў", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "Супастаўце элементы мовы Python з іх прызначэннем.",
+      "type": "Matching",
+      "points": 1,
+      "choices": [
+        { "text": "`print()`", "match": "выводзіць тэкст або лікі на экран" },
+        { "text": "`input()`", "match": "атрымлівае чарговы радок тэксту з уваходу" },
+        { "text": "`,`", "match": "падзяляе значэнні ў `print()` для вываду ў адным радку" },
+        { "text": "`()`", "match": "ставяцца пасля імя ўбудаванай функцыі пры яе выкліку" }
+      ]
+    },
+    {
+      "prompt": "На ўваход падаецца радок `Кот`. Выберыце ўсе праграмы, якія выведуць адзін радок `Кот Кот` (два словы праз адзін прабел).",
+      "type": "MultipleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "```python\npet = input()\nprint(pet, pet)\n```", "isCorrect": true },
+        { "text": "```python\na = input()\nb = a\nprint(a, b)\n```", "isCorrect": true },
+        { "text": "```python\npet = input()\nprint(pet)\nprint(pet)\n```", "isCorrect": false },
+        { "text": "```python\npet = input()\nprint(\"pet\", pet)\n```", "isCorrect": false }
+      ]
+    },
+    {
+      "prompt": "На ўваход у першым радку падаецца `Зіма`, у другім — `Вясна`. Праграма павінна вывесці `Зіма` на першым радку і `Вясна` на другім. Якое імя зменнай трэба запісаць на месцы пропуску? У адказе запішыце толькі імя зменнай.\n\n```python\nfirst = input()\nsecond = input()\nprint(first)\nprint(___)\n```",
+      "type": "OpenText",
+      "acceptedAnswer": "second",
+      "points": 1,
+      "openTextRule": {
+        "mode": "Text"
+      }
+    },
+    {
+      "prompt": "Параўнайце дзве праграмы, калі на ўваход падаецца радок `Снег`. Чым вывад другой праграмы адрозніваецца ад вываду першай?\n\nПраграма 1:\n```python\nw = input()\nprint(\"Слова:\", w)\n```\n\nПраграма 2:\n```python\nw = input()\nprint(\"Слова:\", \"w\")\n```",
+      "type": "SingleChoice",
+      "points": 1,
+      "choices": [
+        { "text": "Другая замест уведзенага слова выведзе літару `w` пасля двукроп’я", "isCorrect": true },
+        { "text": "Другая выведзе слова `Снег` без прабелу адразу пасля двукроп’я", "isCorrect": false },
+        { "text": "Другая выведзе `Слова:` і `Снег` на двух розных радках экрана", "isCorrect": false },
+        { "text": "Другая завершыцца з памылкай, бо ў `print` нельга пісаць два радкі", "isCorrect": false }
+      ]
+    }
+  ]
+}

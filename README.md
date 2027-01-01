@@ -15,6 +15,8 @@
 
 | Файл релиза | Язык | Тип | Папки и состав |
 | --- | --- | --- | --- |
+| `stepindev-python-basics-ru-<version>.sidquiz` | `RU` | Тесты | 6 тестов (3 темы × 2 варианта): «StepInDev. Основы Python» (уроки 1–5) |
+| `stepindev-python-basics-be-<version>.sidquiz` | `BE` | Тэсты | 6 тэстаў (3 тэмы × 2 варыянты): «StepInDev. Асновы Python» (урокі 1–5) |
 | `stepindev-python-robot-ru-<version>.sidquiz` | `RU` | Тесты | 16 тестов (8 тем × 2 варианта): «StepInDev. Python с Роботом» (уроки 1, 3, 5, 8–9, 13, 15–16 и итоговый тест) |
 | `stepindev-python-robot-be-<version>.sidquiz` | `BE` | Тэсты | 16 тэстаў (8 тэм × 2 варыянты): «StepInDev. Python з Робатам» (урокі 1, 3, 5, 8–9, 13, 15–16 і выніковы тэст) |
 | `stepindev-python-turtle-ru-<version>.sidquiz` | `RU` | Тесты | 18 тестов (9 тем × 2 варианта): «StepInDev. Python с черепашкой» (уроки 1–10 и итоговый тест) |

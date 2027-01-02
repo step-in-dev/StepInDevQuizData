@@ -13,13 +13,13 @@
       }
     },
     {
-      "prompt": "Расставьте строки программы в правильном порядке, чтобы ввести слово в переменную `word`, скопировать его в переменную `copy` и вывести значение `copy` на экран.",
+      "prompt": "На вход в двух строках подаются сначала улица, затем номер дома (как строка текста). Расставьте строки программы в правильном порядке, чтобы считать эти данные и вывести их в одной строке: сначала улицу, затем номер дома.",
       "type": "Order",
       "points": 1,
       "choices": [
-        { "text": "`word = input()`" },
-        { "text": "`copy = word`" },
-        { "text": "`print(copy)`" }
+        { "text": "`street = input()`" },
+        { "text": "`house = input()`" },
+        { "text": "`print(street, house)`" }
       ]
     },
     {
@@ -83,7 +83,7 @@
       "points": 1,
       "choices": [
         { "text": "```python\ns = input()\nprint(\"Привет\")\nprint(s)\n```", "isCorrect": true },
-        { "text": "```python\ns = input()\nword = \"Привет\"\nprint(word)\nprint(s)\n```", "isCorrect": true },
+        { "text": "```python\ns = input()\nprint('Привет')\nprint(s)\n```", "isCorrect": true },
         { "text": "```python\ns = input()\nprint(\"Привет\", s)\n```", "isCorrect": false },
         { "text": "```python\ns = input()\nprint(s)\nprint(\"Привет\")\n```", "isCorrect": false }
       ]

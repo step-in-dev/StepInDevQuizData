@@ -13,13 +13,13 @@
       }
     },
     {
-      "prompt": "Расставьте строки программы в правильном порядке, чтобы ввести слово в переменную `text`, сохранить его в переменную `result` и вывести на экран с подписью `Текст:`.",
+      "prompt": "На вход в двух строках подаются сначала день недели, затем время занятия (как строки текста). Расставьте строки программы в правильном порядке, чтобы считать эти данные и вывести в одной строке подпись `Урок:`, день недели и время.",
       "type": "Order",
       "points": 1,
       "choices": [
-        { "text": "`text = input()`" },
-        { "text": "`result = text`" },
-        { "text": "`print(\"Текст:\", result)`" }
+        { "text": "`day = input()`" },
+        { "text": "`time = input()`" },
+        { "text": "`print(\"Урок:\", day, time)`" }
       ]
     },
     {
@@ -78,14 +78,14 @@
       ]
     },
     {
-      "prompt": "На вход подаётся строка `Кот`. Выберите все программы, которые выведут одну строку `Кот Кот` (два слова через один пробел).",
+      "prompt": "На вход подаётся строка `Кот`. Выберите все программы, которые выведут одну строку `Кот 2` (через один пробел).",
       "type": "MultipleChoice",
       "points": 1,
       "choices": [
-        { "text": "```python\npet = input()\nprint(pet, pet)\n```", "isCorrect": true },
-        { "text": "```python\na = input()\nb = a\nprint(a, b)\n```", "isCorrect": true },
-        { "text": "```python\npet = input()\nprint(pet)\nprint(pet)\n```", "isCorrect": false },
-        { "text": "```python\npet = input()\nprint(\"pet\", pet)\n```", "isCorrect": false }
+        { "text": "```python\npet = input()\nprint(pet, 2)\n```", "isCorrect": true },
+        { "text": "```python\npet = input()\nprint(pet, \"2\")\n```", "isCorrect": true },
+        { "text": "```python\npet = input()\nprint(pet)\nprint(2)\n```", "isCorrect": false },
+        { "text": "```python\npet = input()\nprint(\"pet\", 2)\n```", "isCorrect": false }
       ]
     },
     {

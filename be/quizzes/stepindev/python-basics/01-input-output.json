@@ -13,13 +13,13 @@
       }
     },
     {
-      "prompt": "Расстаўце радкі праграмы ў правільным парадку, каб увесці слова ў зменную `word`, скапіраваць яго ў зменную `copy` і вывесці значэнне `copy` на экран.",
+      "prompt": "На ўваход у двух радках падаюцца спачатку вуліца, потым нумар дома (як радок тэксту). Расстаўце радкі праграмы ў правільным парадку, каб счытаць гэтыя даныя і вывесці іх у адным радку: спачатку вуліцу, потым нумар дома.",
       "type": "Order",
       "points": 1,
       "choices": [
-        { "text": "`word = input()`" },
-        { "text": "`copy = word`" },
-        { "text": "`print(copy)`" }
+        { "text": "`street = input()`" },
+        { "text": "`house = input()`" },
+        { "text": "`print(street, house)`" }
       ]
     },
     {
@@ -83,7 +83,7 @@
       "points": 1,
       "choices": [
         { "text": "```python\ns = input()\nprint(\"Прывітанне\")\nprint(s)\n```", "isCorrect": true },
-        { "text": "```python\ns = input()\nword = \"Прывітанне\"\nprint(word)\nprint(s)\n```", "isCorrect": true },
+        { "text": "```python\ns = input()\nprint('Прывітанне')\nprint(s)\n```", "isCorrect": true },
         { "text": "```python\ns = input()\nprint(\"Прывітанне\", s)\n```", "isCorrect": false },
         { "text": "```python\ns = input()\nprint(s)\nprint(\"Прывітанне\")\n```", "isCorrect": false }
       ]
